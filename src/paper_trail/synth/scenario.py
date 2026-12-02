@@ -398,13 +398,15 @@ def build_scenario(seed: int = 42) -> Scenario:
                 inv.fbr_invoice_number = inv.fbr_invoice_number.replace("-", "", 1)
         invoices.append(inv)
 
-    # The same invoice sent a second time, sometimes as a scan.
+    # The same invoice sent a second time. A real resend is a reprint or a scan,
+    # so its file always differs from the first one (an identical file would just
+    # be recognised as the same document and skipped).
     for k, original in enumerate(rng.sample(invoices, N_DUPLICATES), start=1):
         dup = Invoice(
             **{
                 **asdict_shallow(original),
                 "doc_name": f"inv_dup_{k:03d}",
-                "scanned": rng.random() < 0.5,
+                "scanned": not original.scanned,
             }
         )
         dup.problems = original.problems + ["duplicate_invoice"]
