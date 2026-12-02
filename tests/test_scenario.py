@@ -96,3 +96,11 @@ def test_some_deliveries_are_partial_without_any_problem(sc):
         and any(gl.qty < pl.qty for gl, pl in zip(g.lines, chain(sc, inv)[0].lines, strict=True))
     ]
     assert clean_partial
+
+
+def test_duplicates_are_a_different_file_from_their_original(sc):
+    by_name = {inv.doc_name: inv for inv in sc.invoices}
+    dups = [inv for inv in sc.invoices if inv.duplicate_of]
+    assert dups
+    for dup in dups:
+        assert dup.scanned != by_name[dup.duplicate_of].scanned
