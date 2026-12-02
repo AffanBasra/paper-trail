@@ -2,8 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-from test_extract import answer_from_truth
 
+from paper_trail.eval_extraction import answer_from_truth
 from paper_trail.extract import Reply
 from paper_trail.match import three_way_match
 from paper_trail.pipeline import doc_type_for, pick, route_match, run_document

@@ -6,30 +6,11 @@ import openai
 import pytest
 
 from paper_trail import extract
+from paper_trail.eval_extraction import answer_from_truth
 from paper_trail.extract import Reply, extract_document
-from paper_trail.schemas import SCHEMAS, Invoice
+from paper_trail.schemas import Invoice
 
 NULL = {"value": None, "source_text": None, "confidence": 1.0}
-
-
-def answer_from_truth(truth: dict) -> dict:
-    """What a perfect model would return for this document: the schema filled from ground truth."""
-    schema = SCHEMAS[truth["doc_type"]]
-    f = truth["fields"]
-
-    def read(key):
-        if key not in f:
-            return NULL
-        return {"value": f[key]["value"], "source_text": f[key]["text"], "confidence": 1.0}
-
-    out = {name: read(name) for name in schema.model_fields if name != "lines"}
-    line_schema = schema.model_fields["lines"].annotation.__args__[0]
-    n_lines = len({k.split("]")[0] for k in f if k.startswith("lines[")})
-    out["lines"] = [
-        {name: read(f"lines[{n}].{name}") for name in line_schema.model_fields}
-        for n in range(1, n_lines + 1)
-    ]
-    return out
 
 
 def perfect_model(truth):

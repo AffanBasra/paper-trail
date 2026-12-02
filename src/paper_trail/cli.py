@@ -88,6 +88,43 @@ def cmd_extract(args: argparse.Namespace) -> None:
     print(f"Total extraction spend logged so far: ${spent:.4f}")
 
 
+def cmd_eval_extraction(args: argparse.Namespace) -> None:
+    import json
+
+    from paper_trail import eval_extraction as ev
+    from paper_trail.pipeline import estimate_cost
+
+    folder = Path(args.folder)
+    truths = ev.load_truths(folder, args.sample)
+    # Answers on real documents hold real data: keep them under data/real (gitignored).
+    runs = folder / "eval_runs" if "real" in folder.parts else Path("evals/extraction/runs")
+    out = runs / args.run
+    todo = [t for t in truths if not (out / f"{t['doc_name']}.json").exists()]
+
+    ask_for, model = None, None
+    if args.model == "truth":
+        ask_for = ev.truth_model
+    else:
+        model = args.model
+        estimate = estimate_cost([folder / t["file"] for t in todo], model)
+        shown = f"about ${estimate:.4f}" if estimate is not None else "unknown"
+        print(f"{len(todo)} of {len(truths)} documents to extract with {model}: cost {shown}")
+        if todo and not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
+            return
+    ev.run(folder, out, todo, ask_for, model)
+
+    url = os.environ.get("EVAL_DATABASE_URL") or os.environ.get("TEST_DATABASE_URL")
+    if url:
+        with db.connect(url) as conn:
+            summary = ev.score(folder, out, truths, conn)
+    else:
+        print("No EVAL_DATABASE_URL or TEST_DATABASE_URL: skipping three-way match scoring")
+        summary = ev.score(folder, out, truths)
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    print(ev.report(summary))
+    print(f"Saved to {out / 'summary.json'}")
+
+
 def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="paper-trail")
@@ -117,6 +154,14 @@ def main(argv: list[str] | None = None) -> None:
     ext.add_argument("--sample", type=int, default=20, help="how many documents; 0 = all")
     ext.add_argument("--yes", action="store_true", help="do not ask before spending")
     ext.set_defaults(func=cmd_extract)
+
+    ev = commands.add_parser("eval-extraction", help="score extraction against ground truth")
+    ev.add_argument("--folder", default="data/generated/seed_42")
+    ev.add_argument("--sample", type=int, default=20, help="how many documents; 0 = all")
+    ev.add_argument("--model", default="claude-haiku-5-5", help="'truth' = free self-check")
+    ev.add_argument("--run", required=True, help="run name, e.g. baseline-haiku")
+    ev.add_argument("--yes", action="store_true", help="do not ask before spending")
+    ev.set_defaults(func=cmd_eval_extraction)
 
     args = parser.parse_args(argv)
     args.func(args)

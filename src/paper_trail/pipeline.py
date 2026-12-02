@@ -35,13 +35,18 @@ def doc_type_for(path: Path) -> str:
     raise ValueError(f"{path}: put it in an invoice/, po/ or grn/ folder so its type is known")
 
 
+def chain_number(name: str) -> float:
+    """7 for 'po_007' or 'inv_007'. Other names sort after numbered ones, by name."""
+    m = re.fullmatch(r"[a-z]+_(\d+)", name.lower())
+    return int(m.group(1)) if m else float("inf")
+
+
 def pick(paths: list[Path], sample: int) -> list[Path]:
     """Documents in processing order. A sample takes whole chains (po_007, grn_007, inv_007)
     so the three-way match has something to match."""
 
     def key(p: Path):
-        number = re.search(r"\d+", p.stem)
-        return (int(number.group()) if number else 0, TYPE_ORDER[doc_type_for(p)], p.name)
+        return (chain_number(p.stem), TYPE_ORDER[doc_type_for(p)], p.name)
 
     chosen = sorted(paths, key=key)[: sample or None]
     return sorted(chosen, key=lambda p: (TYPE_ORDER[doc_type_for(p)], key(p)))

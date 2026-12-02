@@ -17,3 +17,4 @@ __pycache__/
 
 # Generated synthetic documents (rebuild with: uv run paper-trail generate)
 data/generated/
+data/real/
