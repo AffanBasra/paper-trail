@@ -11,9 +11,11 @@ Work in progress. See [PLAN.md](PLAN.md) for the plan.
 Needs [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
-cp .env.example .env          # then set a password
+cp .env.example .env          # then set a password (keep DATABASE_URL in step)
 uv sync
-docker compose up -d          # local Postgres 16
+docker compose up -d          # local Postgres 16 on port 5434
+docker compose exec postgres createdb -U paper_trail paper_trail_test   # once, for tests
+uv run paper-trail db reset   # drop and recreate all tables
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
