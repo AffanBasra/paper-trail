@@ -1,8 +1,6 @@
 import hashlib
 import json
 
-import pytest
-
 from paper_trail.synth.generate import generate, seed_master_data
 from paper_trail.synth.scan import rotate_box
 from paper_trail.synth.scenario import build_scenario
@@ -14,13 +12,6 @@ def folder_hash(folder):
         h.update(path.relative_to(folder).as_posix().encode())
         h.update(path.read_bytes())
     return h.hexdigest()
-
-
-@pytest.fixture(scope="module")
-def generated(tmp_path_factory):
-    out = tmp_path_factory.mktemp("gen")
-    generate(out, seed=42)
-    return out
 
 
 def test_two_hundred_documents_each_with_ground_truth(generated):
