@@ -3,6 +3,9 @@ import os
 import pytest
 
 from paper_trail import db
+from paper_trail.cli import load_dotenv
+
+load_dotenv()  # so a local `uv run pytest` picks up TEST_DATABASE_URL from .env
 
 
 @pytest.fixture
