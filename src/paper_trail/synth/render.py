@@ -5,7 +5,7 @@ is the ground truth for the "paper trail": later, extraction must find the same
 box. Boxes use pdfplumber's coordinates: PDF points, origin at the top left.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from pathlib import Path
 
@@ -131,8 +131,23 @@ def draw_invoice(inv, style: Style, path: Path) -> dict:
     if inv.fbr_invoice_number:
         labelled(r, style, x, top + 36, "fbr_invoice_number", inv.fbr_invoice_number)
 
-    # Items table.
-    top = style.table_top
+    top, x1 = draw_table(r, style, inv.lines, style.table_top)
+    totals = [("value_excl_tax", inv.value_excl_tax), ("sales_tax", inv.sales_tax)]
+    if inv.discount:
+        totals.append(("discount", inv.discount))
+    totals.append(("total", inv.total))
+    draw_totals(r, style, totals, top, x1)
+
+    if style.qr and inv.fbr_invoice_number:
+        r.qr(inv.fbr_invoice_number, 40, top + 20)
+        r.text(40, top + 104, style.labels["qr_caption"], f, size=7)
+
+    return r.save()
+
+
+def draw_table(r: Recorder, style: Style, lines, top) -> tuple[float, float]:
+    """Draw the items table. Returns (top of the space below it, right edge)."""
+    f, b = style.font, style.bold
     x0, x1 = 40, 40 + sum(w for _, _, w in style.columns)
     r.hline(x0, x1, top - 3)
     x = x0
@@ -140,7 +155,7 @@ def draw_invoice(inv, style: Style, path: Path) -> dict:
         r.text(x + 2, top, header, b, size=8)
         x += width
     r.hline(x0, x1, top + 12)
-    for i, line in enumerate(inv.lines):
+    for i, line in enumerate(lines):
         row_top = top + 18 + i * 14
         x = x0
         for col, _, width in style.columns:
@@ -151,25 +166,65 @@ def draw_invoice(inv, style: Style, path: Path) -> dict:
             else:
                 r.text(x + width - 3, row_top, text, f, size=8, key=key, value=value, align="right")
             x += width
-    top = top + 18 + len(inv.lines) * 14 + 6
-    r.hline(x0, x1, top)
+    bottom = top + 18 + len(lines) * 14 + 6
+    r.hline(x0, x1, bottom)
+    return bottom, x1
 
-    # Totals.
-    totals = [("value_excl_tax", inv.value_excl_tax), ("sales_tax", inv.sales_tax)]
-    if inv.discount:
-        totals.append(("discount", inv.discount))
-    totals.append(("total", inv.total))
+
+def draw_totals(r: Recorder, style: Style, totals, top, x1) -> None:
+    """Right-aligned 'Label   amount' rows under the table."""
     for k, (key, amount) in enumerate(totals):
         t = top + 10 + k * 14
-        r.text(style.totals_x, t, style.labels[key], b)
-        r.text(
-            x1 - 3, t, fmt_money(amount, style), f, key=key, value=f"{amount:.2f}", align="right"
-        )
+        r.text(style.totals_x, t, style.labels[key], style.bold)
+        text = fmt_money(amount, style)
+        r.text(x1 - 3, t, text, style.font, key=key, value=f"{amount:.2f}", align="right")
 
-    if style.qr and inv.fbr_invoice_number:
-        r.qr(inv.fbr_invoice_number, 40, top + 20)
-        r.text(40, top + 104, style.labels["qr_caption"], f, size=7)
 
+def draw_po(po, supplier, style: Style, path: Path) -> dict:
+    """Draw a purchase order issued by Ravi Distribution."""
+    from paper_trail.synth.scenario import BUYER_ADDRESS, BUYER_NAME, money
+
+    r = Recorder(path)
+    f, b = style.font, style.bold
+    r.text(40, 30, BUYER_NAME, b, size=13, key="buyer_name")
+    r.text(40, 46, BUYER_ADDRESS, f)
+    r.text(400, 30, style.title, b, size=13)
+    x, top = style.meta_xy
+    labelled(r, style, x, top, "po_number", po.po_number)
+    date_text = po.po_date.strftime(style.date_format)
+    labelled(r, style, x, top + 12, "po_date", date_text, po.po_date.isoformat())
+    x, top = style.seller_xy
+    r.text(x, top, style.labels["supplier"], b)
+    r.text(x, top + 13, supplier.name, f, key="supplier_name")
+    r.text(x, top + 25, supplier.address, f)
+    labelled(r, style, x, top + 37, "seller_ntn", supplier.ntn)
+
+    lines = [replace(ln, value_excl_tax=money(ln.qty * ln.unit_price)) for ln in po.lines]
+    top, x1 = draw_table(r, style, lines, style.table_top)
+    draw_totals(r, style, [("total", sum(ln.value_excl_tax for ln in lines))], top, x1)
+    r.text(40, top + 60, "All prices exclude sales tax. Authorised by: Purchase Manager", f, size=8)
+    return r.save()
+
+
+def draw_grn(grn, style: Style, path: Path) -> dict:
+    """Draw a goods received note filled in at Ravi's warehouse."""
+    from paper_trail.synth.scenario import BUYER_NAME
+
+    r = Recorder(path)
+    f, b = style.font, style.bold
+    r.text(40, 30, BUYER_NAME, b, size=13, key="buyer_name")
+    r.text(40, 46, "Warehouse: Kot Lakhpat, Lahore", f)
+    r.text(380, 30, style.title, b, size=13)
+    x, top = style.meta_xy
+    labelled(r, style, x, top, "grn_number", grn.grn_number)
+    date_text = grn.received_date.strftime(style.date_format)
+    labelled(r, style, x, top + 12, "received_date", date_text, grn.received_date.isoformat())
+    labelled(r, style, x, top + 24, "po_number", grn.po_number_text)
+    x, top = style.seller_xy
+    labelled(r, style, x, top, "supplier_name", grn.supplier_name_text, label_w=60)
+
+    top, _ = draw_table(r, style, grn.lines, style.table_top)
+    r.text(40, top + 30, "Received by: ____________________    Store Keeper", f)
     return r.save()
 
 
