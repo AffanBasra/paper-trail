@@ -30,6 +30,20 @@ def cmd_db_reset(args: argparse.Namespace) -> None:
     print(f"Reset database. Applied: {', '.join(applied)}")
 
 
+def cmd_generate(args: argparse.Namespace) -> None:
+    from paper_trail.synth.generate import generate, seed_master_data
+
+    out = Path(args.out or f"data/generated/seed_{args.seed}")
+    sc = generate(out, args.seed)
+    n_docs = len(sc.purchase_orders) + len(sc.grns) + len(sc.invoices)
+    print(f"Wrote {n_docs} documents and their ground truth to {out}")
+    if not args.no_db:
+        with db.connect() as conn:
+            db.reset(conn)
+            seed_master_data(conn, sc)
+        print(f"Reset the database and loaded {len(sc.suppliers)} suppliers, master data only")
+
+
 def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="paper-trail")
@@ -41,6 +55,12 @@ def main(argv: list[str] | None = None) -> None:
     db_commands.add_parser("reset", help="drop everything and migrate again").set_defaults(
         func=cmd_db_reset
     )
+
+    gen = commands.add_parser("generate", help="make the synthetic documents and seed the DB")
+    gen.add_argument("--seed", type=int, default=42)
+    gen.add_argument("--out", help="output folder (default data/generated/seed_<seed>)")
+    gen.add_argument("--no-db", action="store_true", help="write files only, do not touch the DB")
+    gen.set_defaults(func=cmd_generate)
 
     args = parser.parse_args(argv)
     args.func(args)
