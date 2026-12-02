@@ -49,12 +49,16 @@ CREATE TABLE core.products (
 -- review_status: 'auto_approved' (passed all checks), 'in_review' (waiting for a
 -- person), 'approved' (a person checked it). In-review rows are still loaded so
 -- answers can say how much of a number rests on unchecked data.
+-- Values read from a document are nullable: a real scan may have an unreadable
+-- total, and that document must still load (in review) rather than fail.
+-- *_text columns keep what was printed; *_id columns are filled by matching.
 
 CREATE TABLE core.purchase_orders (
     po_id          serial PRIMARY KEY,
-    po_number      text NOT NULL UNIQUE,
+    po_number      text UNIQUE,
+    supplier_name_text text,
     supplier_id    int REFERENCES core.suppliers,
-    po_date        date NOT NULL,
+    po_date        date,
     status         text NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed', 'cancelled')),
     document_id    int REFERENCES trail.documents,
     review_status  text NOT NULL DEFAULT 'auto_approved'
@@ -66,19 +70,21 @@ CREATE TABLE core.po_lines (
     po_id        int NOT NULL REFERENCES core.purchase_orders ON DELETE CASCADE,
     line_no      int NOT NULL,
     product_id   int REFERENCES core.products,
-    description  text NOT NULL,
-    qty          numeric(14, 3) NOT NULL,
-    unit_price   numeric(14, 2) NOT NULL,       -- excluding tax
+    description  text,
+    unit         text,
+    qty          numeric(14, 3),
+    unit_price   numeric(14, 2),                -- excluding tax
     UNIQUE (po_id, line_no)
 );
 
 CREATE TABLE core.grns (
     grn_id         serial PRIMARY KEY,
-    grn_number     text NOT NULL UNIQUE,
+    grn_number     text UNIQUE,
     po_number_text text,                        -- as written on the GRN
     po_id          int REFERENCES core.purchase_orders,
+    supplier_name_text text,
     supplier_id    int REFERENCES core.suppliers,
-    received_date  date NOT NULL,
+    received_date  date,
     document_id    int REFERENCES trail.documents,
     review_status  text NOT NULL DEFAULT 'auto_approved'
                    CHECK (review_status IN ('auto_approved', 'in_review', 'approved'))
@@ -89,18 +95,19 @@ CREATE TABLE core.grn_lines (
     grn_id        int NOT NULL REFERENCES core.grns ON DELETE CASCADE,
     line_no       int NOT NULL,
     product_id    int REFERENCES core.products,
-    description   text NOT NULL,
-    qty_received  numeric(14, 3) NOT NULL,
+    description   text,
+    unit          text,
+    qty_received  numeric(14, 3),
     UNIQUE (grn_id, line_no)
 );
 
 CREATE TABLE core.invoices (
     invoice_id          serial PRIMARY KEY,
     invoice_kind        text NOT NULL CHECK (invoice_kind IN ('fbr', 'manual')),
-    invoice_number      text NOT NULL,          -- supplier's own number / serial no.
+    invoice_number      text,                   -- supplier's own number / serial no.
     fbr_invoice_number  text,                   -- FBR e-invoices only
-    invoice_date        date NOT NULL,
-    supplier_name_text  text NOT NULL,          -- as written on the invoice
+    invoice_date        date,
+    supplier_name_text  text,                   -- as written on the invoice
     supplier_id         int REFERENCES core.suppliers,
     po_number_text      text,                   -- as written on the invoice
     po_id               int REFERENCES core.purchase_orders,
@@ -108,14 +115,14 @@ CREATE TABLE core.invoices (
     seller_strn         text,
     buyer_ntn           text,
     buyer_strn          text,
-    value_excl_tax      numeric(14, 2) NOT NULL,
-    sales_tax           numeric(14, 2) NOT NULL DEFAULT 0,
-    further_tax         numeric(14, 2) NOT NULL DEFAULT 0,
-    extra_tax           numeric(14, 2) NOT NULL DEFAULT 0,
-    st_withheld         numeric(14, 2) NOT NULL DEFAULT 0,
-    fed                 numeric(14, 2) NOT NULL DEFAULT 0,
-    discount            numeric(14, 2) NOT NULL DEFAULT 0,
-    total               numeric(14, 2) NOT NULL,
+    value_excl_tax      numeric(14, 2),
+    sales_tax           numeric(14, 2),
+    further_tax         numeric(14, 2),
+    extra_tax           numeric(14, 2),
+    st_withheld         numeric(14, 2),
+    fed                 numeric(14, 2),
+    discount            numeric(14, 2),
+    total               numeric(14, 2),
     document_id         int REFERENCES trail.documents,
     review_status       text NOT NULL DEFAULT 'auto_approved'
                         CHECK (review_status IN ('auto_approved', 'in_review', 'approved'))
@@ -126,14 +133,14 @@ CREATE TABLE core.invoice_lines (
     invoice_id       int NOT NULL REFERENCES core.invoices ON DELETE CASCADE,
     line_no          int NOT NULL,
     product_id       int REFERENCES core.products,
-    description      text NOT NULL,
+    description      text,
     hs_code          text,
     unit             text,
-    qty              numeric(14, 3) NOT NULL,
-    unit_price       numeric(14, 2) NOT NULL,
-    value_excl_tax   numeric(14, 2) NOT NULL,
+    qty              numeric(14, 3),
+    unit_price       numeric(14, 2),
+    value_excl_tax   numeric(14, 2),
     sales_tax_rate   numeric(5, 2),             -- percent, e.g. 18.00
-    sales_tax        numeric(14, 2) NOT NULL DEFAULT 0,
+    sales_tax        numeric(14, 2),
     UNIQUE (invoice_id, line_no)
 );
 
