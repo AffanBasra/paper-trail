@@ -1,0 +1,143 @@
+{
+ "groups": {
+  "all": {
+   "docs": 200,
+   "errors": 0,
+   "field_accuracy_pct": 95.3,
+   "box_accuracy_pct": 98.3,
+   "invented_values": 21,
+   "cost_usd": 0.2268,
+   "cost_per_doc_usd": 0.00113,
+   "seconds_per_doc": 9.05
+  },
+  "clean": {
+   "docs": 151,
+   "errors": 0,
+   "field_accuracy_pct": 96.6,
+   "box_accuracy_pct": 99.3,
+   "invented_values": 11,
+   "cost_usd": 0.1639,
+   "cost_per_doc_usd": 0.00109,
+   "seconds_per_doc": 8.67
+  },
+  "kind:fbr": {
+   "docs": 30,
+   "errors": 0,
+   "field_accuracy_pct": 97.3,
+   "box_accuracy_pct": 97.5,
+   "invented_values": 0,
+   "cost_usd": 0.0512,
+   "cost_per_doc_usd": 0.00171,
+   "seconds_per_doc": 11.38
+  },
+  "kind:manual": {
+   "docs": 42,
+   "errors": 0,
+   "field_accuracy_pct": 90.9,
+   "box_accuracy_pct": 99.0,
+   "invented_values": 21,
+   "cost_usd": 0.0782,
+   "cost_per_doc_usd": 0.00186,
+   "seconds_per_doc": 13.07
+  },
+  "layout:fbr_a": {
+   "docs": 13,
+   "errors": 0,
+   "field_accuracy_pct": 99.2,
+   "box_accuracy_pct": 98.4,
+   "invented_values": 0,
+   "cost_usd": 0.0199,
+   "cost_per_doc_usd": 0.00153,
+   "seconds_per_doc": 9.92
+  },
+  "layout:fbr_b": {
+   "docs": 2,
+   "errors": 0,
+   "field_accuracy_pct": 95.2,
+   "box_accuracy_pct": 100.0,
+   "invented_values": 0,
+   "cost_usd": 0.0031,
+   "cost_per_doc_usd": 0.00156,
+   "seconds_per_doc": 10.22
+  },
+  "layout:fbr_c": {
+   "docs": 15,
+   "errors": 0,
+   "field_accuracy_pct": 96.0,
+   "box_accuracy_pct": 96.5,
+   "invented_values": 0,
+   "cost_usd": 0.0282,
+   "cost_per_doc_usd": 0.00188,
+   "seconds_per_doc": 12.81
+  },
+  "layout:grn": {
+   "docs": 64,
+   "errors": 0,
+   "field_accuracy_pct": 96.4,
+   "box_accuracy_pct": 97.4,
+   "invented_values": 0,
+   "cost_usd": 0.0412,
+   "cost_per_doc_usd": 0.00064,
+   "seconds_per_doc": 7.27
+  },
+  "layout:manual_a": {
+   "docs": 7,
+   "errors": 0,
+   "field_accuracy_pct": 91.0,
+   "box_accuracy_pct": 99.4,
+   "invented_values": 7,
+   "cost_usd": 0.0126,
+   "cost_per_doc_usd": 0.0018,
+   "seconds_per_doc": 12.17
+  },
+  "layout:manual_b": {
+   "docs": 5,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 99.4,
+   "invented_values": 0,
+   "cost_usd": 0.0086,
+   "cost_per_doc_usd": 0.00172,
+   "seconds_per_doc": 11.14
+  },
+  "layout:manual_c": {
+   "docs": 30,
+   "errors": 0,
+   "field_accuracy_pct": 88.9,
+   "box_accuracy_pct": 98.8,
+   "invented_values": 14,
+   "cost_usd": 0.057,
+   "cost_per_doc_usd": 0.0019,
+   "seconds_per_doc": 13.61
+  },
+  "layout:po": {
+   "docs": 64,
+   "errors": 0,
+   "field_accuracy_pct": 98.3,
+   "box_accuracy_pct": 98.9,
+   "invented_values": 0,
+   "cost_usd": 0.0562,
+   "cost_per_doc_usd": 0.00088,
+   "seconds_per_doc": 7.11
+  },
+  "scanned": {
+   "docs": 49,
+   "errors": 0,
+   "field_accuracy_pct": 92.1,
+   "box_accuracy_pct": 95.5,
+   "invented_values": 10,
+   "cost_usd": 0.0628,
+   "cost_per_doc_usd": 0.00128,
+   "seconds_per_doc": 10.24
+  }
+ },
+ "catch_rate": {
+  "bad_fbr_number": "5/5",
+  "billed_more_than_received": "6/6",
+  "duplicate_invoice": "6/8",
+  "overcharge": "6/6",
+  "tax_without_strn": "1/6",
+  "wrong_total": "6/6"
+ },
+ "false_alarms": "5/37 clean invoices flagged by a rule or the match"
+}

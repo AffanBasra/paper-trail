@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_005",
+ "fields": {
+  "supplier_name": {
+   "value": "Saeed Brothers",
+   "text": "Saeed Brothers",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    36.96,
+    60.0,
+    117.12,
+    72.48
+   ]
+  },
+  "seller_ntn": {
+   "value": "1084271-0",
+   "text": "1084271-0",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    132.48,
+    86.88,
+    175.68,
+    98.4
+   ]
+  },
+  "seller_strn": {
+   "value": "5777520471167",
+   "text": "5777520471167",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    131.04,
+    97.92,
+    197.76,
+    109.92
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    38.4,
+    137.28,
+    141.12,
+    149.76
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    131.52,
+    160.32,
+    177.12,
+    171.84
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    132.48,
+    172.8,
+    198.72,
+    184.32
+   ]
+  },
+  "invoice_number": {
+   "value": "SA-6321",
+   "text": "SA-6321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    432.0,
+    56.16,
+    468.0,
+    67.68
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "394131-011126130725-0011",
+   "text": "394131-011126130725-0011",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    431.52,
+    90.24,
+    550.56,
+    103.2
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-11-01",
+   "text": "01-11-2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    432.48,
+    67.68,
+    478.56,
+    80.16
+   ]
+  },
+  "po_number": {
+   "value": "po#0005",
+   "text": "po#0005",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    432.96,
+    79.2,
+    467.04,
+    92.64
+   ]
+  },
+  "value_excl_tax": {
+   "value": "16317.00",
+   "text": "16,317.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    517.44,
+    252.48,
+    556.32,
+    265.44
+   ]
+  },
+  "sales_tax": {
+   "value": "2937.06",
+   "text": "2,937.06",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    521.28,
+    267.84,
+    556.32,
+    279.36
+   ]
+  },
+  "total": {
+   "value": "19254.06",
+   "text": "19,254.06",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    517.44,
+    281.76,
+    556.32,
+    293.28
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    62.4,
+    227.52,
+    126.24,
+    239.04
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1101.0000",
+   "text": "1101.0000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    211.68,
+    225.6,
+    250.56,
+    237.12
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    269.28,
+    224.64,
+    286.56,
+    238.56
+   ]
+  },
+  "lines[1].qty": {
+   "value": "7",
+   "text": "7",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    335.04,
+    225.12,
+    343.2,
+    235.2
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    371.04,
+    224.16,
+    401.76,
+    235.68
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "16317.00",
+   "text": "16,317.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    434.88,
+    224.16,
+    468.96,
+    234.24
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    483.84,
+    223.2,
+    497.76,
+    234.24
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "2937.06",
+   "text": "2,937.06",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    525.12,
+    222.72,
+    555.84,
+    234.24
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0012356,
+ "latency_ms": 9608,
+ "scanned_detected": true
+}

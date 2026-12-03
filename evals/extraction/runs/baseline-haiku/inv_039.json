@@ -1,0 +1,549 @@
+{
+ "doc_name": "inv_039",
+ "fields": {
+  "supplier_name": {
+   "value": "Qadri Traders",
+   "text": "Qadri Traders",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    45.6,
+    56.16,
+    130.56,
+    70.08
+   ]
+  },
+  "seller_ntn": {
+   "value": "3567468-0",
+   "text": "3567468-0",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    138.24,
+    84.0,
+    188.16,
+    96.0
+   ]
+  },
+  "seller_strn": {
+   "value": "8154516808760",
+   "text": "8154516808760",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    138.24,
+    96.0,
+    210.24,
+    108.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    333.6,
+    71.52,
+    480.48,
+    84.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    428.16,
+    96.48,
+    477.6,
+    108.48
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    428.64,
+    108.48,
+    499.2,
+    120.48
+   ]
+  },
+  "invoice_number": {
+   "value": "QA-7643",
+   "text": "QA-7643",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    138.24,
+    121.92,
+    176.16,
+    133.44
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "870348-011026184348-0053",
+   "text": "870348-011026184348-0053",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    137.76,
+    157.44,
+    267.84,
+    169.92
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-01",
+   "text": "01 Oct 2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    137.76,
+    132.96,
+    197.28,
+    144.96
+   ]
+  },
+  "po_number": {
+   "value": "po#0039",
+   "text": "po#0039",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    137.76,
+    146.4,
+    175.68,
+    157.92
+   ]
+  },
+  "value_excl_tax": {
+   "value": "760472.00",
+   "text": "760,472.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    510.72,
+    290.4,
+    564.96,
+    302.4
+   ]
+  },
+  "sales_tax": {
+   "value": "136884.96",
+   "text": "136,884.96",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    511.2,
+    304.8,
+    564.48,
+    316.8
+   ]
+  },
+  "total": {
+   "value": "897356.96",
+   "text": "897,356.96",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    510.72,
+    318.72,
+    564.96,
+    330.72
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    61.92,
+    213.12,
+    161.76,
+    224.64
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3402.9000",
+   "text": "3402.9000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    192.96,
+    215.52,
+    236.64,
+    225.6
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    285.6,
+    215.52,
+    313.92,
+    227.52
+   ]
+  },
+  "lines[1].qty": {
+   "value": "29",
+   "text": "29",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    273.12,
+    215.04,
+    280.8,
+    226.56
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    354.72,
+    215.52,
+    395.04,
+    228.48
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "84390.00",
+   "text": "84,390.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    423.84,
+    217.44,
+    467.52,
+    228.48
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    486.24,
+    218.88,
+    502.08,
+    228.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "15190.20",
+   "text": "15,190.20",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    522.24,
+    217.44,
+    565.44,
+    229.92
+   ]
+  },
+  "lines[2].description": {
+   "value": "Hand Wash 250ml \u00d7 24",
+   "text": "Hand Wash 250ml \u00d7 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    61.44,
+    227.04,
+    158.4,
+    239.04
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3401.3000",
+   "text": "3401.3000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    192.48,
+    229.44,
+    236.16,
+    239.52
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    287.04,
+    229.92,
+    315.84,
+    240.96
+   ]
+  },
+  "lines[2].qty": {
+   "value": "108",
+   "text": "108",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    266.88,
+    229.92,
+    280.8,
+    240.96
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "4358.00",
+   "text": "4,358.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    354.72,
+    229.92,
+    394.56,
+    241.92
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "470664.00",
+   "text": "470,664.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    419.52,
+    231.36,
+    468.48,
+    242.4
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    486.24,
+    231.36,
+    501.12,
+    243.36
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "84719.52",
+   "text": "84,719.52",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    522.24,
+    231.84,
+    565.92,
+    243.36
+   ]
+  },
+  "lines[3].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    61.44,
+    241.44,
+    135.84,
+    253.44
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "4818.2000",
+   "text": "4818.2000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    192.0,
+    243.36,
+    235.68,
+    254.4
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    285.6,
+    244.32,
+    314.88,
+    255.36
+   ]
+  },
+  "lines[3].qty": {
+   "value": "19",
+   "text": "19",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    271.2,
+    244.32,
+    281.76,
+    255.36
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2702.00",
+   "text": "2,702.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    354.72,
+    244.8,
+    394.56,
+    256.32
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "51338.00",
+   "text": "51,338.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    423.36,
+    245.28,
+    466.56,
+    257.28
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    486.24,
+    246.72,
+    502.08,
+    257.28
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "9240.84",
+   "text": "9,240.84",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    526.56,
+    246.24,
+    566.4,
+    258.24
+   ]
+  },
+  "lines[4].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    60.96,
+    255.84,
+    178.56,
+    267.84
+   ]
+  },
+  "lines[4].hs_code": {
+   "value": "0904.2200",
+   "text": "0904.2200",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    192.57,
+    256.8,
+    236.16,
+    268.32
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    286.56,
+    257.28,
+    314.88,
+    269.28
+   ]
+  },
+  "lines[4].qty": {
+   "value": "36",
+   "text": "36",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    271.2,
+    257.28,
+    282.24,
+    268.8
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    355.2,
+    259.68,
+    393.6,
+    269.76
+   ]
+  },
+  "lines[4].value_excl_tax": {
+   "value": "154080.00",
+   "text": "154,080.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    418.56,
+    260.16,
+    467.52,
+    271.2
+   ]
+  },
+  "lines[4].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    485.76,
+    260.64,
+    501.6,
+    271.2
+   ]
+  },
+  "lines[4].sales_tax": {
+   "value": "27734.40",
+   "text": "27,734.40",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    521.76,
+    260.16,
+    564.96,
+    272.16
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0024035,
+ "latency_ms": 15014,
+ "scanned_detected": true
+}

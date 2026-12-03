@@ -1,0 +1,225 @@
+{
+ "doc_name": "inv_015",
+ "fields": {
+  "supplier_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "seller_ntn": {
+   "value": "1752735-4",
+   "text": "1752735-4",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "seller_strn": {
+   "value": "6494808313678",
+   "text": "6494808313678",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    425.0,
+    100.33,
+    495.2,
+    109.33
+   ]
+  },
+  "buyer_name": {
+   "value": "REHMAT FLOUR MILLS",
+   "text": "REHMAT FLOUR MILLS",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    448.8,
+    71.57
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    135.0,
+    97.33,
+    183.6,
+    106.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    135.0,
+    109.33,
+    205.2,
+    118.33
+   ]
+  },
+  "invoice_number": {
+   "value": "RE-1086",
+   "text": "RE-1086",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-09",
+   "text": "09/08/26",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0015",
+   "text": "PO-2026-0015",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    199.8,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "52258.00",
+   "text": "52,258.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    253.33,
+    547.0,
+    262.33
+   ]
+  },
+  "sales_tax": {
+   "value": "9406.44",
+   "text": "9,406.44",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    503.8,
+    267.33,
+    547.0,
+    276.33
+   ]
+  },
+  "total": {
+   "value": "61664.44",
+   "text": "61,664.44",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    128.4,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "17",
+   "text": "17",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "52258.00",
+   "text": "52,258.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    419.8,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "9406.44",
+   "text": "9,406.44",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    508.6,
+    223.3,
+    547.0,
+    231.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0015126,
+ "latency_ms": 12094,
+ "scanned_detected": false
+}

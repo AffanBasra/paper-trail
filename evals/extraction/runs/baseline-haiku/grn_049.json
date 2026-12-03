@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_049",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0049",
+   "text": "GRN-2026-0049",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-04",
+   "text": "04/10/2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/49",
+   "text": "PO 2026/49",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "RIZWAN HOSIERY",
+   "text": "RIZWAN HOSIERY",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    178.51,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    140.72,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "53",
+   "text": "53",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    147.82,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.9,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "91",
+   "text": "91",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007221,
+ "latency_ms": 7625,
+ "scanned_detected": false
+}

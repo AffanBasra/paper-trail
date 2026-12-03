@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_024",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0024",
+   "text": "GRN-2026-0024",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    449.76,
+    72.96,
+    515.04,
+    86.88
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-04",
+   "text": "04/08/2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    450.72,
+    86.4,
+    495.36,
+    97.92
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/24",
+   "text": "PO 2026/24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    452.16,
+    96.96,
+    497.28,
+    110.4
+   ]
+  },
+  "supplier_name": {
+   "value": "CHENAB PACKAGING",
+   "text": "CHENAB PACKAGING",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    95.04,
+    78.72,
+    185.76,
+    92.64
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    62.4,
+    157.44,
+    138.24,
+    169.92
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    292.8,
+    155.04,
+    315.84,
+    166.56
+   ]
+  },
+  "lines[1].qty": {
+   "value": "8",
+   "text": "8",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    420.0,
+    153.6,
+    428.16,
+    164.16
+   ]
+  },
+  "lines[2].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    61.92,
+    172.8,
+    128.64,
+    184.32
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    291.84,
+    168.0,
+    316.32,
+    180.96
+   ]
+  },
+  "lines[2].qty": {
+   "value": "51",
+   "text": "51",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    419.04,
+    168.0,
+    426.72,
+    179.04
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0008313,
+ "latency_ms": 8421,
+ "scanned_detected": true
+}

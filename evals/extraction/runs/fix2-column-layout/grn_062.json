@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_062",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0062",
+   "text": "GRN-2026-0062",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    460.32,
+    78.24,
+    526.08,
+    92.64
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-05",
+   "text": "05/09/2026",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    459.36,
+    90.24,
+    505.44,
+    103.68
+   ]
+  },
+  "po_number": {
+   "value": "po#0062",
+   "text": "po#0062",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    459.36,
+    103.68,
+    494.88,
+    116.64
+   ]
+  },
+  "supplier_name": {
+   "value": "Margalla Beverages",
+   "text": "Margalla Beverages",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    105.6,
+    74.4,
+    186.24,
+    89.28
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    69.12,
+    151.68,
+    136.8,
+    163.68
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    300.48,
+    155.52,
+    323.52,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "42",
+   "text": "42",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.28,
+    157.92,
+    435.84,
+    168.48
+   ]
+  },
+  "lines[2].description": {
+   "value": "Face Cream 50g \u00d7 24",
+   "text": "Face Cream 50g \u00d7 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    69.6,
+    166.08,
+    147.36,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    299.04,
+    168.48,
+    323.52,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "66",
+   "text": "66",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    426.24,
+    171.84,
+    433.92,
+    182.88
+   ]
+  },
+  "lines[3].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    68.64,
+    180.0,
+    144.0,
+    193.92
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    300.48,
+    182.88,
+    324.0,
+    195.36
+   ]
+  },
+  "lines[3].qty": {
+   "value": "93",
+   "text": "93",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.76,
+    185.28,
+    433.44,
+    197.28
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006024000000000001,
+ "latency_ms": 4781,
+ "scanned_detected": true
+}

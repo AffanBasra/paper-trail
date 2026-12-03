@@ -1,0 +1,321 @@
+{
+ "doc_name": "inv_010",
+ "fields": {
+  "supplier_name": {
+   "value": "Madina Wholesale",
+   "text": "Madina Wholesale",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    60.0,
+    135.36,
+    71.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "5964990-9",
+   "text": "5964990-9",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    178.03,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "2334123281206",
+   "text": "2334123281206",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    200.05,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    330.0,
+    138.0,
+    432.02,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.0,
+    162.0,
+    468.03,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.0,
+    174.0,
+    490.05,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "MA-6731",
+   "text": "MA-6731",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.0,
+    60.0,
+    461.51,
+    69.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-17",
+   "text": "17 October 2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    425.0,
+    72.0,
+    492.04,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-010",
+   "text": "PO2026-010",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    425.0,
+    84.0,
+    476.03,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "660083.00",
+   "text": "660083.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    486.47,
+    272.0,
+    529.0,
+    281.0
+   ]
+  },
+  "sales_tax": {
+   "value": "118814.94",
+   "text": "118814.94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    486.47,
+    286.0,
+    529.0,
+    295.0
+   ]
+  },
+  "total": {
+   "value": "778897.94",
+   "text": "778897.94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    486.47,
+    300.0,
+    529.0,
+    309.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    62.0,
+    228.0,
+    145.14,
+    236.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    222.0,
+    228.0,
+    246.01,
+    236.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "106",
+   "text": "106",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    283.66,
+    228.0,
+    297.0,
+    236.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "4358.00",
+   "text": "4358.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    330.09,
+    228.0,
+    359.0,
+    236.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "461948.00",
+   "text": "461948.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    391.19,
+    228.0,
+    429.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    450.99,
+    228.0,
+    467.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "83150.64",
+   "text": "83150.64",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    495.64,
+    228.0,
+    529.0,
+    236.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    62.0,
+    242.0,
+    125.14,
+    250.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    222.0,
+    242.0,
+    236.23,
+    250.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "85",
+   "text": "85",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    288.1,
+    242.0,
+    297.0,
+    250.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2331.00",
+   "text": "2331.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    330.09,
+    242.0,
+    359.0,
+    250.0
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "198135.00",
+   "text": "198135.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    391.19,
+    242.0,
+    429.0,
+    250.0
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    450.99,
+    242.0,
+    467.0,
+    250.0
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "35664.30",
+   "text": "35664.30",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    495.64,
+    242.0,
+    529.0,
+    250.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0015154,
+ "latency_ms": 11452,
+ "scanned_detected": false
+}

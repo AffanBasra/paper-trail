@@ -1,0 +1,381 @@
+{
+ "doc_name": "inv_033",
+ "fields": {
+  "supplier_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    40.32,
+    71.52,
+    188.16,
+    82.56
+   ]
+  },
+  "seller_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    134.4,
+    95.52,
+    184.32,
+    106.56
+   ]
+  },
+  "seller_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    134.88,
+    107.52,
+    206.88,
+    118.56
+   ]
+  },
+  "buyer_name": {
+   "value": "Khyber Matches",
+   "text": "Khyber Matches",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    330.24,
+    60.0,
+    422.4,
+    72.48
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4515850-6",
+   "text": "4515850-6",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    425.76,
+    86.4,
+    475.68,
+    97.44
+   ]
+  },
+  "buyer_strn": {
+   "value": "5317139005329",
+   "text": "5317139005329",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    425.28,
+    98.4,
+    495.36,
+    109.44
+   ]
+  },
+  "invoice_number": {
+   "value": "KH-1310",
+   "text": "KH-1310",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    134.4,
+    133.92,
+    173.76,
+    144.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-09-13",
+   "text": "13/09/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    134.88,
+    145.44,
+    178.56,
+    156.96
+   ]
+  },
+  "po_number": {
+   "value": "po#0033",
+   "text": "po#0033",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    134.4,
+    157.44,
+    174.72,
+    170.4
+   ]
+  },
+  "value_excl_tax": {
+   "value": "857021.00",
+   "text": "Rs 857,021.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    478.56,
+    278.88,
+    546.72,
+    290.88
+   ]
+  },
+  "sales_tax": {
+   "value": "154263.78",
+   "text": "Rs 154,263.78",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    478.56,
+    294.24,
+    547.68,
+    305.28
+   ]
+  },
+  "discount": {
+   "value": "500.00",
+   "text": "Rs 500.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.72,
+    308.16,
+    548.16,
+    319.68
+   ]
+  },
+  "total": {
+   "value": "1011684.78",
+   "text": "Rs 1,011,684.78",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    466.08,
+    322.56,
+    547.2,
+    333.6
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.72,
+    221.76,
+    91.68,
+    232.8
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1701.9900",
+   "text": "1701.9900",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.08,
+    221.28,
+    245.76,
+    232.32
+   ]
+  },
+  "lines[1].qty": {
+   "value": "79",
+   "text": "79",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.92,
+    221.76,
+    299.52,
+    231.36
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    335.04,
+    221.76,
+    373.44,
+    231.84
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "641243.00",
+   "text": "641,243.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    415.68,
+    222.24,
+    463.68,
+    231.84
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "115423.74",
+   "text": "115,423.74",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    499.68,
+    221.76,
+    548.64,
+    232.8
+   ]
+  },
+  "lines[2].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.72,
+    235.68,
+    119.04,
+    246.72
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "1101.0000",
+   "text": "1101.0000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.56,
+    235.68,
+    246.24,
+    245.76
+   ]
+  },
+  "lines[2].qty": {
+   "value": "66",
+   "text": "66",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    290.4,
+    235.68,
+    300.48,
+    245.76
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    335.04,
+    235.68,
+    373.44,
+    245.76
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "153846.00",
+   "text": "153,846.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    415.68,
+    236.16,
+    463.68,
+    245.76
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "27692.28",
+   "text": "27,692.28",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    504.0,
+    235.68,
+    547.68,
+    246.72
+   ]
+  },
+  "lines[3].description": {
+   "value": "Juice 1L x 12",
+   "text": "Juice 1L x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    43.2,
+    249.12,
+    104.16,
+    260.16
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "2009.8900",
+   "text": "2009.8900",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.08,
+    249.12,
+    245.76,
+    260.16
+   ]
+  },
+  "lines[3].qty": {
+   "value": "26",
+   "text": "26",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.44,
+    249.6,
+    299.52,
+    259.68
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2382.00",
+   "text": "2,382.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    335.04,
+    249.12,
+    374.88,
+    260.64
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "61932.00",
+   "text": "61,932.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    420.48,
+    250.08,
+    464.16,
+    260.16
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "11147.76",
+   "text": "11,147.76",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    504.0,
+    249.6,
+    547.68,
+    260.64
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0020929,
+ "latency_ms": 14453,
+ "scanned_detected": true
+}

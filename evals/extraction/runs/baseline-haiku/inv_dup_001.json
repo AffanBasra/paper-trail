@@ -1,0 +1,285 @@
+{
+ "doc_name": "inv_dup_001",
+ "fields": {
+  "supplier_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "seller_ntn": {
+   "value": "3191361-9",
+   "text": "3191361-9",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "seller_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    135.0,
+    109.33,
+    205.2,
+    118.33
+   ]
+  },
+  "buyer_name": {
+   "value": "Barkat General Store",
+   "text": "Barkat General Store",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    462.0,
+    71.57
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    135.0,
+    97.33,
+    183.6,
+    106.33
+   ]
+  },
+  "invoice_number": {
+   "value": "BA-2295",
+   "text": "BA-2295",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-12",
+   "text": "12/08/26",
+   "confidence": 0.65,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "po#0048",
+   "text": "po#0048",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    172.8,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "447025.00",
+   "text": "447,025.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    493.0,
+    267.33,
+    547.0,
+    276.33
+   ]
+  },
+  "sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    525.4,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "total": {
+   "value": "447025.00",
+   "text": "447,025.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    493.0,
+    295.33,
+    547.0,
+    304.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    123.6,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "27",
+   "text": "27",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "89154.00",
+   "text": "89,154.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    419.8,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    527.8,
+    223.3,
+    547.0,
+    231.3
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    237.3,
+    142.8,
+    245.3
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "4819.1000",
+   "text": "4819.1000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    237.3,
+    245.2,
+    245.3
+   ]
+  },
+  "lines[2].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    284.6,
+    237.3,
+    299.0,
+    245.3
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3167.00",
+   "text": "3,167.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    237.3,
+    373.0,
+    245.3
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "357871.00",
+   "text": "357,871.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    415.0,
+    237.3,
+    463.0,
+    245.3
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    527.8,
+    237.3,
+    547.0,
+    245.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0019125,
+ "latency_ms": 12764,
+ "scanned_detected": false
+}

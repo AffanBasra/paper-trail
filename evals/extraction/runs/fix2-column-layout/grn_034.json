@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_034",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0034",
+   "text": "GRN-2026-0034",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-29",
+   "text": "29/09/2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/34",
+   "text": "PO 2026/34",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "BOLAN SALT WORKS",
+   "text": "BOLAN SALT WORKS",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    192.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    106.91,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    310.23,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "69",
+   "text": "69",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005914000000000001,
+ "latency_ms": 4608,
+ "scanned_detected": false
+}

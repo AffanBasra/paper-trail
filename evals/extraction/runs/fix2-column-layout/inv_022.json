@@ -1,0 +1,369 @@
+{
+ "doc_name": "inv_022",
+ "fields": {
+  "supplier_name": {
+   "value": "Askari Tissues",
+   "text": "Askari Tissues",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    422.4,
+    71.57
+   ]
+  },
+  "seller_ntn": {
+   "value": "2906594-0",
+   "text": "2906594-0",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "seller_strn": {
+   "value": "2399049027874",
+   "text": "2399049027874",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.0,
+    100.33,
+    495.2,
+    109.33
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    97.33,
+    183.6,
+    106.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    109.33,
+    205.2,
+    118.33
+   ]
+  },
+  "invoice_number": {
+   "value": "AS-5288",
+   "text": "AS-5288",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-29",
+   "text": "29/08/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-022",
+   "text": "PO2026-022",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    189.0,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "543128.00",
+   "text": "Rs 543,128.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "sales_tax": {
+   "value": "97763.04",
+   "text": "Rs 97,763.04",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    482.2,
+    295.33,
+    547.0,
+    304.33
+   ]
+  },
+  "total": {
+   "value": "640891.04",
+   "text": "Rs 640,891.04",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    309.33,
+    547.0,
+    318.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    123.6,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "72",
+   "text": "72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "237744.00",
+   "text": "237,744.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    415.0,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "42793.92",
+   "text": "42,793.92",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    503.8,
+    223.3,
+    547.0,
+    231.3
+   ]
+  },
+  "lines[2].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.0,
+    237.3,
+    128.4,
+    245.3
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    237.3,
+    245.2,
+    245.3
+   ]
+  },
+  "lines[2].qty": {
+   "value": "51",
+   "text": "51",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.4,
+    237.3,
+    299.0,
+    245.3
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    334.6,
+    237.3,
+    373.0,
+    245.3
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "156774.00",
+   "text": "156,774.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    415.0,
+    237.3,
+    463.0,
+    245.3
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "28219.32",
+   "text": "28,219.32",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    503.8,
+    237.3,
+    547.0,
+    245.3
+   ]
+  },
+  "lines[3].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.0,
+    251.3,
+    114.0,
+    259.3
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "4818.2000",
+   "text": "4818.2000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    251.3,
+    245.2,
+    259.3
+   ]
+  },
+  "lines[3].qty": {
+   "value": "55",
+   "text": "55",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.4,
+    251.3,
+    299.0,
+    259.3
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2702.00",
+   "text": "2,702.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    334.6,
+    251.3,
+    373.0,
+    259.3
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "148610.00",
+   "text": "148,610.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    415.0,
+    251.3,
+    463.0,
+    259.3
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "26749.80",
+   "text": "26,749.80",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    503.8,
+    251.3,
+    547.0,
+    259.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0019767,
+ "latency_ms": 12311,
+ "scanned_detected": false
+}

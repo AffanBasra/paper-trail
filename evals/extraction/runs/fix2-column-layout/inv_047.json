@@ -1,0 +1,369 @@
+{
+ "doc_name": "inv_047",
+ "fields": {
+  "supplier_name": {
+   "value": "Lahore Paper Products",
+   "text": "Lahore Paper Products",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    468.6,
+    71.57
+   ]
+  },
+  "seller_ntn": {
+   "value": "6777387-2",
+   "text": "6777387-2",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    97.33,
+    183.6,
+    106.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    109.33,
+    205.2,
+    118.33
+   ]
+  },
+  "invoice_number": {
+   "value": "LA-9592",
+   "text": "LA-9592",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-09",
+   "text": "09/10/26",
+   "confidence": 0.75,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-047",
+   "text": "PO2026-047",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    189.0,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "533758.00",
+   "text": "Rs 533,758.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    476.8,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "sales_tax": {
+   "value": "96076.44",
+   "text": "Rs 96,076.44",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    482.2,
+    295.33,
+    547.0,
+    304.33
+   ]
+  },
+  "discount": {
+   "value": "500.00",
+   "text": "Rs 500.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    309.33,
+    547.0,
+    318.33
+   ]
+  },
+  "total": {
+   "value": "629334.44",
+   "text": "Rs 629,334.44",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    476.8,
+    323.33,
+    547.0,
+    332.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    118.8,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1101.0000",
+   "text": "1101.0000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "89",
+   "text": "89",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "207459.00",
+   "text": "207,459.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.0,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "37342.62",
+   "text": "37,342.62",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    503.8,
+    223.3,
+    547.0,
+    231.3
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.0,
+    237.3,
+    142.8,
+    245.3
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "4819.1000",
+   "text": "4819.1000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    237.3,
+    245.2,
+    245.3
+   ]
+  },
+  "lines[2].qty": {
+   "value": "71",
+   "text": "71",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    289.4,
+    237.3,
+    299.0,
+    245.3
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3167.00",
+   "text": "3,167.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    334.6,
+    237.3,
+    373.0,
+    245.3
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "224857.00",
+   "text": "224,857.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.0,
+    237.3,
+    463.0,
+    245.3
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "40474.26",
+   "text": "40,474.26",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    503.8,
+    237.3,
+    547.0,
+    245.3
+   ]
+  },
+  "lines[3].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.0,
+    251.3,
+    128.4,
+    259.3
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    251.3,
+    245.2,
+    259.3
+   ]
+  },
+  "lines[3].qty": {
+   "value": "33",
+   "text": "33",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    289.4,
+    251.3,
+    299.0,
+    259.3
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    334.6,
+    251.3,
+    373.0,
+    259.3
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "101442.00",
+   "text": "101,442.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.0,
+    251.3,
+    463.0,
+    259.3
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "18259.56",
+   "text": "18,259.56",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    503.8,
+    251.3,
+    547.0,
+    259.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0019833,
+ "latency_ms": 12375,
+ "scanned_detected": false
+}
