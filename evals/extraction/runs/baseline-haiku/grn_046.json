@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_046",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0046",
+   "text": "GRN-2026-0046",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-05",
+   "text": "05/08/2026",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0046",
+   "text": "PO-2026-0046",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Mehran Foods",
+   "text": "Mehran Foods",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    158.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    149.14,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "81",
+   "text": "81",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    129.58,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    307.11,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "9",
+   "text": "9",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    426.55,
+    172.0,
+    431.0,
+    180.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006656,
+ "latency_ms": 7218,
+ "scanned_detected": false
+}

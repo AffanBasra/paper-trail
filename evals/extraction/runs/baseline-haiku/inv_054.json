@@ -1,0 +1,189 @@
+{
+ "doc_name": "inv_054",
+ "fields": {
+  "buyer_name": {
+   "value": "Ravi Hygiene Products",
+   "text": "Ravi Hygiene Products",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    468.6,
+    71.57
+   ]
+  },
+  "buyer_ntn": {
+   "value": "9084124-1",
+   "text": "9084124-1",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "2824493534874",
+   "text": "2824493534874",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    425.0,
+    100.33,
+    495.2,
+    109.33
+   ]
+  },
+  "invoice_number": {
+   "value": "RA-4700",
+   "text": "RA-4700",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-26",
+   "text": "26/07/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0054",
+   "text": "PO-2026-0054",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    199.8,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "28872.00",
+   "text": "28,872.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    253.33,
+    547.0,
+    262.33
+   ]
+  },
+  "sales_tax": {
+   "value": "5196.96",
+   "text": "5,196.96",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    503.8,
+    267.33,
+    547.0,
+    276.33
+   ]
+  },
+  "total": {
+   "value": "34068.96",
+   "text": "34,068.96",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    109.2,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "0902.3000",
+   "text": "0902.3000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "18",
+   "text": "18",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1604.00",
+   "text": "1,604.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "28872.00",
+   "text": "28,872.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    419.8,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "5196.96",
+   "text": "5,196.96",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    508.6,
+    223.3,
+    547.0,
+    231.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.001654,
+ "latency_ms": 11671,
+ "scanned_detected": false
+}

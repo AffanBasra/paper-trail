@@ -1,0 +1,249 @@
+{
+ "doc_name": "po_039",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0039",
+   "text": "PO-2026-0039",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-09-21",
+   "text": "21-Sep-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Qadri Traders",
+   "text": "Qadri Traders",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    95.51,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "3567468-0",
+   "text": "3567468-0",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    142.92,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "29",
+   "text": "29",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    149.14,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.01,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "108",
+   "text": "108",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    353.66,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "4358.00",
+   "text": "4,358.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    206.0,
+    122.91,
+    214.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    206.0,
+    280.01,
+    214.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "19",
+   "text": "19",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    206.0,
+    367.0,
+    214.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2702.00",
+   "text": "2,702.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    206.0,
+    447.0,
+    214.0
+   ]
+  },
+  "lines[4].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    220.0,
+    166.93,
+    228.0
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    220.0,
+    280.01,
+    228.0
+   ]
+  },
+  "lines[4].qty": {
+   "value": "47",
+   "text": "47",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    220.0,
+    367.0,
+    228.0
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    220.0,
+    447.0,
+    228.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0010632,
+ "latency_ms": 7828,
+ "scanned_detected": false
+}

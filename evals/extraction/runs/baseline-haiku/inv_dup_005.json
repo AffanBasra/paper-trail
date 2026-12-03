@@ -1,0 +1,201 @@
+{
+ "doc_name": "inv_dup_005",
+ "fields": {
+  "seller_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    139.68,
+    92.64,
+    190.08,
+    104.16
+   ]
+  },
+  "seller_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    139.68,
+    104.64,
+    210.72,
+    117.12
+   ]
+  },
+  "buyer_name": {
+   "value": "LAHORE PAPER PRODUCTS",
+   "text": "LAHORE PAPER PRODUCTS",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    336.96,
+    60.0,
+    474.24,
+    73.92
+   ]
+  },
+  "buyer_ntn": {
+   "value": "6777387-2",
+   "text": "6777387-2",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    431.04,
+    88.32,
+    478.56,
+    100.32
+   ]
+  },
+  "invoice_number": {
+   "value": "LA-7154",
+   "text": "LA-7154",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    138.72,
+    130.56,
+    179.04,
+    143.04
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-18",
+   "text": "18/07/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    138.72,
+    142.56,
+    182.88,
+    154.56
+   ]
+  },
+  "po_number": {
+   "value": "2026/44",
+   "text": "PO 2026/44",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    138.72,
+    154.56,
+    194.4,
+    167.04
+   ]
+  },
+  "value_excl_tax": {
+   "value": "38520.00",
+   "text": "Rs 38,520.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    484.32,
+    254.4,
+    549.6,
+    266.4
+   ]
+  },
+  "sales_tax": {
+   "value": "6933.60",
+   "text": "Rs 6,933.60",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    492.0,
+    268.8,
+    550.56,
+    280.8
+   ]
+  },
+  "total": {
+   "value": "45453.60",
+   "text": "Rs 45,453.60",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    483.84,
+    282.24,
+    549.12,
+    294.72
+   ]
+  },
+  "lines[1].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    44.64,
+    216.96,
+    177.12,
+    230.88
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "0904.2200",
+   "text": "0904.2200",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    204.48,
+    219.36,
+    250.56,
+    232.32
+   ]
+  },
+  "lines[1].qty": {
+   "value": "9",
+   "text": "9",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    296.16,
+    221.76,
+    303.84,
+    231.84
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    337.44,
+    221.28,
+    377.28,
+    233.76
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "38520.00",
+   "text": "38,520.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    422.88,
+    222.72,
+    466.08,
+    235.2
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "6933.60",
+   "text": "6,933.60",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    510.72,
+    224.16,
+    550.56,
+    236.64
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0017592,
+ "latency_ms": 12031,
+ "scanned_detected": true
+}

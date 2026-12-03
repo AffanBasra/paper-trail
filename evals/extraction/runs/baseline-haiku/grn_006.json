@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_006",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0006",
+   "text": "GRN-2026-0006",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-28",
+   "text": "28/08/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-006",
+   "text": "PO2026-006",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Karakoram Rice Mills",
+   "text": "Karakoram Rice Mills",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    185.0,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Cooking Oil 5L",
+   "text": "Cooking Oil 5L",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    118.46,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    120.69,
+    158.0,
+    131.8,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "43",
+   "text": "43",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.00047430000000000004,
+ "latency_ms": 6108,
+ "scanned_detected": false
+}

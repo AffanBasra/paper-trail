@@ -1,0 +1,166 @@
+{
+ "doc_name": "grn_009",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0009",
+   "text": "GRN-2026-0009",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    465.6,
+    80.64,
+    531.36,
+    95.04
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-21",
+   "text": "21/08/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    463.68,
+    92.64,
+    509.76,
+    107.04
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/9",
+   "text": "PO 2026/9",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    465.12,
+    104.64,
+    506.4,
+    118.56
+   ]
+  },
+  "supplier_name": {
+   "value": "MARGALLA BEVERAGES",
+   "text": "MARGALLA BEVERAGES",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    108.96,
+    72.0,
+    214.56,
+    86.88
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    72.96,
+    148.8,
+    138.72,
+    161.76
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    302.4,
+    154.56,
+    326.88,
+    167.52
+   ]
+  },
+  "lines[1].qty": {
+   "value": "48",
+   "text": "48",
+   "confidence": 0.4,
+   "page": 1,
+   "box": [
+    130.56,
+    150.24,
+    138.72,
+    161.76
+   ]
+  },
+  "lines[2].description": {
+   "value": "Basmati Rice 25kg",
+   "text": "Basmati Rice 25kg",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    72.0,
+    163.2,
+    139.2,
+    178.08
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.7
+  },
+  "lines[2].qty": {
+   "value": "108",
+   "text": "108",
+   "confidence": 0.7
+  },
+  "lines[3].description": {
+   "value": "Face Cream 50g \u00d7 24",
+   "text": "Face Cream 50g \u00d7 24",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    71.52,
+    177.12,
+    149.76,
+    192.48
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.7
+  },
+  "lines[3].qty": {
+   "value": "120",
+   "text": "120",
+   "confidence": 0.7
+  },
+  "lines[4].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    72.0,
+    190.56,
+    147.84,
+    205.92
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    301.44,
+    196.8,
+    325.92,
+    209.76
+   ]
+  },
+  "lines[4].qty": {
+   "value": "112",
+   "text": "112",
+   "confidence": 0.6
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0010684000000000002,
+ "latency_ms": 9796,
+ "scanned_detected": true
+}

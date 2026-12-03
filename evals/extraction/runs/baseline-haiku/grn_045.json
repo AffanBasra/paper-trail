@@ -1,0 +1,201 @@
+{
+ "doc_name": "grn_045",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0045",
+   "text": "GRN-2026-0045",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    456.48,
+    76.32,
+    521.76,
+    89.76
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-02",
+   "text": "02/08/2026",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    456.48,
+    89.28,
+    501.6,
+    101.28
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-045",
+   "text": "PO2026-045",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    456.48,
+    101.28,
+    507.36,
+    113.76
+   ]
+  },
+  "supplier_name": {
+   "value": "CHENAB PACKAGING",
+   "text": "CHENAB PACKAGING",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    101.76,
+    76.32,
+    193.92,
+    88.32
+   ]
+  },
+  "lines[1].description": {
+   "value": "Mineral Water 1.5L x 6",
+   "text": "Mineral Water 1.5L x 6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    68.64,
+    154.08,
+    147.36,
+    165.6
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.64,
+    155.04,
+    315.36,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "101",
+   "text": "101",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    420.0,
+    155.52,
+    431.52,
+    167.04
+   ]
+  },
+  "lines[2].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    67.2,
+    169.44,
+    144.48,
+    180.48
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    298.08,
+    169.92,
+    321.12,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "7",
+   "text": "7",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    424.8,
+    170.4,
+    433.92,
+    181.44
+   ]
+  },
+  "lines[3].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    67.2,
+    182.4,
+    123.36,
+    194.88
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    298.08,
+    183.84,
+    321.12,
+    195.36
+   ]
+  },
+  "lines[3].qty": {
+   "value": "43",
+   "text": "43",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    423.36,
+    183.84,
+    431.04,
+    195.84
+   ]
+  },
+  "lines[4].description": {
+   "value": "Iodised Salt 800g x 24",
+   "text": "lodised Salt 800g \u00d7 24",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    65.28,
+    197.28,
+    145.92,
+    209.76
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    297.6,
+    197.76,
+    320.64,
+    209.28
+   ]
+  },
+  "lines[4].qty": {
+   "value": "64",
+   "text": "64",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    423.84,
+    197.76,
+    432.0,
+    210.24
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0008441,
+ "latency_ms": 8546,
+ "scanned_detected": true
+}

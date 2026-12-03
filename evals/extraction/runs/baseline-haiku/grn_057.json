@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_057",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0057",
+   "text": "GRN-2026-0057",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-13",
+   "text": "13/10/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-057",
+   "text": "PO2026-057",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "ZAITOON EDIBLE OILS",
+   "text": "ZAITOON EDIBLE OILS",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    197.53,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    149.14,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "100",
+   "text": "100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.66,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0004817,
+ "latency_ms": 6515,
+ "scanned_detected": false
+}

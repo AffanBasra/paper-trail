@@ -1,0 +1,417 @@
+{
+ "doc_name": "inv_dup_003",
+ "fields": {
+  "supplier_name": {
+   "value": "IQBAL DISTRIBUTION SERVICES",
+   "text": "IQBAL DISTRIBUTION SERVICES",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.24,
+    54.72,
+    216.96,
+    70.08
+   ]
+  },
+  "seller_ntn": {
+   "value": "3787558-8",
+   "text": "3787558-8",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    138.24,
+    84.0,
+    181.44,
+    95.52
+   ]
+  },
+  "seller_strn": {
+   "value": "7753396360576",
+   "text": "7753396360576",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    137.28,
+    95.52,
+    204.48,
+    107.52
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    333.6,
+    134.88,
+    435.84,
+    148.8
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    428.16,
+    160.8,
+    471.36,
+    172.32
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    427.2,
+    172.32,
+    492.0,
+    184.32
+   ]
+  },
+  "invoice_number": {
+   "value": "IQ-5728",
+   "text": "IQ-5728",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    429.12,
+    59.04,
+    460.32,
+    70.56
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-09-22",
+   "text": "22 September 2026",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    429.12,
+    70.08,
+    507.36,
+    84.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-030",
+   "text": "PO2026-030",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    430.08,
+    81.6,
+    480.48,
+    95.04
+   ]
+  },
+  "value_excl_tax": {
+   "value": "340462.00",
+   "text": "340462.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    487.68,
+    285.12,
+    531.36,
+    297.12
+   ]
+  },
+  "sales_tax": {
+   "value": "61283.16",
+   "text": "61283.16",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    492.96,
+    299.04,
+    529.92,
+    311.52
+   ]
+  },
+  "discount": {
+   "value": "1000.00",
+   "text": "1000.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.72,
+    313.92,
+    531.36,
+    325.92
+   ]
+  },
+  "total": {
+   "value": "400745.16",
+   "text": "400745.16",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    487.68,
+    327.84,
+    530.88,
+    339.36
+   ]
+  },
+  "lines[1].description": {
+   "value": "Juice 1L x 12",
+   "text": "Juice 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    63.36,
+    222.24,
+    112.32,
+    234.24
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    224.64,
+    224.64,
+    247.68,
+    236.16
+   ]
+  },
+  "lines[1].qty": {
+   "value": "64",
+   "text": "64",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    290.88,
+    225.6,
+    298.08,
+    236.16
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2382.00",
+   "text": "2382.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    331.68,
+    224.64,
+    361.44,
+    237.12
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "152448.00",
+   "text": "152448.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    393.6,
+    225.12,
+    431.04,
+    237.6
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    454.08,
+    225.6,
+    466.56,
+    238.08
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "27440.64",
+   "text": "27440.64",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    497.28,
+    226.08,
+    530.88,
+    238.56
+   ]
+  },
+  "lines[2].description": {
+   "value": "Safety Matches x 100",
+   "text": "Safety Matches x 100",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    63.36,
+    236.16,
+    142.56,
+    249.6
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    224.64,
+    238.56,
+    247.68,
+    250.08
+   ]
+  },
+  "lines[2].qty": {
+   "value": "6",
+   "text": "6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    292.32,
+    240.0,
+    300.0,
+    250.08
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1127.00",
+   "text": "1127.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    331.68,
+    238.56,
+    362.88,
+    251.52
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "6762.00",
+   "text": "6762.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    401.76,
+    238.56,
+    432.48,
+    251.52
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    453.6,
+    240.48,
+    467.52,
+    251.52
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "1217.16",
+   "text": "1217.16",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    503.04,
+    240.96,
+    532.32,
+    252.48
+   ]
+  },
+  "lines[3].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    63.84,
+    250.56,
+    120.0,
+    264.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    223.2,
+    252.96,
+    241.92,
+    264.96
+   ]
+  },
+  "lines[3].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    286.08,
+    253.44,
+    300.48,
+    264.96
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "1604.00",
+   "text": "1604.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    332.16,
+    253.92,
+    361.44,
+    265.44
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "181252.00",
+   "text": "181252.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    393.12,
+    253.44,
+    432.48,
+    265.92
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    454.08,
+    254.4,
+    466.56,
+    266.88
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "32625.36",
+   "text": "32625.36",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    497.28,
+    254.4,
+    530.88,
+    266.4
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0016705,
+ "latency_ms": 9953,
+ "scanned_detected": true
+}

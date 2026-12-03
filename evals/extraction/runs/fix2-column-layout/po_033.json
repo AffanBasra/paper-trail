@@ -1,0 +1,201 @@
+{
+ "doc_name": "po_033",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0033",
+   "text": "PO-2026-0033",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-08-30",
+   "text": "30-Aug-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Khyber Matches",
+   "text": "Khyber Matches",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    105.03,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "4515850-6",
+   "text": "4515850-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    106.91,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    270.23,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "79",
+   "text": "79",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    129.14,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    270.23,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "66",
+   "text": "66",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Juice 1L x 12",
+   "text": "Juice 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    206.0,
+    113.14,
+    214.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    206.0,
+    280.01,
+    214.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "26",
+   "text": "26",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    206.0,
+    367.0,
+    214.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2382.00",
+   "text": "2,382.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    206.0,
+    447.0,
+    214.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.000902,
+ "latency_ms": 7218,
+ "scanned_detected": false
+}

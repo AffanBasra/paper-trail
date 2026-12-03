@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_041",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0041",
+   "text": "GRN-2026-0041",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-05",
+   "text": "05/09/2026",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/41",
+   "text": "PO 2026/41",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "CHENAB PACKAGING",
+   "text": "CHENAB PACKAGING",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    193.52,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    142.92,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "93",
+   "text": "93",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    132.69,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "20",
+   "text": "20",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    166.93,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    186.0,
+    320.01,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "86",
+   "text": "86",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006948,
+ "latency_ms": 7735,
+ "scanned_detected": false
+}

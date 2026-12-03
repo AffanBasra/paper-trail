@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_006",
+ "fields": {
+  "supplier_name": {
+   "value": "KARAKORAM RICE MILLS",
+   "text": "KARAKORAM RICE MILLS",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    41.76,
+    56.64,
+    179.52,
+    70.56
+   ]
+  },
+  "seller_ntn": {
+   "value": "8182278-2",
+   "text": "8182278-2",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.84,
+    84.96,
+    179.04,
+    96.48
+   ]
+  },
+  "seller_strn": {
+   "value": "5896383465787",
+   "text": "5896383465787",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.84,
+    96.96,
+    200.64,
+    108.48
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    41.76,
+    134.4,
+    143.52,
+    146.88
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.36,
+    158.4,
+    180.48,
+    171.36
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.36,
+    169.92,
+    201.12,
+    183.36
+   ]
+  },
+  "invoice_number": {
+   "value": "KA-2868",
+   "text": "KA-2868",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    436.32,
+    58.08,
+    472.32,
+    69.6
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "250983-310826144910-0034",
+   "text": "250983-310826144910-0034",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.84,
+    93.6,
+    552.0,
+    105.12
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-31",
+   "text": "31-08-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.84,
+    68.16,
+    481.44,
+    82.08
+   ]
+  },
+  "po_number": {
+   "value": "po#0006",
+   "text": "po#0006",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    436.8,
+    81.6,
+    471.84,
+    94.56
+   ]
+  },
+  "value_excl_tax": {
+   "value": "184440.00",
+   "text": "184,440.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    512.64,
+    254.88,
+    558.24,
+    268.32
+   ]
+  },
+  "sales_tax": {
+   "value": "33199.20",
+   "text": "33,199.20",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    518.4,
+    269.76,
+    557.28,
+    282.72
+   ]
+  },
+  "total": {
+   "value": "217639.20",
+   "text": "217,639.20",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    513.12,
+    284.64,
+    557.76,
+    296.16
+   ]
+  },
+  "lines[1].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    64.8,
+    223.2,
+    131.52,
+    236.64
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    215.04,
+    225.6,
+    252.96,
+    235.68
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    118.56,
+    224.16,
+    131.52,
+    236.64
+   ]
+  },
+  "lines[1].qty": {
+   "value": "60",
+   "text": "60",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    334.56,
+    225.6,
+    345.12,
+    236.16
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    373.44,
+    225.12,
+    404.16,
+    236.64
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "184440.00",
+   "text": "184,440.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    432.96,
+    224.64,
+    473.76,
+    237.6
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    486.24,
+    225.12,
+    501.6,
+    237.6
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "33199.20",
+   "text": "33,199.20",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    523.68,
+    225.6,
+    558.24,
+    237.12
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0012309,
+ "latency_ms": 9968,
+ "scanned_detected": true
+}

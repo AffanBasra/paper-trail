@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_029",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0029",
+   "text": "GRN-2026-0029",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    459.36,
+    77.76,
+    524.64,
+    91.2
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-22",
+   "text": "22/10/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    458.4,
+    89.76,
+    504.48,
+    103.2
+   ]
+  },
+  "po_number": {
+   "value": "po#0029",
+   "text": "po#0029",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    458.88,
+    102.72,
+    492.96,
+    116.16
+   ]
+  },
+  "supplier_name": {
+   "value": "Zaitoon Edible Oils",
+   "text": "Zaitoon Edible Oils",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    103.2,
+    75.84,
+    180.0,
+    88.32
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    70.08,
+    152.64,
+    151.68,
+    164.64
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    299.52,
+    155.52,
+    322.56,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "102",
+   "text": "102",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    420.96,
+    156.0,
+    433.92,
+    168.96
+   ]
+  },
+  "lines[2].description": {
+   "value": "Basmati Rice 25kg",
+   "text": "Basmati Rice 25kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    68.64,
+    167.04,
+    134.88,
+    179.52
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    298.56,
+    169.92,
+    314.4,
+    182.88
+   ]
+  },
+  "lines[2].qty": {
+   "value": "25",
+   "text": "25",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    424.8,
+    170.88,
+    432.48,
+    182.88
+   ]
+  },
+  "lines[3].description": {
+   "value": "Face Cream 50g \u00d7 24",
+   "text": "Face Cream 50g \u00d7 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    68.16,
+    181.44,
+    145.92,
+    193.44
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    299.52,
+    182.4,
+    321.6,
+    195.36
+   ]
+  },
+  "lines[3].qty": {
+   "value": "68",
+   "text": "68",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    424.8,
+    184.8,
+    432.48,
+    196.8
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005976,
+ "latency_ms": 6843,
+ "scanned_detected": true
+}

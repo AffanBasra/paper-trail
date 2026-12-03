@@ -1,0 +1,153 @@
+{
+ "doc_name": "po_049",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0049",
+   "text": "PO-2026-0049",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-10-01",
+   "text": "01-Oct-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    525.02,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Rizwan Hosiery",
+   "text": "Rizwan Hosiery",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    102.5,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "5740748-2",
+   "text": "5740748-2",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    140.72,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "53",
+   "text": "53",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "5059.00",
+   "text": "5,059.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    147.82,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.9,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "91",
+   "text": "91",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3167.00",
+   "text": "3,167.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0008018,
+ "latency_ms": 6312,
+ "scanned_detected": false
+}

@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_051",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0051",
+   "text": "GRN-2026-0051",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    450.24,
+    73.92,
+    514.56,
+    85.44
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-28",
+   "text": "28/08/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    450.72,
+    86.4,
+    493.44,
+    97.92
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-051",
+   "text": "PO2026-051",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    449.76,
+    98.4,
+    501.12,
+    109.92
+   ]
+  },
+  "supplier_name": {
+   "value": "Noor Jahan Cosmetics",
+   "text": "Noor Jahan Cosmetics",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    94.56,
+    78.72,
+    186.24,
+    93.6
+   ]
+  },
+  "lines[1].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    61.44,
+    158.4,
+    117.6,
+    170.4
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    292.32,
+    155.52,
+    315.36,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    413.76,
+    153.12,
+    428.16,
+    164.64
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.00048290000000000003,
+ "latency_ms": 4687,
+ "scanned_detected": true
+}
