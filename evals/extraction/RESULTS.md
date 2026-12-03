@@ -54,7 +54,43 @@ False alarms: 0/37 clean invoices flagged by a rule or the match
 Box accuracy is below 100% because the locator works from page text alone. Most misses
 are on scans, where OCR splits or merges words differently from the printed field.
 
-## 1. Baseline: claude-haiku-5-5
+## 1. Fix 1: source text without its label
+
+**Problem.** In a first live run, about one in ten boxes was wrong although the value was right.
+The model copied the printed label into `source_text` (`NTN: 4417823-6`, `Inv Serial # KH-4531`),
+so the locator boxed label and value together: 2-3x too wide, IoU 0.25-0.41.
+
+**Change.** One rule in the extraction prompt (`extract.SYSTEM`): source text is only the value,
+never its label, with two examples. Nothing else changed.
+
+**Measured** on the same 12 documents (4 full PO, GRN, invoice chains), claude-haiku-5-5
+through the `claude-cli` provider, 2026-12-03. Match scoring off (database was down).
+
+Before:
+
+| Group | Docs | Errors | Field accuracy % | Box accuracy % | Invented | $/doc | s/doc |
+|---|---|---|---|---|---|---|---|
+| all | 12 | 0 | 86.4 | 90.6 | 3 | 0.00118 | 8.86 |
+| clean | 10 | 0 | 96.3 | 87.7 | 0 | 0.00091 | 7.14 |
+| scanned | 2 | 0 | 65.1 | 100.0 | 3 | 0.00257 | 17.47 |
+
+After:
+
+| Group | Docs | Errors | Field accuracy % | Box accuracy % | Invented | $/doc | s/doc |
+|---|---|---|---|---|---|---|---|
+| all | 12 | 0 | 85.9 | 100.0 | 3 | 0.00115 | 8.56 |
+| clean | 10 | 0 | 95.6 | 100.0 | 0 | 0.00092 | 7.19 |
+| scanned | 2 | 0 | 65.1 | 100.0 | 3 | 0.00229 | 15.43 |
+
+**Result.** Box accuracy 90.6% to 100.0%: every bad box was this problem. Field accuracy is
+unchanged (one value apart, within run-to-run noise), as expected.
+
+**Seen but not fixed here** (next fixes, each measured on its own):
+- Seller and buyer swapped on 2 of 4 invoices (one clean, one scanned): the supplier came
+  back as Ravi Distribution, which is the buyer.
+- On one scan, line item values shifted down by one row and a fifth line was invented.
+
+## 2. Baseline: claude-haiku-5-5
 
 _Pending: Affan runs `uv run paper-trail eval-extraction --run baseline-haiku --sample 20`
 (about $0.02) and pastes the table here._

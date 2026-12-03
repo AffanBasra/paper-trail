@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_003",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0003",
+   "text": "GRN-2026-0003",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-23",
+   "text": "23/07/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0003",
+   "text": "PO-2026-0003",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Khyber Matches",
+   "text": "Khyber Matches",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    165.03,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar",
+   "text": "Sugar",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    87.34,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "50kg Bag",
+   "text": "50kg Bag",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    89.57,
+    158.0,
+    310.23,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "25",
+   "text": "25",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.00046840000000000006,
+ "latency_ms": 4328,
+ "scanned_detected": false
+}
