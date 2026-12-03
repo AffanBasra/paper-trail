@@ -76,3 +76,17 @@ def test_repeated_text_goes_to_the_right_line():
     placed = locate_fields(fields, PdfWords(words, 1, False, {1: 0.0}))
     assert placed["lines[1].sales_tax_rate"].box[1] == 100
     assert placed["lines[2].sales_tax_rate"].box[1] == 114
+
+
+def test_page_text_keeps_side_by_side_blocks_apart():
+    words = [
+        word("Buyer:", 40, 100, 0),
+        word("Barkat", 300, 100, 0),
+        word("Store", 340, 100, 0),
+        word("Ravi", 40, 112, 1),
+        word("Shop", 300, 112, 1),
+    ]
+    lines = PdfWords(words, 1, False).text().splitlines()
+    assert lines[1].strip().startswith("Buyer:") and lines[1].index("Barkat") > 40
+    assert lines[2].index("Shop") == lines[1].index("Barkat")  # same column, same indent
+    assert "Barkat Store" in lines[1]  # words close together stay one phrase

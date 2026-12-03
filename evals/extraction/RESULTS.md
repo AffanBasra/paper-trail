@@ -90,7 +90,44 @@ unchanged (one value apart, within run-to-run noise), as expected.
   back as Ravi Distribution, which is the buyer.
 - On one scan, line item values shifted down by one row and a fifth line was invented.
 
-## 2. Baseline: claude-haiku-5-5
+## 2. Baseline: claude-haiku-5-5 (with Fix 1)
 
-_Pending: Affan runs `uv run paper-trail eval-extraction --run baseline-haiku --sample 20`
-(about $0.02) and pastes the table here._
+All 200 documents, seed 42, `claude-cli` provider, run by Affan on 2026-12-03. Fix 1 was
+already in, so this is the starting point for every later fix.
+
+| Group | Docs | Errors | Field accuracy % | Box accuracy % | Invented | $/doc | s/doc |
+|---|---|---|---|---|---|---|---|
+| all | 200 | 0 | 95.3 | 98.3 | 21 | 0.00113 | 9.05 |
+| clean | 151 | 0 | 96.6 | 99.3 | 11 | 0.00109 | 8.67 |
+| kind:fbr | 30 | 0 | 97.3 | 97.5 | 0 | 0.00171 | 11.38 |
+| kind:manual | 42 | 0 | 90.9 | 99.0 | 21 | 0.00186 | 13.07 |
+| layout:fbr_a | 13 | 0 | 99.2 | 98.4 | 0 | 0.00153 | 9.92 |
+| layout:fbr_b | 2 | 0 | 95.2 | 100.0 | 0 | 0.00156 | 10.22 |
+| layout:fbr_c | 15 | 0 | 96.0 | 96.5 | 0 | 0.00188 | 12.81 |
+| layout:grn | 64 | 0 | 96.4 | 97.4 | 0 | 0.00064 | 7.27 |
+| layout:manual_a | 7 | 0 | 91.0 | 99.4 | 7 | 0.0018 | 12.17 |
+| layout:manual_b | 5 | 0 | 100.0 | 99.4 | 0 | 0.00172 | 11.14 |
+| layout:manual_c | 30 | 0 | 88.9 | 98.8 | 14 | 0.0019 | 13.61 |
+| layout:po | 64 | 0 | 98.3 | 98.9 | 0 | 0.00088 | 7.11 |
+| scanned | 49 | 0 | 92.1 | 95.5 | 10 | 0.00128 | 10.24 |
+
+| Planted problem | Caught |
+|---|---|
+| bad_fbr_number | 5/5 |
+| billed_more_than_received | 6/6 |
+| duplicate_invoice | 6/8 |
+| overcharge | 6/6 |
+| tax_without_strn | 1/6 |
+| wrong_total | 6/6 |
+
+False alarms: 5/37 clean invoices flagged by a rule or the match
+
+**Where it goes wrong** (from the saved answers, re-scored for free):
+- **Seller and buyer swapped on 27 of 72 invoices (37%).** The supplier comes back as Ravi
+  Distribution, the buyer. This one error causes 4 of the 5 missed `tax_without_strn` (the
+  buyer's STRN is read as the seller's, so an unregistered seller looks registered; that is
+  also 11 of the 21 invented values), 1 missed duplicate and 1 false alarm.
+- **Line items on scans**: rows shifted or invented on a few scans, giving most of the other
+  false alarms (overcharge / billed more than received on lines that are fine).
+- Descriptions and units split differently from the printed item (`Sugar` + `50kg Bag` for
+  `Sugar 50kg` + `Bag`): about 40 values, harmless to matching so far.

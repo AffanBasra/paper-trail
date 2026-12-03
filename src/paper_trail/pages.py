@@ -15,6 +15,8 @@ import pdfplumber
 import pypdfium2 as pdfium
 
 OCR_DPI = 150
+BLOCK_GAP = 15  # points: a wider gap between words on one line starts a new block
+POINTS_PER_CHAR = 4.5  # page text: one character column per this many points across
 _ocr_engine = None
 
 
@@ -37,15 +39,25 @@ class PdfWords:
     skew: dict[int, float] = field(default_factory=dict)  # page -> radians, + = turned clockwise
 
     def text(self) -> str:
-        """The page text, line by line, for the extraction prompt."""
+        """The page text, line by line, for the extraction prompt.
+
+        A wide gap between two words on a line means a new block starts (seller on the
+        left, buyer on the right). That block is moved to the character column matching
+        its position on the page, so the two sides stay visibly apart instead of running
+        together into one misleading line such as "Buyer: <seller's name>".
+        """
         lines, last = [], None
         for w in self.words:
-            if last and w.page == last.page and w.line == last.line:
+            same_line = last and w.page == last.page and w.line == last.line
+            if same_line and w.x0 - last.x1 > BLOCK_GAP:
+                column = max(int(w.x0 / POINTS_PER_CHAR), len(lines[-1]) + 3)
+                lines[-1] = lines[-1].ljust(column) + w.text
+            elif same_line:
                 lines[-1] += " " + w.text
             else:
                 if last is None or w.page != last.page:
                     lines.append(f"--- page {w.page} ---")
-                lines.append(w.text)
+                lines.append(" " * int(w.x0 / POINTS_PER_CHAR) + w.text)
             last = w
         return "\n".join(lines)
 
