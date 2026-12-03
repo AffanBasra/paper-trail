@@ -1,0 +1,405 @@
+{
+ "doc_name": "inv_043",
+ "fields": {
+  "supplier_name": {
+   "value": "IQBAL DISTRIBUTION SERVICES",
+   "text": "IQBAL DISTRIBUTION SERVICES",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    60.0,
+    214.19,
+    71.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "3787558-8",
+   "text": "3787558-8",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    178.03,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "7753396360576",
+   "text": "7753396360576",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    200.05,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    330.0,
+    138.0,
+    432.02,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    162.0,
+    468.03,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    174.0,
+    490.05,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "IQ-2196",
+   "text": "IQ-2196",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    60.0,
+    457.52,
+    69.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-28",
+   "text": "28 July 2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    72.0,
+    476.03,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-043",
+   "text": "PO2026-043",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    84.0,
+    476.03,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "274103.00",
+   "text": "274103.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    486.47,
+    286.0,
+    529.0,
+    295.0
+   ]
+  },
+  "sales_tax": {
+   "value": "49338.54",
+   "text": "49338.54",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    491.47,
+    300.0,
+    529.0,
+    309.0
+   ]
+  },
+  "total": {
+   "value": "323541.54",
+   "text": "323541.54",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    486.47,
+    314.0,
+    529.0,
+    323.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Safety Matches x 100",
+   "text": "Safety Matches x 100",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    62.0,
+    228.0,
+    138.93,
+    236.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    222.0,
+    228.0,
+    246.01,
+    236.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "21",
+   "text": "21",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    288.1,
+    228.0,
+    297.0,
+    236.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1127.00",
+   "text": "1127.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    330.09,
+    228.0,
+    359.0,
+    236.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "23667.00",
+   "text": "23667.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    395.64,
+    228.0,
+    429.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    450.99,
+    228.0,
+    467.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "4260.06",
+   "text": "4260.06",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    500.09,
+    228.0,
+    529.0,
+    236.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    62.0,
+    242.0,
+    117.58,
+    250.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    222.0,
+    242.0,
+    239.78,
+    250.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "70",
+   "text": "70",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    288.1,
+    242.0,
+    297.0,
+    250.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1604.00",
+   "text": "1604.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    330.09,
+    242.0,
+    359.0,
+    250.0
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "112280.00",
+   "text": "112280.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    391.19,
+    242.0,
+    429.0,
+    250.0
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    450.99,
+    242.0,
+    467.0,
+    250.0
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "20210.40",
+   "text": "20210.40",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    495.64,
+    242.0,
+    529.0,
+    250.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Juice 1L x 12",
+   "text": "Juice 1L x 12",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    62.0,
+    256.0,
+    109.14,
+    264.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    222.0,
+    256.0,
+    246.01,
+    264.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "58",
+   "text": "58",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    288.1,
+    256.0,
+    297.0,
+    264.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2382.00",
+   "text": "2382.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    330.09,
+    256.0,
+    359.0,
+    264.0
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "138156.00",
+   "text": "138156.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    391.19,
+    256.0,
+    429.0,
+    264.0
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    450.99,
+    256.0,
+    467.0,
+    264.0
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "24868.08",
+   "text": "24868.08",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    495.64,
+    256.0,
+    529.0,
+    264.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

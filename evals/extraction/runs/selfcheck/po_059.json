@@ -1,0 +1,105 @@
+{
+ "doc_name": "po_059",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0059",
+   "text": "PO-2026-0059",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-07-12",
+   "text": "12-Jul-2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    522.52,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Sohni Detergents",
+   "text": "Sohni Detergents",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    109.53,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "2051834-7",
+   "text": "2051834-7",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    106.91,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    270.23,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "61",
+   "text": "61",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

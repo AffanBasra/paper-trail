@@ -1,0 +1,393 @@
+{
+ "doc_name": "inv_004",
+ "fields": {
+  "supplier_name": {
+   "value": "CHENAB PACKAGING",
+   "text": "CHENAB PACKAGING",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    49.44,
+    51.84,
+    166.56,
+    66.72
+   ]
+  },
+  "seller_ntn": {
+   "value": "7247317-8",
+   "text": "7247317-8",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    143.04,
+    81.6,
+    182.4,
+    94.08
+   ]
+  },
+  "seller_strn": {
+   "value": "2080132677360",
+   "text": "2080132677360",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    142.56,
+    93.6,
+    201.12,
+    106.08
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    46.56,
+    129.12,
+    145.92,
+    143.52
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    140.64,
+    155.52,
+    181.92,
+    168.48
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    140.16,
+    168.0,
+    200.64,
+    180.96
+   ]
+  },
+  "invoice_number": {
+   "value": "CH-7229",
+   "text": "CH-7229",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    463.68,
+    60.96,
+    499.2,
+    74.4
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-10",
+   "text": "10.08.2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    464.64,
+    72.96,
+    504.96,
+    85.92
+   ]
+  },
+  "po_number": {
+   "value": "po#0004",
+   "text": "po#0004",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    464.16,
+    85.44,
+    495.36,
+    98.88
+   ]
+  },
+  "value_excl_tax": {
+   "value": "293852.00",
+   "text": "293,852.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    509.28,
+    297.6,
+    550.08,
+    309.6
+   ]
+  },
+  "sales_tax": {
+   "value": "52893.36",
+   "text": "52,893.36",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    513.6,
+    311.52,
+    549.6,
+    324.48
+   ]
+  },
+  "total": {
+   "value": "346745.36",
+   "text": "346,745.36",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    509.76,
+    324.96,
+    550.08,
+    338.4
+   ]
+  },
+  "lines[1].description": {
+   "value": "Mineral Water 1.5L x 6",
+   "text": "Mineral Water 1.5L x 6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    78.72,
+    214.56,
+    154.56,
+    228.48
+   ]
+  },
+  "lines[1].qty": {
+   "value": "55",
+   "text": "55",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    308.16,
+    221.28,
+    318.24,
+    231.84
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "438.00",
+   "text": "438.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    365.76,
+    222.72,
+    386.88,
+    233.28
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "24090.00",
+   "text": "24,090.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    439.68,
+    223.2,
+    471.84,
+    235.68
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "4336.20",
+   "text": "4,336.20",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    523.68,
+    225.12,
+    552.96,
+    238.08
+   ]
+  },
+  "lines[2].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    76.8,
+    228.96,
+    171.84,
+    242.88
+   ]
+  },
+  "lines[2].qty": {
+   "value": "56",
+   "text": "56",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    309.12,
+    235.68,
+    316.32,
+    246.24
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.08,
+    235.68,
+    386.4,
+    248.16
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "239680.00",
+   "text": "239,680.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    436.32,
+    237.12,
+    472.32,
+    249.12
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "43142.40",
+   "text": "43,142.40",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    520.32,
+    239.04,
+    552.48,
+    251.04
+   ]
+  },
+  "lines[3].description": {
+   "value": "Iodised Salt 800g x 24",
+   "text": "Iodised Salt 800g x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    74.88,
+    243.36,
+    149.76,
+    256.32
+   ]
+  },
+  "lines[3].qty": {
+   "value": "12",
+   "text": "12",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    309.12,
+    249.12,
+    316.8,
+    260.16
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "1131.00",
+   "text": "1,131.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.08,
+    249.6,
+    386.4,
+    261.6
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "13572.00",
+   "text": "13,572.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    439.2,
+    251.52,
+    471.36,
+    263.52
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "2442.96",
+   "text": "2,442.96",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    522.72,
+    253.44,
+    551.04,
+    265.44
+   ]
+  },
+  "lines[4].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    75.84,
+    256.8,
+    137.76,
+    269.28
+   ]
+  },
+  "lines[4].qty": {
+   "value": "5",
+   "text": "5",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    309.12,
+    263.52,
+    317.28,
+    274.08
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.56,
+    264.0,
+    386.88,
+    275.52
+   ]
+  },
+  "lines[4].value_excl_tax": {
+   "value": "16510.00",
+   "text": "16,510.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    440.16,
+    266.88,
+    471.84,
+    276.96
+   ]
+  },
+  "lines[4].sales_tax": {
+   "value": "2971.80",
+   "text": "2,971.80",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    522.72,
+    266.88,
+    552.96,
+    279.84
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": true
+}

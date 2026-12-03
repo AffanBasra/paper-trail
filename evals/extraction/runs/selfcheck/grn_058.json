@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_058",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0058",
+   "text": "GRN-2026-0058",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-12",
+   "text": "12/09/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "po#0058",
+   "text": "po#0058",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    490.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "ASKARI TISSUES",
+   "text": "ASKARI TISSUES",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    174.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Shampoo 400ml x 12",
+   "text": "Shampoo 400ml x 12",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    141.59,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "53",
+   "text": "53",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    142.47,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "57",
+   "text": "57",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

@@ -1,0 +1,549 @@
+{
+ "doc_name": "inv_060",
+ "fields": {
+  "supplier_name": {
+   "value": "Sindh Sugar Agency",
+   "text": "Sindh Sugar Agency",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    38.4,
+    61.44,
+    156.96,
+    73.92
+   ]
+  },
+  "seller_ntn": {
+   "value": "5919058-6",
+   "text": "5919058-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.0,
+    87.36,
+    181.92,
+    98.4
+   ]
+  },
+  "seller_strn": {
+   "value": "6185067165726",
+   "text": "6185067165726",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.48,
+    99.36,
+    204.0,
+    110.4
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    326.88,
+    70.08,
+    474.24,
+    82.08
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.88,
+    94.56,
+    472.8,
+    105.6
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.88,
+    106.56,
+    492.48,
+    117.6
+   ]
+  },
+  "invoice_number": {
+   "value": "SI-3739",
+   "text": "SI-3739",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.96,
+    124.32,
+    170.88,
+    135.84
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "977694-271026131731-0001",
+   "text": "977694-271026131731-0001",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.48,
+    159.84,
+    263.04,
+    170.88
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-11-03",
+   "text": "03 Nov 2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.48,
+    136.32,
+    193.44,
+    147.36
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-060",
+   "text": "PO2026-060",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    132.48,
+    148.32,
+    187.68,
+    159.36
+   ]
+  },
+  "value_excl_tax": {
+   "value": "906767.00",
+   "text": "Rs 906,767.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    492.0,
+    287.04,
+    562.56,
+    298.56
+   ]
+  },
+  "sales_tax": {
+   "value": "163218.06",
+   "text": "Rs 163,218.06",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    491.04,
+    301.44,
+    563.52,
+    312.48
+   ]
+  },
+  "total": {
+   "value": "1069985.06",
+   "text": "Rs 1,069,985.06",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    480.96,
+    314.88,
+    563.52,
+    327.36
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    58.56,
+    217.44,
+    136.8,
+    228.48
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1101.0000",
+   "text": "1101.0000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    189.12,
+    216.96,
+    232.8,
+    227.04
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    283.2,
+    216.96,
+    298.08,
+    227.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "104",
+   "text": "104",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    263.04,
+    216.96,
+    278.4,
+    227.04
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    351.36,
+    216.0,
+    389.76,
+    226.08
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "242424.00",
+   "text": "242,424.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.68,
+    215.04,
+    464.64,
+    226.08
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.88,
+    215.04,
+    498.72,
+    225.6
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "43636.32",
+   "text": "43,636.32",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    518.88,
+    215.04,
+    562.08,
+    224.64
+   ]
+  },
+  "lines[2].description": {
+   "value": "Iodised Salt 800g x 24",
+   "text": "Iodised Salt 800g x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    59.04,
+    231.36,
+    165.12,
+    242.4
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "2501.0000",
+   "text": "2501.0000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    189.12,
+    230.88,
+    232.8,
+    240.96
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    282.24,
+    229.92,
+    311.52,
+    240.96
+   ]
+  },
+  "lines[2].qty": {
+   "value": "15",
+   "text": "15",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    267.84,
+    229.92,
+    278.4,
+    240.96
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1131.00",
+   "text": "1,131.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    351.84,
+    229.92,
+    390.24,
+    240.0
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "16965.00",
+   "text": "16,965.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    420.48,
+    228.96,
+    464.16,
+    240.0
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.4,
+    228.0,
+    499.68,
+    240.0
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "3053.70",
+   "text": "3,053.70",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    524.16,
+    228.0,
+    563.52,
+    239.52
+   ]
+  },
+  "lines[3].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    59.04,
+    246.72,
+    145.44,
+    256.32
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    189.12,
+    244.32,
+    232.8,
+    255.36
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    131.04,
+    246.72,
+    145.44,
+    256.32
+   ]
+  },
+  "lines[3].qty": {
+   "value": "97",
+   "text": "97",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    268.32,
+    243.84,
+    279.36,
+    255.36
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    351.84,
+    244.32,
+    390.24,
+    254.4
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "298178.00",
+   "text": "298,178.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.2,
+    243.36,
+    464.16,
+    253.92
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.88,
+    243.36,
+    498.72,
+    253.92
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "53672.04",
+   "text": "53,672.04",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    519.84,
+    243.36,
+    563.52,
+    253.44
+   ]
+  },
+  "lines[4].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    58.56,
+    260.64,
+    159.36,
+    270.24
+   ]
+  },
+  "lines[4].hs_code": {
+   "value": "3402.9000",
+   "text": "3402.9000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    189.6,
+    259.2,
+    232.8,
+    268.8
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    284.64,
+    258.72,
+    311.04,
+    269.76
+   ]
+  },
+  "lines[4].qty": {
+   "value": "120",
+   "text": "120",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    264.0,
+    258.72,
+    277.92,
+    269.76
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    351.36,
+    256.32,
+    392.16,
+    268.8
+   ]
+  },
+  "lines[4].value_excl_tax": {
+   "value": "349200.00",
+   "text": "349,200.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    416.16,
+    258.24,
+    464.16,
+    267.84
+   ]
+  },
+  "lines[4].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.88,
+    257.28,
+    498.72,
+    267.84
+   ]
+  },
+  "lines[4].sales_tax": {
+   "value": "62856.00",
+   "text": "62,856.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    519.84,
+    257.28,
+    563.52,
+    267.36
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": true
+}

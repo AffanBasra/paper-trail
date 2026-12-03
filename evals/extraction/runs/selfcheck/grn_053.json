@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_053",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0053",
+   "text": "GRN-2026-0053",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    464.16,
+    80.64,
+    529.92,
+    95.04
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-21",
+   "text": "21/07/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    463.2,
+    93.12,
+    508.32,
+    106.08
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-053",
+   "text": "PO2026-053",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    462.24,
+    104.64,
+    515.52,
+    119.04
+   ]
+  },
+  "supplier_name": {
+   "value": "SITARA HOME CARE",
+   "text": "SITARA HOME CARE",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    107.04,
+    72.0,
+    198.24,
+    86.88
+   ]
+  },
+  "lines[1].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    72.48,
+    149.28,
+    156.48,
+    163.2
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    301.92,
+    154.56,
+    328.8,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "69",
+   "text": "69",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    429.12,
+    158.4,
+    436.8,
+    170.4
+   ]
+  },
+  "lines[2].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    72.0,
+    163.68,
+    140.16,
+    176.16
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    303.84,
+    168.96,
+    327.36,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "63",
+   "text": "63",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    427.68,
+    173.76,
+    438.24,
+    184.32
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": true
+}

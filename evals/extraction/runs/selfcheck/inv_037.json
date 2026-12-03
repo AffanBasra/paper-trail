@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_037",
+ "fields": {
+  "supplier_name": {
+   "value": "CRESCENT DAIRY SUPPLIES",
+   "text": "CRESCENT DAIRY SUPPLIES",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    60.0,
+    195.24,
+    71.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "1379176-9",
+   "text": "1379176-9",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    178.03,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "4676320163287",
+   "text": "4676320163287",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    200.05,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    138.0,
+    142.02,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    162.0,
+    178.03,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    174.0,
+    200.05,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "CR-8793",
+   "text": "CR-8793",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    435.0,
+    60.0,
+    471.01,
+    69.0
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "827889-150726154159-0001",
+   "text": "827889-150726154159-0001",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    435.0,
+    96.0,
+    551.08,
+    105.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-21",
+   "text": "21-07-2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    435.0,
+    72.0,
+    481.03,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "po#0037",
+   "text": "po#0037",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    435.0,
+    84.0,
+    470.03,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "52969.00",
+   "text": "52,969.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    516.97,
+    258.0,
+    557.0,
+    267.0
+   ]
+  },
+  "sales_tax": {
+   "value": "9534.42",
+   "text": "9,534.42",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    521.97,
+    272.0,
+    557.0,
+    281.0
+   ]
+  },
+  "total": {
+   "value": "62503.42",
+   "text": "62,503.42",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    516.97,
+    286.0,
+    557.0,
+    295.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Safety Matches x 100",
+   "text": "Safety Matches x 100",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    64.0,
+    228.0,
+    140.93,
+    236.0
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3605.0000",
+   "text": "3605.0000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    214.0,
+    228.0,
+    251.81,
+    236.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    272.0,
+    228.0,
+    296.01,
+    236.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "47",
+   "text": "47",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    334.1,
+    228.0,
+    343.0,
+    236.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1127.00",
+   "text": "1,127.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    371.86,
+    228.0,
+    403.0,
+    236.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "52969.00",
+   "text": "52,969.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    435.42,
+    228.0,
+    471.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    484.99,
+    228.0,
+    501.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "9534.42",
+   "text": "9,534.42",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    525.86,
+    228.0,
+    557.0,
+    236.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

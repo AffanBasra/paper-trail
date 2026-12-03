@@ -1,0 +1,201 @@
+{
+ "doc_name": "po_050",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0050",
+   "text": "PO-2026-0050",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-09-28",
+   "text": "28-Sep-2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Bolan Salt Works",
+   "text": "Bolan Salt Works",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    109.02,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "9236629-9",
+   "text": "9236629-9",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    132.69,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "35",
+   "text": "35",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    166.93,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.01,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "75",
+   "text": "75",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    206.0,
+    106.91,
+    214.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    256.0,
+    206.0,
+    270.23,
+    214.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "46",
+   "text": "46",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    358.1,
+    206.0,
+    367.0,
+    214.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    415.86,
+    206.0,
+    447.0,
+    214.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

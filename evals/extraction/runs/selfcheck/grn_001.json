@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_001",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0001",
+   "text": "GRN-2026-0001",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-23",
+   "text": "23/10/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/1",
+   "text": "PO 2026/1",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    498.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Sitara Home Care",
+   "text": "Sitara Home Care",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    172.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    142.47,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    417.66,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

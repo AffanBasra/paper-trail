@@ -1,0 +1,549 @@
+{
+ "doc_name": "inv_009",
+ "fields": {
+  "supplier_name": {
+   "value": "Margalla Beverages",
+   "text": "Margalla Beverages",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    40.0,
+    60.57,
+    158.8,
+    71.57
+   ]
+  },
+  "seller_ntn": {
+   "value": "8868011-2",
+   "text": "8868011-2",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    88.33,
+    183.6,
+    97.33
+   ]
+  },
+  "seller_strn": {
+   "value": "9059826204505",
+   "text": "9059826204505",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    100.33,
+    205.2,
+    109.33
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    330.0,
+    73.33,
+    475.8,
+    82.33
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    97.33,
+    473.6,
+    106.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    425.0,
+    109.33,
+    495.2,
+    118.33
+   ]
+  },
+  "invoice_number": {
+   "value": "MA-6962",
+   "text": "MA-6962",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    125.33,
+    172.8,
+    134.33
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "258692-280826163333-0024",
+   "text": "258692-280826163333-0024",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    161.33,
+    264.6,
+    170.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-28",
+   "text": "28 Aug 2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    137.33,
+    194.4,
+    146.33
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-009",
+   "text": "PO2026-009",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.0,
+    149.33,
+    189.0,
+    158.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "2154824.00",
+   "text": "Rs 2,154,824.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.0,
+    290.33,
+    563.0,
+    299.33
+   ]
+  },
+  "sales_tax": {
+   "value": "387868.32",
+   "text": "Rs 387,868.32",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    492.8,
+    304.33,
+    563.0,
+    313.33
+   ]
+  },
+  "total": {
+   "value": "2542692.32",
+   "text": "Rs 2,542,692.32",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    482.0,
+    318.33,
+    563.0,
+    327.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    60.0,
+    218.3,
+    141.6,
+    226.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    190.0,
+    218.3,
+    233.2,
+    226.3
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    284.0,
+    218.3,
+    312.8,
+    226.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "108",
+   "text": "108",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    264.6,
+    218.3,
+    279.0,
+    226.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    352.6,
+    218.3,
+    391.0,
+    226.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "356616.00",
+   "text": "356,616.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    417.0,
+    218.3,
+    465.0,
+    226.3
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    484.6,
+    218.3,
+    499.0,
+    226.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "64190.88",
+   "text": "64,190.88",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    519.8,
+    218.3,
+    563.0,
+    226.3
+   ]
+  },
+  "lines[2].description": {
+   "value": "Basmati Rice 25kg",
+   "text": "Basmati Rice 25kg",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    60.0,
+    232.3,
+    141.6,
+    240.3
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "1006.3000",
+   "text": "1006.3000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    190.0,
+    232.3,
+    233.2,
+    240.3
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    284.0,
+    232.3,
+    298.4,
+    240.3
+   ]
+  },
+  "lines[2].qty": {
+   "value": "120",
+   "text": "120",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    264.6,
+    232.3,
+    279.0,
+    240.3
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "9076.00",
+   "text": "9,076.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    352.6,
+    232.3,
+    391.0,
+    240.3
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "1089120.00",
+   "text": "1,089,120.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    407.4,
+    232.3,
+    465.0,
+    240.3
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    484.6,
+    232.3,
+    499.0,
+    240.3
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "196041.60",
+   "text": "196,041.60",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    515.0,
+    232.3,
+    563.0,
+    240.3
+   ]
+  },
+  "lines[3].description": {
+   "value": "Face Cream 50g x 24",
+   "text": "Face Cream 50g x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    60.0,
+    246.3,
+    151.2,
+    254.3
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "3304.9900",
+   "text": "3304.9900",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    190.0,
+    246.3,
+    233.2,
+    254.3
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    284.0,
+    246.3,
+    312.8,
+    254.3
+   ]
+  },
+  "lines[3].qty": {
+   "value": "112",
+   "text": "112",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    264.6,
+    246.3,
+    279.0,
+    254.3
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "4163.00",
+   "text": "4,163.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    352.6,
+    246.3,
+    391.0,
+    254.3
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "466256.00",
+   "text": "466,256.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    417.0,
+    246.3,
+    465.0,
+    254.3
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    484.6,
+    246.3,
+    499.0,
+    254.3
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "83926.08",
+   "text": "83,926.08",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    519.8,
+    246.3,
+    563.0,
+    254.3
+   ]
+  },
+  "lines[4].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    60.0,
+    260.3,
+    151.2,
+    268.3
+   ]
+  },
+  "lines[4].hs_code": {
+   "value": "3401.1100",
+   "text": "3401.1100",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    190.0,
+    260.3,
+    233.2,
+    268.3
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    284.0,
+    260.3,
+    312.8,
+    268.3
+   ]
+  },
+  "lines[4].qty": {
+   "value": "48",
+   "text": "48",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    269.4,
+    260.3,
+    279.0,
+    268.3
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "5059.00",
+   "text": "5,059.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    352.6,
+    260.3,
+    391.0,
+    268.3
+   ]
+  },
+  "lines[4].value_excl_tax": {
+   "value": "242832.00",
+   "text": "242,832.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    417.0,
+    260.3,
+    465.0,
+    268.3
+   ]
+  },
+  "lines[4].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    484.6,
+    260.3,
+    499.0,
+    268.3
+   ]
+  },
+  "lines[4].sales_tax": {
+   "value": "43709.76",
+   "text": "43,709.76",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    519.8,
+    260.3,
+    563.0,
+    268.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

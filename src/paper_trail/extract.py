@@ -10,7 +10,11 @@ After the model answers, every value's source text is searched for on the page
 coordinates.
 """
 
+import json
 import os
+import shutil
+import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -78,7 +82,61 @@ def ask_openai_compatible(model: str, page_text: str, schema: type[BaseModel]) -
     return Reply(parsed, usage.prompt_tokens, usage.completion_tokens)
 
 
-PROVIDERS = {"anthropic": ask_anthropic, "openai": ask_openai_compatible}
+def claude_executable() -> str:
+    """Path to the claude program. On Windows npm installs a .cmd shim, which would pass our
+    multi-line prompt and JSON schema through cmd.exe and mangle them, so use the real exe."""
+    found = shutil.which("claude")
+    if found is None:
+        raise RuntimeError("the `claude` command is not installed or not on PATH")
+    if found.lower().endswith((".cmd", ".bat")):
+        exe = Path(found).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+        if not exe.exists():
+            raise RuntimeError(f"found {found} but not the claude.exe it starts")
+        return str(exe)
+    return found
+
+
+def ask_claude_cli(model: str, page_text: str, schema: type[BaseModel]) -> Reply:
+    """Claude through the Claude Code command line (`claude -p`), using its own login.
+
+    For local testing on a Claude Pro/Max subscription without an API key: calls use
+    the plan's usage limits instead of billing. The flags strip Claude Code's own tools,
+    MCP servers, settings and system prompt, so a call carries little more than ours.
+    """
+    claude = claude_executable()
+    command = [
+        claude, "-p", "--model", model, "--output-format", "json",
+        "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+        "--disable-slash-commands", "--no-session-persistence",
+        "--system-prompt", SYSTEM, "--json-schema", json.dumps(schema.model_json_schema()),
+    ]  # fmt: skip
+    with tempfile.TemporaryDirectory() as empty:  # an empty folder: no CLAUDE.md is read
+        done = subprocess.run(
+            command, input=page_text, capture_output=True, text=True, encoding="utf-8",
+            cwd=empty, timeout=600, check=False,
+        )  # fmt: skip
+    if done.returncode != 0:
+        raise RuntimeError(f"claude exited {done.returncode}: {(done.stderr or done.stdout)[:500]}")
+    out = json.loads(done.stdout)
+    if out.get("is_error") or out.get("structured_output") is None:
+        raise ValueError(
+            f"no structured output: {out.get('subtype')}: {str(out.get('result'))[:300]}"
+        )
+    usage = out["usage"]
+    input_tokens = (
+        usage["input_tokens"]
+        + usage.get("cache_creation_input_tokens", 0)
+        + usage.get("cache_read_input_tokens", 0)
+    )
+    parsed = schema.model_validate(out["structured_output"])
+    return Reply(parsed, input_tokens, usage["output_tokens"])
+
+
+PROVIDERS = {
+    "anthropic": ask_anthropic,
+    "openai": ask_openai_compatible,
+    "claude-cli": ask_claude_cli,
+}
 
 
 @dataclass

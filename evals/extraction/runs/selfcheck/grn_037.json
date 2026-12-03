@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_037",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0037",
+   "text": "GRN-2026-0037",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-19",
+   "text": "19/07/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/37",
+   "text": "PO 2026/37",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "CRESCENT DAIRY SUPPLIES",
+   "text": "CRESCENT DAIRY SUPPLIES",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    226.03,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Safety Matches x 100",
+   "text": "Safety Matches x 100",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    142.93,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "47",
+   "text": "47",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

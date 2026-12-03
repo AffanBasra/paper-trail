@@ -1,0 +1,140 @@
+{
+ "groups": {
+  "all": {
+   "docs": 200,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 98.6,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "clean": {
+   "docs": 151,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 99.4,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "kind:fbr": {
+   "docs": 30,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 98.2,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "kind:manual": {
+   "docs": 42,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 99.6,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:fbr_a": {
+   "docs": 13,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 98.4,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:fbr_b": {
+   "docs": 2,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 100.0,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:fbr_c": {
+   "docs": 15,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 97.9,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:grn": {
+   "docs": 64,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 97.2,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:manual_a": {
+   "docs": 7,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 98.4,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:manual_b": {
+   "docs": 5,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 99.4,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:manual_c": {
+   "docs": 30,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 100.0,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "layout:po": {
+   "docs": 64,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 98.9,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  },
+  "scanned": {
+   "docs": 49,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 96.8,
+   "invented_values": 0,
+   "cost_usd": 0.0,
+   "cost_per_doc_usd": 0.0,
+   "seconds_per_doc": 0.0
+  }
+ },
+ "catch_rate": {
+  "bad_fbr_number": "5/5",
+  "tax_without_strn": "6/6",
+  "wrong_total": "6/6"
+ },
+ "false_alarms": "0/55 clean invoices flagged by a rule or the match"
+}

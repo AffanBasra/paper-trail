@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_028",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0028",
+   "text": "GRN-2026-0028",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    464.64,
+    79.68,
+    528.48,
+    94.56
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-03",
+   "text": "03/08/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    462.24,
+    92.64,
+    507.36,
+    104.64
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0028",
+   "text": "PO-2026-0028",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    461.76,
+    104.16,
+    521.28,
+    117.6
+   ]
+  },
+  "supplier_name": {
+   "value": "Qadri Traders",
+   "text": "Qadri Traders",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    108.48,
+    72.96,
+    162.72,
+    86.4
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    71.52,
+    150.24,
+    150.24,
+    162.72
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    302.4,
+    155.52,
+    325.44,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "98",
+   "text": "98",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    428.64,
+    157.92,
+    436.32,
+    169.92
+   ]
+  },
+  "lines[2].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    71.04,
+    164.64,
+    129.6,
+    176.64
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    301.44,
+    168.48,
+    325.92,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "115",
+   "text": "115",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    423.36,
+    172.8,
+    437.28,
+    183.84
+   ]
+  },
+  "lines[3].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    71.52,
+    178.56,
+    156.48,
+    192.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    300.96,
+    182.88,
+    325.44,
+    195.84
+   ]
+  },
+  "lines[3].qty": {
+   "value": "49",
+   "text": "49",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    426.72,
+    187.2,
+    437.28,
+    197.76
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": true
+}

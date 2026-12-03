@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_047",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0047",
+   "text": "GRN-2026-0047",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-09",
+   "text": "09/10/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/47",
+   "text": "PO 2026/47",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Lahore Paper Products",
+   "text": "Lahore Paper Products",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    192.55,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    129.14,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    310.23,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "89",
+   "text": "89",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    147.82,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.9,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "71",
+   "text": "71",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    131.8,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    120.69,
+    186.0,
+    131.8,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "33",
+   "text": "33",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": false
+}

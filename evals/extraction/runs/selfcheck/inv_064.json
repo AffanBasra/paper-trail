@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_064",
+ "fields": {
+  "supplier_name": {
+   "value": "SOHNI DETERGENTS",
+   "text": "SOHNI DETERGENTS",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    318.24,
+    58.08,
+    433.92,
+    70.08
+   ]
+  },
+  "seller_ntn": {
+   "value": "2051834-7",
+   "text": "2051834-7",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    414.72,
+    84.96,
+    453.6,
+    96.48
+   ]
+  },
+  "seller_strn": {
+   "value": "4829973763116",
+   "text": "4829973763116",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    413.76,
+    97.44,
+    473.76,
+    108.48
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    39.36,
+    71.52,
+    137.76,
+    82.56
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    133.92,
+    95.04,
+    172.8,
+    106.56
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    133.44,
+    107.52,
+    193.44,
+    118.56
+   ]
+  },
+  "invoice_number": {
+   "value": "SO-9366",
+   "text": "SO-9366",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    135.36,
+    132.48,
+    166.56,
+    144.0
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "801065-241026100006-0048",
+   "text": "801065-241026100006-0048",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    133.92,
+    169.44,
+    239.52,
+    180.48
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-24",
+   "text": "24/10/2026",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    133.92,
+    145.44,
+    176.64,
+    156.96
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-064",
+   "text": "PO2026-064",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    133.92,
+    157.44,
+    180.96,
+    168.48
+   ]
+  },
+  "value_excl_tax": {
+   "value": "39420.00",
+   "text": "39420.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    523.68,
+    260.16,
+    556.8,
+    271.68
+   ]
+  },
+  "sales_tax": {
+   "value": "7095.60",
+   "text": "7095.60",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    528.0,
+    274.08,
+    557.28,
+    285.6
+   ]
+  },
+  "total": {
+   "value": "46515.60",
+   "text": "46515.60",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    523.68,
+    288.0,
+    556.8,
+    299.52
+   ]
+  },
+  "lines[1].description": {
+   "value": "Mineral Water 1.5L x 6",
+   "text": "Mineral Water 1.5L x 6",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    121.92,
+    231.36,
+    197.76,
+    240.96
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "2201.1000",
+   "text": "2201.1000",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    63.36,
+    231.36,
+    97.44,
+    241.44
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    306.72,
+    229.92,
+    322.08,
+    241.44
+   ]
+  },
+  "lines[1].qty": {
+   "value": "90",
+   "text": "90",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    293.28,
+    229.92,
+    300.96,
+    241.44
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "438.00",
+   "text": "438.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    381.12,
+    229.92,
+    404.16,
+    240.48
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "39420.00",
+   "text": "39420.00",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    440.64,
+    229.92,
+    471.36,
+    240.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    486.24,
+    229.92,
+    499.68,
+    240.48
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "7095.60",
+   "text": "7095.60",
+   "confidence": 1.0,
+   "page": 1,
+   "box": [
+    531.36,
+    229.92,
+    557.28,
+    240.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0,
+ "latency_ms": 0,
+ "scanned_detected": true
+}
