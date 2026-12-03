@@ -179,3 +179,44 @@ Every planted problem is now caught (37/37, was 30/37). Cost per document slight
 - 1 error: one `claude -p` call (grn_019) hung past the 10 minute timeout. Scored as all wrong.
 - 4 false alarms: 2 scans with shifted line items (Fix 3), and 2 clean fbr_c invoices from
   the same supplier flagged `billed_more_than_received` (not yet looked at).
+
+## 4. Fix 3: rebuild printed rows on scanned pages
+
+**Problem.** On scans, line items were read into the wrong rows: one row's quantity and
+prices reported against the next row's item, sometimes with an extra invented line. On
+scanned GRNs this shifted received quantities, which made clean invoices look over-billed
+(all 4 false alarms left after Fix 2). The cause was again our page text: RapidOCR returns
+each table cell as its own text line, not in reading order, so a row's numbers came out
+under the next row's description.
+
+**Change.** `pages.into_rows()`: on OCR pages, words whose centres sit at the same height
+(after undoing the page tilt) form one row, ordered left to right. Building this exposed a
+second bug: **scan tilt was always measured as 0**, because OCR word boxes are always level.
+Tilt now comes from OCR's text-line boxes, which follow the page (-1.5 to +1.5 degrees, as
+generated). The box locator's row matching uses the same tilt, so it now works as intended.
+
+Checked free first: box locating on all 49 scans with ground-truth text went 96.6% to 96.8%
+(a first version without the tilt fix dropped to 92.8%, which is how the tilt bug was found).
+
+**Measured** on all 200 documents against Fix 2 (section 3), same model and provider,
+2026-12-03, three-way match scoring on.
+
+| Run / group | Field accuracy % | Box accuracy % | Invented | Errors | s/doc |
+|---|---|---|---|---|---|
+| fix 2, all | 98.3 | 98.4 | 6 | 1 | 7.57 |
+| **fix 3**, all | 99.5 | 99.0 | 4 | 0 | 7.16 |
+| fix 2, clean | 100.0 | 99.4 | 2 | 0 | 7.27 |
+| **fix 3**, clean | 100.0 | 99.4 | 0 | 0 | 6.88 |
+| fix 2, scanned | 94.1 | 95.8 | 4 | 1 | 8.51 |
+| **fix 3**, scanned | 98.2 | 98.0 | 4 | 0 | 8.03 |
+| fix 2, layout:grn | 95.9 | 97.6 | 0 | 1 | 5.79 |
+| **fix 3**, layout:grn | 98.5 | 97.6 | 0 | 0 | 5.19 |
+
+Planted problems caught: 37/37 (unchanged). False alarms: fix 2 4/37, fix 3 2/37 clean invoices.
+
+**Result.** Scanned documents 94.1% to 98.2% field accuracy; all documents 98.3% to 99.5%.
+Scanned GRNs no longer shift quantities. False alarms halved.
+
+**Left over:** both remaining false alarms are OCR misreads on blurry scans, not row order:
+"Toothpaste 150g x 36" read as "To x sg s36", and a received quantity 99 read as 66. A higher
+OCR resolution or sending the page image to the model are the next things to try.

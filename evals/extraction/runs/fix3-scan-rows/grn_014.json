@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_014",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0014",
+   "text": "GRN-2026-0014",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    458.88,
+    77.76,
+    524.64,
+    90.72
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-26",
+   "text": "26/10/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    458.88,
+    89.76,
+    502.56,
+    103.2
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/14",
+   "text": "PO 2026/14",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    457.44,
+    101.76,
+    506.88,
+    115.2
+   ]
+  },
+  "supplier_name": {
+   "value": "Anwar Glass Works",
+   "text": "Anwar Glass Works",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    104.16,
+    75.36,
+    182.4,
+    88.32
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    68.16,
+    152.64,
+    133.44,
+    166.56
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    297.12,
+    154.08,
+    314.88,
+    168.96
+   ]
+  },
+  "lines[1].qty": {
+   "value": "15",
+   "text": "15",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.28,
+    156.96,
+    432.48,
+    167.52
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005649000000000001,
+ "latency_ms": 4594,
+ "scanned_detected": true
+}
