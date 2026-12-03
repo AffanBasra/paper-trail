@@ -90,3 +90,19 @@ def test_page_text_keeps_side_by_side_blocks_apart():
     assert lines[1].strip().startswith("Buyer:") and lines[1].index("Barkat") > 40
     assert lines[2].index("Shop") == lines[1].index("Barkat")  # same column, same indent
     assert "Barkat Store" in lines[1]  # words close together stay one phrase
+
+
+def test_ocr_cells_are_put_back_into_rows():
+    """OCR returns cells out of order; on a page tilted down to the right, row 1's
+    number sits a little lower than its description but still belongs to row 1."""
+    from paper_trail.pages import into_rows
+
+    tilt = 0.01  # radians: 1 point lower per 100 points across
+    cells = [
+        word("Tea", 40, 114 + 0.4, 5),
+        word("Soap", 40, 100 + 0.4, 9),
+        word("12", 400, 114 + 4.0, 2),
+        word("55", 400, 100 + 4.0, 7),
+    ]
+    rows = into_rows(cells, tilt)
+    assert [(w.text, w.line) for w in rows] == [("Soap", 0), ("55", 0), ("Tea", 1), ("12", 1)]
