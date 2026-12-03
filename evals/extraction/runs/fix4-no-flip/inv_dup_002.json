@@ -1,0 +1,453 @@
+{
+ "doc_name": "inv_dup_002",
+ "fields": {
+  "supplier_name": {
+   "value": "CRESCENT DAIRY SUPPLIES",
+   "text": "CRESCENT DAIRY SUPPLIES",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.72,
+    56.64,
+    195.84,
+    70.56
+   ]
+  },
+  "seller_ntn": {
+   "value": "1379176-9",
+   "text": "1379176-9",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    136.32,
+    84.96,
+    179.52,
+    96.48
+   ]
+  },
+  "seller_strn": {
+   "value": "4676320163287",
+   "text": "4676320163287",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.84,
+    96.96,
+    200.64,
+    108.48
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    41.28,
+    133.44,
+    144.0,
+    146.88
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.36,
+    158.4,
+    179.04,
+    170.4
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.36,
+    169.92,
+    200.64,
+    182.4
+   ]
+  },
+  "invoice_number": {
+   "value": "CR-5336",
+   "text": "CR-5336",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    436.8,
+    58.08,
+    472.8,
+    69.6
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "827889-210726100241-0042",
+   "text": "827889-210726100241-0042",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    435.84,
+    93.6,
+    552.0,
+    105.12
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-21",
+   "text": "21-07-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    436.8,
+    70.08,
+    481.92,
+    81.12
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-026",
+   "text": "PO2026-026",
+   "confidence": 0.94,
+   "page": 1,
+   "box": [
+    436.32,
+    82.08,
+    487.2,
+    93.12
+   ]
+  },
+  "value_excl_tax": {
+   "value": "695974.00",
+   "text": "695,974.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    513.12,
+    283.68,
+    558.72,
+    296.64
+   ]
+  },
+  "sales_tax": {
+   "value": "125275.32",
+   "text": "125,275.32",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    512.64,
+    297.12,
+    558.24,
+    310.56
+   ]
+  },
+  "total": {
+   "value": "821249.32",
+   "text": "821,249.32",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    512.16,
+    311.04,
+    557.76,
+    324.48
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    64.32,
+    223.68,
+    130.56,
+    235.68
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    215.04,
+    225.12,
+    252.96,
+    235.2
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    273.12,
+    225.6,
+    297.12,
+    235.68
+   ]
+  },
+  "lines[1].qty": {
+   "value": "87",
+   "text": "87",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    334.56,
+    225.6,
+    344.64,
+    235.68
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    373.44,
+    225.12,
+    404.16,
+    236.64
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "287274.00",
+   "text": "287,274.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    432.0,
+    225.12,
+    472.8,
+    236.64
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    486.24,
+    225.6,
+    500.16,
+    236.64
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "51709.32",
+   "text": "51,709.32",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    523.68,
+    225.6,
+    558.24,
+    237.12
+   ]
+  },
+  "lines[2].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    64.8,
+    237.6,
+    142.08,
+    249.6
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3402.9000",
+   "text": "3402.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    215.04,
+    238.56,
+    253.92,
+    250.08
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    273.6,
+    239.04,
+    296.64,
+    250.56
+   ]
+  },
+  "lines[2].qty": {
+   "value": "26",
+   "text": "26",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    335.52,
+    238.56,
+    343.2,
+    250.56
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    373.44,
+    239.04,
+    404.16,
+    250.56
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "75660.00",
+   "text": "75,660.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    437.28,
+    239.04,
+    471.84,
+    250.56
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    486.24,
+    239.52,
+    500.16,
+    250.56
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "13618.80",
+   "text": "13,618.80",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    523.68,
+    239.52,
+    558.24,
+    251.04
+   ]
+  },
+  "lines[3].description": {
+   "value": "Face Cream 50g \u00d7 24",
+   "text": "Face Cream 50g \u00d7 24",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    63.36,
+    252.0,
+    142.56,
+    265.44
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "3304.9900",
+   "text": "3304.9900",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    215.04,
+    252.96,
+    253.92,
+    264.48
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    273.12,
+    252.96,
+    296.16,
+    264.48
+   ]
+  },
+  "lines[3].qty": {
+   "value": "80",
+   "text": "80",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    335.52,
+    252.96,
+    343.2,
+    264.96
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "4163.00",
+   "text": "4,163.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    372.96,
+    253.44,
+    403.68,
+    264.96
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "333040.00",
+   "text": "333,040.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    432.0,
+    254.4,
+    471.36,
+    264.48
+   ]
+  },
+  "lines[3].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    485.76,
+    253.92,
+    499.68,
+    264.96
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "59947.20",
+   "text": "59,947.20",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    523.2,
+    253.92,
+    557.76,
+    265.44
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0017786,
+ "latency_ms": 10828,
+ "scanned_detected": true
+}

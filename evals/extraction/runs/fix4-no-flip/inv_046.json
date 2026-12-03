@@ -1,0 +1,285 @@
+{
+ "doc_name": "inv_046",
+ "fields": {
+  "supplier_name": {
+   "value": "Mehran Foods (Pvt) Ltd",
+   "text": "Mehran Foods (Pvt) Ltd",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    40.0,
+    60.13,
+    154.58,
+    71.13
+   ]
+  },
+  "seller_ntn": {
+   "value": "2618495-9",
+   "text": "2618495-9",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    174.0,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "4103413164752",
+   "text": "4103413164752",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    193.5,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    40.0,
+    138.0,
+    137.76,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    135.0,
+    162.0,
+    174.0,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    135.0,
+    174.0,
+    193.5,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "ME-4836",
+   "text": "ME-4836",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    60.0,
+    489.5,
+    69.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-08",
+   "text": "08.08.2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    72.0,
+    495.5,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "po#0046",
+   "text": "po#0046",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    84.0,
+    486.5,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "370674.00",
+   "text": "370,674.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    506.5,
+    267.0,
+    547.0,
+    276.0
+   ]
+  },
+  "sales_tax": {
+   "value": "66721.32",
+   "text": "66,721.32",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    511.0,
+    281.0,
+    547.0,
+    290.0
+   ]
+  },
+  "discount": {
+   "value": "1000.00",
+   "text": "1,000.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    515.5,
+    295.0,
+    547.0,
+    304.0
+   ]
+  },
+  "total": {
+   "value": "436395.32",
+   "text": "436,395.32",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    506.5,
+    309.0,
+    547.0,
+    318.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    72.0,
+    223.0,
+    147.99,
+    231.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "81",
+   "text": "81",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    304.0,
+    223.0,
+    312.0,
+    231.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "4358.00",
+   "text": "4,358.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    354.0,
+    223.0,
+    382.0,
+    231.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "352998.00",
+   "text": "352,998.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    431.0,
+    223.0,
+    467.0,
+    231.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "63539.64",
+   "text": "63,539.64",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    515.0,
+    223.0,
+    547.0,
+    231.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    72.0,
+    237.0,
+    132.0,
+    245.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "9",
+   "text": "9",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    308.0,
+    237.0,
+    312.0,
+    245.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1964.00",
+   "text": "1,964.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    354.0,
+    237.0,
+    382.0,
+    245.0
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "17676.00",
+   "text": "17,676.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    435.0,
+    237.0,
+    467.0,
+    245.0
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "3181.68",
+   "text": "3,181.68",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    519.0,
+    237.0,
+    547.0,
+    245.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0015281,
+ "latency_ms": 9125,
+ "scanned_detected": false
+}

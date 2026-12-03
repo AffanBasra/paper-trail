@@ -1,0 +1,381 @@
+{
+ "doc_name": "inv_002",
+ "fields": {
+  "supplier_name": {
+   "value": "Usman & Sons",
+   "text": "Usman & Sons",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    329.28,
+    58.56,
+    407.04,
+    71.04
+   ]
+  },
+  "seller_ntn": {
+   "value": "5558122-3",
+   "text": "5558122-3",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    423.36,
+    85.44,
+    473.28,
+    96.48
+   ]
+  },
+  "seller_strn": {
+   "value": "7231665876036",
+   "text": "7231665876036",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    423.36,
+    96.96,
+    493.44,
+    108.96
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    37.44,
+    72.0,
+    184.8,
+    84.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    132.48,
+    96.0,
+    182.4,
+    107.04
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    134.4,
+    108.48,
+    204.0,
+    119.52
+   ]
+  },
+  "invoice_number": {
+   "value": "US-7062",
+   "text": "US-7062",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    132.96,
+    133.92,
+    170.88,
+    145.44
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-11-02",
+   "text": "02/11/26",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    133.44,
+    146.4,
+    177.12,
+    157.92
+   ]
+  },
+  "po_number": {
+   "value": "po#0002",
+   "text": "po#0002",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    132.48,
+    157.44,
+    172.32,
+    171.36
+   ]
+  },
+  "value_excl_tax": {
+   "value": "1092241.00",
+   "text": "Rs 1,092,241.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    464.64,
+    277.44,
+    547.68,
+    289.44
+   ]
+  },
+  "sales_tax": {
+   "value": "196603.38",
+   "text": "Rs 196,603.38",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.68,
+    292.8,
+    547.2,
+    303.84
+   ]
+  },
+  "discount": {
+   "value": "1000.00",
+   "text": "Rs 1,000.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    487.2,
+    307.2,
+    545.76,
+    318.72
+   ]
+  },
+  "total": {
+   "value": "1287844.38",
+   "text": "Rs 1,287,844.38",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    464.64,
+    320.16,
+    547.68,
+    332.16
+   ]
+  },
+  "lines[1].description": {
+   "value": "Shampoo 400ml x 12",
+   "text": "Shampoo 400ml x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    42.24,
+    222.72,
+    127.68,
+    233.76
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3305.1000",
+   "text": "3305.1000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    201.12,
+    221.76,
+    244.8,
+    232.8
+   ]
+  },
+  "lines[1].qty": {
+   "value": "116",
+   "text": "116",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    283.68,
+    221.28,
+    297.6,
+    232.32
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "5522.00",
+   "text": "5,522.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    334.08,
+    221.28,
+    372.48,
+    231.36
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "640552.00",
+   "text": "640,552.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    414.24,
+    221.28,
+    462.24,
+    230.88
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "115299.36",
+   "text": "115,299.36",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    497.76,
+    220.8,
+    545.76,
+    230.4
+   ]
+  },
+  "lines[2].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    41.28,
+    236.64,
+    114.72,
+    247.68
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "4818.2000",
+   "text": "4818.2000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    201.6,
+    236.16,
+    245.28,
+    246.24
+   ]
+  },
+  "lines[2].qty": {
+   "value": "23",
+   "text": "23",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    288.48,
+    235.68,
+    299.04,
+    246.24
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2702.00",
+   "text": "2,702.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    333.12,
+    234.24,
+    373.92,
+    246.72
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "62146.00",
+   "text": "62,146.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    420.0,
+    234.24,
+    463.2,
+    245.76
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "11186.28",
+   "text": "11,186.28",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    503.04,
+    234.24,
+    546.72,
+    245.28
+   ]
+  },
+  "lines[3].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    41.76,
+    251.04,
+    133.44,
+    262.08
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "3401.1100",
+   "text": "3401.1100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    201.12,
+    249.6,
+    244.8,
+    260.64
+   ]
+  },
+  "lines[3].qty": {
+   "value": "77",
+   "text": "77",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    288.48,
+    249.6,
+    298.56,
+    259.68
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "5059.00",
+   "text": "5,059.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    333.6,
+    248.16,
+    373.92,
+    260.16
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "389543.00",
+   "text": "389,543.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    414.72,
+    248.64,
+    463.68,
+    259.68
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "70117.74",
+   "text": "70,117.74",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    503.04,
+    247.2,
+    546.72,
+    259.2
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0019234,
+ "latency_ms": 11889,
+ "scanned_detected": true
+}

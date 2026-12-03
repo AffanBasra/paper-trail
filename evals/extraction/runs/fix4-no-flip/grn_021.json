@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_021",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0021",
+   "text": "GRN-2026-0021",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    458.4,
+    77.28,
+    524.16,
+    90.72
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-04",
+   "text": "04/09/2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    457.44,
+    89.76,
+    502.56,
+    102.24
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/21",
+   "text": "PO 2026/21",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    458.4,
+    101.76,
+    505.92,
+    114.72
+   ]
+  },
+  "supplier_name": {
+   "value": "SAPPHIRE CLEANING PRODUCTS",
+   "text": "SAPPHIRE CLEANING PRODUCTS",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    103.2,
+    76.32,
+    249.6,
+    88.32
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    67.68,
+    152.64,
+    131.52,
+    166.56
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    297.6,
+    155.52,
+    313.44,
+    168.48
+   ]
+  },
+  "lines[1].qty": {
+   "value": "14",
+   "text": "14",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    424.32,
+    156.48,
+    431.52,
+    167.04
+   ]
+  },
+  "lines[2].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    67.2,
+    168.0,
+    145.44,
+    179.52
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    298.56,
+    168.48,
+    320.64,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "90",
+   "text": "90",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.88,
+    170.4,
+    434.4,
+    182.4
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007333,
+ "latency_ms": 5703,
+ "scanned_detected": true
+}

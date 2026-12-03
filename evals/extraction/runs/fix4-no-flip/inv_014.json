@@ -1,0 +1,213 @@
+{
+ "doc_name": "inv_014",
+ "fields": {
+  "supplier_name": {
+   "value": "ANWAR GLASS WORKS",
+   "text": "ANWAR GLASS WORKS",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    60.13,
+    166.51,
+    71.13
+   ]
+  },
+  "seller_ntn": {
+   "value": "2611724-0",
+   "text": "2611724-0",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    174.0,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "1504556238692",
+   "text": "1504556238692",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    193.5,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    138.0,
+    137.76,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    162.0,
+    174.0,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    174.0,
+    193.5,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "AN-7126",
+   "text": "AN-7126",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    60.0,
+    488.99,
+    69.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-31",
+   "text": "31.10.2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    72.0,
+    495.5,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-014",
+   "text": "PO2026-014",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    84.0,
+    501.0,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "39633.00",
+   "text": "39,633.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    511.0,
+    253.0,
+    547.0,
+    262.0
+   ]
+  },
+  "sales_tax": {
+   "value": "7133.94",
+   "text": "7,133.94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    515.5,
+    267.0,
+    547.0,
+    276.0
+   ]
+  },
+  "total": {
+   "value": "46766.94",
+   "text": "46,766.94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    511.0,
+    281.0,
+    547.0,
+    290.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    72.0,
+    223.0,
+    130.22,
+    231.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "15",
+   "text": "15",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    304.0,
+    223.0,
+    312.0,
+    231.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2642.20",
+   "text": "2,642.20",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    354.0,
+    223.0,
+    382.0,
+    231.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "39633.00",
+   "text": "39,633.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.0,
+    223.0,
+    467.0,
+    231.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "7133.94",
+   "text": "7,133.94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    519.0,
+    223.0,
+    547.0,
+    231.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.001349,
+ "latency_ms": 8703,
+ "scanned_detected": false
+}

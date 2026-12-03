@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_054",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0054",
+   "text": "GRN-2026-0054",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-20",
+   "text": "20/07/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-054",
+   "text": "PO2026-054",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "RAVI HYGIENE PRODUCTS",
+   "text": "RAVI HYGIENE PRODUCTS",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    217.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    121.58,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    313.78,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "18",
+   "text": "18",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006167999999999999,
+ "latency_ms": 4671,
+ "scanned_detected": false
+}
