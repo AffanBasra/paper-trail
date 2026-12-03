@@ -76,7 +76,8 @@ def ocr_page(pdf_path: Path, page_index: int) -> tuple[list[Word], float]:
     pdf = pdfium.PdfDocument(str(pdf_path))
     img = pdf[page_index].render(scale=OCR_DPI / 72).to_pil()
     pdf.close()  # Windows keeps the file locked until it is closed
-    result = ocr_engine()(img, return_word_box=True)
+    # No per-line direction check: it turns short numbers upside down (99 read as 66).
+    result = ocr_engine()(img, return_word_box=True, use_cls=False)
     words, angles = [], []
     scale = 72 / OCR_DPI
     for line_no, line in enumerate(result.word_results or []):

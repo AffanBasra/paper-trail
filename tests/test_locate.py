@@ -40,6 +40,14 @@ def test_scanned_pdfs_are_read_with_ocr_and_boxes_found(generated):
     assert box_hit_rate(generated, scanned) >= 0.85
 
 
+def test_short_numbers_on_a_scan_are_not_read_upside_down(generated):
+    """grn_062 prints a received quantity of 99; OCR's direction check used to make it 66."""
+    truth = json.loads((generated / "ground_truth" / "grn_062.json").read_text())
+    words = {w.text for w in read_words(generated / truth["file"]).words}
+    qtys = [f["text"] for k, f in truth["fields"].items() if k.endswith(".qty")]
+    assert "99" in qtys and set(qtys) <= words
+
+
 def word(text, x0, top, line=0):
     return Word(text, 1, x0, top, x0 + 6 * len(text), top + 9, line)
 
