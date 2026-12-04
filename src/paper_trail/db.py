@@ -8,9 +8,13 @@ import os
 from pathlib import Path
 
 import psycopg
+from psycopg import sql
+from psycopg.conninfo import conninfo_to_dict
 
 MIGRATIONS_DIR = Path(__file__).resolve().parents[2] / "db" / "migrations"
-APP_SCHEMAS = ["core", "staging", "trail"]
+APP_SCHEMAS = ["core", "staging", "trail", "procurement"]
+# The agent's read-only roles (made in 002_roles.sql) and where each one's login is set.
+ROLE_URLS = {"pt_finance": "WAREHOUSE_FINANCE_URL", "pt_procurement": "WAREHOUSE_PROCUREMENT_URL"}
 
 
 def database_url() -> str:
@@ -35,8 +39,27 @@ def migrate(conn: psycopg.Connection) -> list[str]:
         conn.execute(path.read_text(encoding="utf-8"))
         conn.execute("INSERT INTO public.schema_migrations (name) VALUES (%s)", [path.name])
         applied.append(path.name)
+    set_role_logins(conn)
     conn.commit()
     return applied
+
+
+def set_role_logins(conn: psycopg.Connection) -> None:
+    """Let each read-only role log in with the password in its URL from .env.
+
+    Keeps passwords out of the migrations. A role whose URL is not set stays NOLOGIN.
+    """
+    for role, var in ROLE_URLS.items():
+        if not os.environ.get(var):
+            continue
+        parts = conninfo_to_dict(os.environ[var])
+        if parts.get("user") != role:
+            raise SystemExit(f"{var} must log in as {role}, not {parts.get('user')!r}")
+        conn.execute(
+            sql.SQL("ALTER ROLE {} LOGIN PASSWORD {}").format(
+                sql.Identifier(role), sql.Literal(parts.get("password"))
+            )
+        )
 
 
 def reset(conn: psycopg.Connection) -> list[str]:

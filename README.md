@@ -15,7 +15,7 @@ cp .env.example .env          # then set a password (keep DATABASE_URL in step)
 uv sync
 docker compose up -d          # local Postgres 16 on port 5434
 docker compose exec postgres createdb -U paper_trail paper_trail_test   # once, for tests
-uv run paper-trail db reset   # drop and recreate all tables
+uv run paper-trail db reset   # drop and recreate all tables; agent role logins from WAREHOUSE_*_URL in .env
 uv run paper-trail generate    # 200 synthetic PDFs + ground truth, reseeds the DB
 uv run paper-trail load-truth  # load ground truth as perfect extraction (for testing)
 uv run paper-trail extract --sample 20   # PAID: prints estimated cost and asks first
