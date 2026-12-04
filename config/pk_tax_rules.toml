@@ -1,0 +1,44 @@
+# Pakistani sales tax rules and ID formats used by paper-trail.
+# Every value says where it came from and how sure we are.
+# confidence: "primary"   = read in the law or an FBR document
+#             "secondary" = from a tax adviser / news summary; confirm before real use
+# Re-check these every budget (Finance Act, usually July).
+
+[standard_sales_tax]
+rate_percent = 18
+source = "Sales Tax Act 1990 s.3(1), 18% since Finance (Supplementary) Act 2023; held for 2025 (vatupdate.com, 2024-12-15)"
+source_date = "2025-07-01"
+verified_on = "2026-12-03"
+confidence = "secondary"
+note = "Finance Act 2026 (in force 2026-07-01) summaries found no change, but the primary text was not read."
+
+[further_tax]
+rate_percent = 4
+applies_to = "supplies to persons not registered for sales tax"
+source = "Sales Tax Act 1990 s.3(1A); rate per vatupdate.com summary"
+source_date = "2025-07-01"
+verified_on = "2026-12-03"
+confidence = "secondary"
+
+[strn]
+digits = 13
+rule = "Only a person with an STRN may charge sales tax. An NTN alone does not replace an STRN."
+source = "FBR press release, https://fbr.gov.pk/pr/fbr-appeals-the-people-to-file-complaints-aga/132126/2019"
+verified_on = "2026-12-03"
+confidence = "primary"
+
+[ntn]
+digits = 7
+check_digit_optional = true     # written as 1234567-8
+cnic_digits = 13                # individuals use their CNIC as NTN
+source = "FBR taxpayer registration pages; check digit per Business Recorder 2010-12-31"
+verified_on = "2026-12-03"
+confidence = "secondary"
+
+[fbr_invoice_number]
+pattern = "XXXXXX-DDMMYYHHMMSS-0001"
+regex = '^[A-Z0-9]{6}-\d{12}-\d{4}$'
+source = "Sales Tax Rules 2006, Chapter XIV (SRO 69(I)/2025), as quoted in PLAN.md"
+verified_on = "2026-12-03"
+confidence = "secondary"
+note = "The meaning of the 6-character prefix was not confirmed. We check the pattern and that DDMMYY matches the invoice date."
