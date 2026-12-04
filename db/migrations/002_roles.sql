@@ -54,7 +54,10 @@ SELECT invoice_line_id, invoice_id, line_no, product_id, description, hs_code, u
 FROM core.invoice_lines;
 
 -- The paper trail holds every extracted value, so the hidden columns are hidden here too.
-CREATE VIEW procurement.field_provenance AS
+-- security_barrier: this view hides rows, so Postgres must apply its WHERE before any
+-- condition the caller adds. Otherwise a query such as `WHERE extracted_value::int = 0`
+-- could run on hidden rows first and print a hidden tax value in its error message.
+CREATE VIEW procurement.field_provenance WITH (security_barrier) AS
 SELECT * FROM trail.field_provenance
 WHERE (target_table, target_column) NOT IN (
     ('core.invoices', 'sales_tax'), ('core.invoices', 'further_tax'),
