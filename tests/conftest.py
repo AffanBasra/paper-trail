@@ -20,3 +20,13 @@ def conn():
     with db.connect(url) as connection:
         db.reset(connection)
         yield connection
+
+
+@pytest.fixture(scope="session")
+def generated(tmp_path_factory):
+    """The 200 synthetic documents and ground truth for seed 42, made once per test run."""
+    from paper_trail.synth.generate import generate
+
+    out = tmp_path_factory.mktemp("gen")
+    generate(out, seed=42)
+    return out

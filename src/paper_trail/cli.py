@@ -44,6 +44,14 @@ def cmd_generate(args: argparse.Namespace) -> None:
         print(f"Reset the database and loaded {len(sc.suppliers)} suppliers, master data only")
 
 
+def cmd_load_truth(args: argparse.Namespace) -> None:
+    from paper_trail.load import load_truth
+
+    with db.connect() as conn:
+        counts = load_truth(conn, Path(args.folder))
+    print(f"Loaded new documents: {counts} (already loaded files are skipped)")
+
+
 def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="paper-trail")
@@ -61,6 +69,12 @@ def main(argv: list[str] | None = None) -> None:
     gen.add_argument("--out", help="output folder (default data/generated/seed_<seed>)")
     gen.add_argument("--no-db", action="store_true", help="write files only, do not touch the DB")
     gen.set_defaults(func=cmd_generate)
+
+    truth = commands.add_parser(
+        "load-truth", help="load ground truth into the DB as if extraction were perfect"
+    )
+    truth.add_argument("--folder", default="data/generated/seed_42")
+    truth.set_defaults(func=cmd_load_truth)
 
     args = parser.parse_args(argv)
     args.func(args)
