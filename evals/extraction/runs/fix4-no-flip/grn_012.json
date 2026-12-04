@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_012",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0012",
+   "text": "GRN-2026-0012",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    461.76,
+    79.68,
+    527.52,
+    93.6
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-28",
+   "text": "28/10/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    461.28,
+    92.16,
+    506.4,
+    104.16
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-012",
+   "text": "PO2026-012",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    462.24,
+    103.68,
+    513.6,
+    116.64
+   ]
+  },
+  "supplier_name": {
+   "value": "HAMZA ENTERPRISES",
+   "text": "HAMZA ENTERPRISES",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    106.56,
+    73.44,
+    202.08,
+    87.84
+   ]
+  },
+  "lines[1].description": {
+   "value": "lodised Salt 800g \u00d7 24",
+   "text": "lodised Salt 800g \u00d7 24",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    69.12,
+    150.72,
+    150.24,
+    164.16
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    301.92,
+    154.56,
+    324.0,
+    167.52
+   ]
+  },
+  "lines[1].qty": {
+   "value": "89",
+   "text": "89",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    426.72,
+    158.4,
+    437.28,
+    168.96
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006056,
+ "latency_ms": 5172,
+ "scanned_detected": true
+}

@@ -1,0 +1,153 @@
+{
+ "doc_name": "po_021",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0021",
+   "text": "PO-2026-0021",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-08-25",
+   "text": "25-Aug-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Sapphire Cleaning Products",
+   "text": "Sapphire Cleaning Products",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    152.05,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "1422842-1",
+   "text": "1422842-1",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    129.14,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    270.23,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "14",
+   "text": "14",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2331.00",
+   "text": "2,331.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    142.92,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.01,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "90",
+   "text": "90",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007943,
+ "latency_ms": 5389,
+ "scanned_detected": false
+}

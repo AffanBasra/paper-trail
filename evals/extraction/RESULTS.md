@@ -220,3 +220,43 @@ Scanned GRNs no longer shift quantities. False alarms halved.
 **Left over:** both remaining false alarms are OCR misreads on blurry scans, not row order:
 "Toothpaste 150g x 36" read as "To x sg s36", and a received quantity 99 read as 66. A higher
 OCR resolution or sending the page image to the model are the next things to try.
+
+## 5. Fix 4: stop OCR reading short numbers upside down
+
+**Problem.** The two false alarms left after Fix 3 were OCR misreads on scans: a received
+quantity printed as 99 came out as 66 (grn_062), and "Toothpaste 150g x 36" as "To x sg s36"
+(inv_013). The scan itself is sharp (99 is plain to read), and a higher OCR resolution
+fixed the toothpaste row but not the 99. The pattern gave it away: 99 → 66, 90 → 06
+(grn_021), 64 → 49 (inv_dup_007) are the same digits turned 180°. RapidOCR runs a small
+per-line direction check that flips text lines it thinks are upside down, and on short
+crops like a two-digit quantity it guesses wrong.
+
+**Change.** `pages.ocr_page` calls RapidOCR with `use_cls=False` (one line). Pages here are
+upright scans tilted by a degree or two, never rotated 180°, so the check only did harm.
+
+Checked free first: printed values found exactly in the OCR text of the 49 scans went from
+98.30% to 98.67% (1038 to 1042 of 1056), and OCR got slightly faster. A new test reads
+grn_062 and fails without the change.
+
+**Measured** on all 200 documents against Fix 3 (section 4), same model and provider,
+2026-12-03, three-way match scoring on. Only scans were re-extracted: clean PDFs never go
+through OCR, so their page text is identical and their Fix 3 answers were reused.
+
+| Run / group | Field accuracy % | Box accuracy % | Invented | Errors | s/doc |
+|---|---|---|---|---|---|
+| fix 3, all | 99.5 | 99.0 | 4 | 0 | 7.16 |
+| **fix 4**, all | 99.6 | 99.0 | 0 | 0 | 7.20 |
+| fix 3, scanned | 98.2 | 98.0 | 4 | 0 | 8.03 |
+| **fix 4**, scanned | 98.6 | 98.1 | 0 | 0 | 8.18 |
+| fix 3, layout:grn | 98.5 | 97.6 | 0 | 0 | 5.19 |
+| **fix 4**, layout:grn | 98.8 | 97.6 | 0 | 0 | 5.24 |
+
+Planted problems caught: 37/37 (unchanged). False alarms: fix 3 2/37, **fix 4 0/37**.
+
+**Result.** No false alarms and no invented values on any of the 200 documents. Every number
+(quantities, prices, totals, tax, IDs, dates) is now read correctly.
+
+**Left over (15 values, none affect the checks):** 14 item descriptions on scans where OCR
+reads the printed "x" in "50g x 24" as "×", or "1"/"I" as "l" ("lodised Salt", "lkg"); the
+three-way match pairs lines by similarity, so these still match. And one clean invoice where
+the model dropped the "PO" from "PO 2026/25"; the match finds the PO by its digits anyway.

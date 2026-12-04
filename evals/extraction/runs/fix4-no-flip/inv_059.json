@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_059",
+ "fields": {
+  "supplier_name": {
+   "value": "Sohni Detergents",
+   "text": "Sohni Detergents",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    320.0,
+    60.13,
+    400.36,
+    71.13
+   ]
+  },
+  "seller_ntn": {
+   "value": "2051834-7",
+   "text": "2051834-7",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.0,
+    88.0,
+    454.0,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "4829973763116",
+   "text": "4829973763116",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.0,
+    100.0,
+    473.5,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    73.0,
+    137.76,
+    82.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    97.0,
+    174.0,
+    106.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.0,
+    109.0,
+    193.5,
+    118.0
+   ]
+  },
+  "invoice_number": {
+   "value": "SO-1430",
+   "text": "SO-1430",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.0,
+    135.0,
+    167.5,
+    144.0
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "801065-220726173532-0006",
+   "text": "801065-220726173532-0006",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    171.0,
+    239.99,
+    180.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-22",
+   "text": "22/07/2026",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.0,
+    147.0,
+    176.0,
+    156.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0059",
+   "text": "PO-2026-0059",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    135.0,
+    159.0,
+    188.5,
+    168.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "495137.00",
+   "text": "495137.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    518.75,
+    263.0,
+    557.0,
+    272.0
+   ]
+  },
+  "sales_tax": {
+   "value": "89124.66",
+   "text": "89124.66",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    523.25,
+    277.0,
+    557.0,
+    286.0
+   ]
+  },
+  "total": {
+   "value": "584261.66",
+   "text": "584261.66",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    518.75,
+    291.0,
+    557.0,
+    300.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    122.0,
+    233.0,
+    158.66,
+    241.0
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1701.9900",
+   "text": "1701.9900",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    64.0,
+    233.0,
+    98.0,
+    241.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    306.0,
+    233.0,
+    318.89,
+    241.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "61",
+   "text": "61",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    293.0,
+    233.0,
+    301.0,
+    241.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "8117.00",
+   "text": "8117.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    377.0,
+    233.0,
+    403.0,
+    241.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "495137.00",
+   "text": "495137.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    437.0,
+    233.0,
+    471.0,
+    241.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    486.34,
+    233.0,
+    501.0,
+    241.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "89124.66",
+   "text": "89124.66",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    527.0,
+    233.0,
+    557.0,
+    241.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0013155,
+ "latency_ms": 7890,
+ "scanned_detected": false
+}

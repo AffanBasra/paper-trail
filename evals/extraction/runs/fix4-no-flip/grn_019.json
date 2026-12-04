@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_019",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0019",
+   "text": "GRN-2026-0019",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    453.12,
+    75.84,
+    519.84,
+    87.36
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-01",
+   "text": "01/09/2026",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    453.12,
+    87.84,
+    497.76,
+    99.36
+   ]
+  },
+  "po_number": {
+   "value": "po#0019",
+   "text": "po#0019",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    453.12,
+    99.84,
+    489.6,
+    113.28
+   ]
+  },
+  "supplier_name": {
+   "value": "Shan-e-Punjab Foods",
+   "text": "Shan-e-Punjab Foods",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    97.44,
+    78.72,
+    186.24,
+    91.2
+   ]
+  },
+  "lines[1].description": {
+   "value": "Plastic Bags 1kg",
+   "text": "Plastic Bags 1kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    65.28,
+    157.44,
+    122.88,
+    168.96
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Kg",
+   "text": "Kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    293.28,
+    155.52,
+    305.28,
+    168.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "101",
+   "text": "101",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    416.64,
+    153.6,
+    429.6,
+    166.56
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    64.8,
+    171.84,
+    146.88,
+    182.88
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    293.76,
+    168.96,
+    320.16,
+    180.96
+   ]
+  },
+  "lines[2].qty": {
+   "value": "87",
+   "text": "87",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    420.96,
+    169.44,
+    428.16,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.24,
+    185.76,
+    127.2,
+    196.8
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    292.8,
+    182.4,
+    310.08,
+    196.32
+   ]
+  },
+  "lines[3].qty": {
+   "value": "29",
+   "text": "29",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    420.96,
+    182.4,
+    428.64,
+    194.4
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007456,
+ "latency_ms": 5828,
+ "scanned_detected": true
+}
