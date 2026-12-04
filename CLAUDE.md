@@ -89,8 +89,11 @@ You must follow these on every task. Source: github.com/forrestchang/andrej-karp
 ## How to run things (keep this section updated as the code grows)
 
 ```bash
+cp .env.example .env          # then set a password (keep DATABASE_URL in step)
 uv sync
-docker compose up -d          # local Postgres
+docker compose up -d          # local Postgres 16 on port 5434
+docker compose exec postgres createdb -U paper_trail paper_trail_test   # once, for tests
+uv run paper-trail db reset   # drop and recreate all tables
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
