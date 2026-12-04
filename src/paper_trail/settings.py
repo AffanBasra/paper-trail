@@ -23,3 +23,17 @@ PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
 }
+
+# A value read with less confidence than this sends its document to human review.
+REVIEW_CONFIDENCE = 0.8
+
+# Without these a document cannot be checked or matched, so it goes to review.
+REQUIRED_FIELDS = {
+    "invoice": ["supplier_name", "invoice_date", "total"],
+    "po": ["po_number", "supplier_name"],
+    "grn": ["grn_number", "po_number"],
+}
+
+# Rough token counts per document for the cost estimate printed before a paid run.
+EST_PROMPT_TOKENS = 1500  # instructions + JSON schema
+EST_OUTPUT_TOKENS = 1500
