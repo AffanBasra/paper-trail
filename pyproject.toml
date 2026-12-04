@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "anthropic>=2.16.0",
+    "claude-agent-sdk>=0.2.189",
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",
     "openai>=3.62.2",
@@ -19,6 +20,7 @@ dependencies = [
     "pypdfium2>=5.15.2",
     "rapidocr>=3.10.0",
     "reportlab>=5.1.3",
+    "safe-warehouse-mcp",
 ]
 
 [project.scripts]
@@ -44,3 +46,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+safe-warehouse-mcp = { git = "https://github.com/AffanBasra/safe-warehouse-mcp", rev = "3eddb53" }
