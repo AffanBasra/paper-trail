@@ -94,6 +94,7 @@ uv sync
 docker compose up -d          # local Postgres 16 on port 5434
 docker compose exec postgres createdb -U paper_trail paper_trail_test   # once, for tests
 uv run paper-trail db reset   # drop and recreate all tables
+uv run paper-trail generate    # 200 synthetic PDFs + ground truth, reseeds the DB
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
