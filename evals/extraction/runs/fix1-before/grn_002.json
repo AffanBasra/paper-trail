@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_002",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0002",
+   "text": "GRN-2026-0002",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-30",
+   "text": "30/10/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0002",
+   "text": "PO-2026-0002",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "USMAN & SONS",
+   "text": "USMAN & SONS",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    169.01,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Shampoo 400ml x 12",
+   "text": "Shampoo 400ml x 12",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    141.59,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "116",
+   "text": "116",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    417.66,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    122.91,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "23",
+   "text": "23",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    140.72,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    186.0,
+    320.01,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "77",
+   "text": "77",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007359,
+ "latency_ms": 6609,
+ "scanned_detected": false
+}

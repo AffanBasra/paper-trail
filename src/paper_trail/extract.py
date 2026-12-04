@@ -32,6 +32,8 @@ goods receipt notes) and return their values in the given JSON schema.
 Rules:
 - source_text is the exact characters printed for the value, copied from the page text
   as they appear (same commas, currency, dashes). It is used to find the value on the page.
+- source_text is only the value, never its label or the words around it. For the line
+  "NTN: 4417823-6" the source_text is "4417823-6"; for "Invoice No: SI-5381" it is "SI-5381".
 - value is the cleaned value: plain numbers (12345.00), ISO dates (YYYY-MM-DD).
 - If a value is not printed, set value and source_text to null. Never guess or compute it.
 - confidence is how sure you are that value is right, from 0 to 1. Use a low number when
