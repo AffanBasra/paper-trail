@@ -1,0 +1,94 @@
+{
+ "answer": {
+  "answer": "8 invoices repeat an earlier invoice from the same supplier. Each has the same invoice number, date, PO and total as the earlier one. All are auto-approved, so none is marked in_review. The duplicates are:\n- KA-2758 (PO 0038), dated 2026-10-04: Rs 403,808.98\n- CH-2848 (PO2026-045), dated 2026-08-07: Rs 297,750.04\n- BA-2295 (PO 0048), dated 2026-08-12: Rs 447,025.00\n- BO-8692 (PO 2026/50), dated 2026-10-14: Rs 809,952.00\n- LA-7154 (PO 2026/44), dated 2026-07-18: Rs 45,453.60\n- CR-5336 (PO2026-026), dated 2026-07-21: Rs 821,249.32\n- IQ-5728 (PO2026-030), dated 2026-09-22: Rs 400,745.16\n- KH-1310 (PO 0033), dated 2026-09-13: Rs 1,011,684.78\n\nEach amount is the total on the later copy of the invoice, which is the possible double-payment. KA-2758 and CR-5336 also share the same FBR invoice number as the original.",
+  "numbers": [
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     3154,
+     3176,
+     3212,
+     3245,
+     3273,
+     3289,
+     3317,
+     3349
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     3300
+    ]
+   },
+   {
+    "text": "Rs 297,750.04",
+    "value": 297750.04,
+    "kind": "value",
+    "field_ids": [
+     3328
+    ]
+   },
+   {
+    "text": "Rs 447,025.00",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3163
+    ]
+   },
+   {
+    "text": "Rs 809,952.00",
+    "value": 809952.0,
+    "kind": "value",
+    "field_ids": [
+     3254
+    ]
+   },
+   {
+    "text": "Rs 45,453.60",
+    "value": 45453.6,
+    "kind": "value",
+    "field_ids": [
+     3282
+    ]
+   },
+   {
+    "text": "Rs 821,249.32",
+    "value": 821249.32,
+    "kind": "value",
+    "field_ids": [
+     3187
+    ]
+   },
+   {
+    "text": "Rs 400,745.16",
+    "value": 400745.16,
+    "kind": "value",
+    "field_ids": [
+     3223
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.039686700000000005,
+ "latency_ms": 21139,
+ "queries": [
+  "select a.invoice_number a_num, a.invoice_date a_date, a.total a_total, a.review_status a_rs, b.invoice_number b_num, b.invoice_date b_date, b.total b_total, b.review_status b_rs, b.invoice_id b_id, a.invoice_id a_id, a.supplier_id, a.po_number_text a_po, b.po_number_text b_po, a.fbr_invoice_number a_fbr, b.fbr_invoice_number b_fbr\nfrom core.invoices a join core.invoices b on a.supplier_id=b.supplier_id and a.invoice_id<b.invoice_id\nwhere a.invoice_number=b.invoice_number or a.fbr_invoice_number=b.fbr_invoice_number or (a.total=b.total and a.po_number_text=b.po_number_text) or (a.total=b.total and a.invoice_date=b.invoice_date)\norder by a.supplier_id, a.invoice_id",
+  "select target_row_id, target_column, field_id from trail.field_provenance where target_table='core.invoices' and target_row_id in (65,66,67,68,69,70,71,72) and target_column in ('invoice_number','total') order by 1,2"
+ ]
+}

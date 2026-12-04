@@ -125,6 +125,70 @@ def cmd_eval_extraction(args: argparse.Namespace) -> None:
     print(f"Saved to {out / 'summary.json'}")
 
 
+def log_agent_run(conn, model, run=None, error=None) -> None:
+    conn.execute(
+        "INSERT INTO trail.runs (kind, model, input_tokens, output_tokens, cost_usd, latency_ms,"
+        " error) VALUES ('agent', %s, %s, %s, %s, %s, %s)",
+        [model, run and run.input_tokens, run and run.output_tokens, run and run.cost_usd,
+         run and run.latency_ms, error],
+    )  # fmt: skip
+    conn.commit()
+
+
+def cmd_ask(args: argparse.Namespace) -> None:
+    import time
+    import webbrowser
+
+    from paper_trail import settings, viewer
+    from paper_trail.agent import ask
+    from paper_trail.citations import check_answer, check_boxes
+
+    model = args.model or settings.AGENT_MODEL
+    with db.connect() as conn:
+        try:
+            run = ask(args.question, args.role, model)
+        except Exception as e:
+            log_agent_run(conn, model, error=f"{type(e).__name__}: {e}")
+            raise
+        log_agent_run(conn, model, run)
+        answer = run.answer
+        problems = check_answer(conn, answer, args.role, args.question) + check_boxes(
+            conn, answer, args.role
+        )
+        page = viewer.build(conn, args.question, answer, args.role, problems)
+    out = Path("data/answers") / f"{time.strftime('%Y%m%d-%H%M%S')}.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, encoding="utf-8")
+
+    print(answer.answer)
+    if answer.question_back:
+        print(f"\nQuestion back: {answer.question_back}")
+    print(f"\n{len(answer.numbers)} cited number(s); citation problems: {problems or 'none'}")
+    print(f"{len(run.queries)} queries, {run.latency_ms / 1000:.0f}s, ${run.cost_usd or 0:.4f}")
+    print(f"Paper trail: {out}")
+    if not args.no_open:
+        webbrowser.open(out.resolve().as_uri())
+
+
+def cmd_eval_agent(args: argparse.Namespace) -> None:
+    import json
+
+    from paper_trail import eval_agent as ev
+
+    cases = ev.load_cases(Path(args.cases))
+    out = Path("evals/agent/runs") / args.run
+    todo = [c for c in cases if not (out / f"{c['id']}.json").exists()]
+    print(f"{len(todo)} of {len(cases)} questions to ask the agent: roughly $0.01-0.12 each at "
+          "API prices on Sonnet (no charge on the claude-cli login)")  # fmt: skip
+    if todo and not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
+        return
+    ev.run(todo, out, model=args.model)
+    with db.connect() as conn:
+        rows = ev.score(conn, cases, out)
+    (out / "summary.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    print(ev.report(rows))
+
+
 def main(argv: list[str] | None = None) -> None:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="paper-trail")
@@ -162,6 +226,20 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--run", required=True, help="run name, e.g. baseline-haiku")
     ev.add_argument("--yes", action="store_true", help="do not ask before spending")
     ev.set_defaults(func=cmd_eval_extraction)
+
+    ask = commands.add_parser("ask", help="ask the analyst agent; opens the paper trail")
+    ask.add_argument("question")
+    ask.add_argument("--role", choices=["finance", "procurement"], default="finance")
+    ask.add_argument("--model", help="default: settings.AGENT_MODEL")
+    ask.add_argument("--no-open", action="store_true", help="do not open the page in a browser")
+    ask.set_defaults(func=cmd_ask)
+
+    eva = commands.add_parser("eval-agent", help="run and score the agent on a question file")
+    eva.add_argument("--cases", default="evals/agent/handpicked.jsonl")
+    eva.add_argument("--run", required=True, help="run name, e.g. handpicked-sonnet")
+    eva.add_argument("--model", help="default: settings.AGENT_MODEL")
+    eva.add_argument("--yes", action="store_true", help="do not ask before running")
+    eva.set_defaults(func=cmd_eval_agent)
 
     args = parser.parse_args(argv)
     args.func(args)

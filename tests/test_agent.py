@@ -93,3 +93,24 @@ def test_check_answer(conn, generated):
     taxed = answer(number(f"{tax:,}", float(tax), "value", [tax_id]))
     assert check_answer(conn, taxed, "finance") == []
     assert "not in the paper trail for this role" in check_answer(conn, taxed, "procurement")[0]
+
+
+def test_dates_and_numbers_from_the_question_need_no_citation():
+    answer = Answer(
+        answer="Invoices from 4 Jul 2026 to Nov 8, 2026 priced more than 2% over the PO: 3.",
+        numbers=[number("2%", 2, "value", [])],
+        question_back=None,
+    )
+    question = "Which invoices are priced more than 2% over the PO?"
+    assert uncited_numbers(answer, question=question) == ["3"]
+
+
+def test_one_value_may_be_cited_from_several_documents(conn, generated):
+    load_truth(conn, generated)
+    price, ids = conn.execute(
+        "SELECT extracted_value, array_agg(field_id) FROM trail.field_provenance"
+        " WHERE target_column = 'unit_price' GROUP BY 1 HAVING count(*) > 1 LIMIT 1"
+    ).fetchone()
+    same = Answer(answer=f"Rs {price}", numbers=[number(f"Rs {price}", float(price), "value",
+                  ids)], question_back=None)  # fmt: skip
+    assert check_answer(conn, same, "finance") == []

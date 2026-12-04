@@ -1,0 +1,75 @@
+{
+ "answer": {
+  "answer": "Six invoice rows charged sales tax although the supplier has no STRN (none on the supplier record or on the invoice). All six are auto-approved, so a person has not checked them.\n- BA-8354, Barkat General Store: Rs 42,475.68\n- ZA-6781, Zaitoon Edible Oils: Rs 171,810.00\n- BO-8531, Bolan Salt Works: Rs 100,813.14\n- LA-7154, Lahore Paper Products: Rs 6,933.60\n- LA-9592, Lahore Paper Products: Rs 96,076.44\n- LA-7154 again, Lahore Paper Products: Rs 6,933.60\nLA-7154 appears twice with the same tax, so it may be a duplicate entry.",
+  "numbers": [
+   {
+    "text": "Six",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     1589,
+     2190,
+     2333,
+     2604,
+     2674,
+     3273
+    ]
+   },
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 171,810.00",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   },
+   {
+    "text": "Rs 100,813.14",
+    "value": 100813.14,
+    "kind": "value",
+    "field_ids": [
+     2341
+    ]
+   },
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     2612
+    ]
+   },
+   {
+    "text": "Rs 96,076.44",
+    "value": 96076.44,
+    "kind": "value",
+    "field_ids": [
+     2682
+    ]
+   },
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     3281
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0332506,
+ "latency_ms": 15610,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, s.name, s.strn AS sup_strn, i.seller_strn, i.sales_tax, i.review_status, p.field_id AS tax_fid, q.field_id AS num_fid\nFROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nLEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax'\nLEFT JOIN trail.field_provenance q ON q.target_table='core.invoices' AND q.target_row_id=i.invoice_id AND q.target_column='invoice_number'\nWHERE i.sales_tax > 0 AND (s.strn IS NULL OR trim(s.strn)='' OR i.seller_strn IS NULL OR trim(i.seller_strn)='')\nORDER BY i.invoice_id"
+ ]
+}

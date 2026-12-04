@@ -1,0 +1,70 @@
+{
+ "answer": {
+  "answer": "Total payable across Sitara Home Care's 4 invoices, including tax, is Rs 2,244,691.58. All four are auto-approved. By invoice: SI-5381 Rs 271,080.22; SI-8873 Rs 868,330.14; SI-9525 Rs 601,953.40; SI-9777 Rs 503,327.82.",
+  "numbers": [
+   {
+    "text": "Rs 2,244,691.58",
+    "value": 2244691.58,
+    "kind": "sum",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "Rs 271,080.22",
+    "value": 271080.22,
+    "kind": "value",
+    "field_ids": [
+     1461
+    ]
+   },
+   {
+    "text": "Rs 868,330.14",
+    "value": 868330.14,
+    "kind": "value",
+    "field_ids": [
+     1767
+    ]
+   },
+   {
+    "text": "Rs 601,953.40",
+    "value": 601953.4,
+    "kind": "value",
+    "field_ids": [
+     2555
+    ]
+   },
+   {
+    "text": "Rs 503,327.82",
+    "value": 503327.82,
+    "kind": "value",
+    "field_ids": [
+     2844
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0350189,
+ "latency_ms": 15687,
+ "queries": [
+  "SELECT s.supplier_id, s.name, a.alias FROM core.suppliers s LEFT JOIN core.supplier_aliases a USING (supplier_id) WHERE s.name ILIKE '%sitara%' OR a.alias ILIKE '%sitara%'",
+  "SELECT i.invoice_id, i.invoice_kind, i.invoice_number, i.supplier_id, i.supplier_name_text, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_name_text ILIKE '%sitara%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%sitara%') ORDER BY i.invoice_id",
+  "SELECT invoice_number, value_excl_tax, sales_tax, further_tax, extra_tax, st_withheld, fed, discount, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) AS calc, sum(total) OVER () AS s FROM core.invoices WHERE supplier_id=15 ORDER BY invoice_id"
+ ]
+}

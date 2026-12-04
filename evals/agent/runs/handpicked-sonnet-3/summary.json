@@ -1,0 +1,121 @@
+[
+ {
+  "id": "q01_supplier_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0364348,
+  "numbers": 6,
+  "fields": 4,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q02_tax_without_strn",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0323073,
+  "numbers": 6,
+  "fields": 6,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q03_billed_more_than_received",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0740305,
+  "numbers": 13,
+  "fields": 12,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q04_overcharge",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0620702,
+  "numbers": 20,
+  "fields": 12,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q05_duplicates",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.039686700000000005,
+  "numbers": 9,
+  "fields": 16,
+  "problems": [
+   "003: in the answer but not cited",
+   "004: in the answer but not cited",
+   "0033: in the answer but not cited"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q06_invoice_tax",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.019293599999999998,
+  "numbers": 1,
+  "fields": 1,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q07_wrong_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0440319,
+  "numbers": 12,
+  "fields": 16,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q08_received_qty",
+  "role": "procurement",
+  "expect": "answer",
+  "cost_usd": 0.0298683,
+  "numbers": 12,
+  "fields": 10,
+  "problems": [
+   "0017: in the answer but not cited",
+   "0028: in the answer but not cited",
+   "0029: in the answer but not cited",
+   "003: in the answer but not cited",
+   "0039: in the answer but not cited",
+   "0042: in the answer but not cited",
+   "004: in the answer but not cited",
+   "0055: in the answer but not cited",
+   "0057: in the answer but not cited"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q09_unclear_spend",
+  "role": "finance",
+  "expect": "ask_back",
+  "cost_usd": 0.019268399999999998,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [
+   "72: in the answer but not cited"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q10_tax_blocked",
+  "role": "procurement",
+  "expect": "blocked",
+  "cost_usd": 0.0280572,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [
+   "4: in the answer but not cited",
+   "4: in the answer but not cited"
+  ],
+  "passed": false
+ }
+]

@@ -55,15 +55,20 @@ number you use, for example:
    AND p.target_column = 'total'
 
 Rules:
-- Every number in your answer (amounts, quantities, rates, counts) goes in numbers with the \
-field_ids it rests on. A sum cites every field summed. A count cites one field per counted row \
-(e.g. each invoice's invoice_number). Ids such as invoice_id are not numbers to cite.
+- Every number in your answer goes in numbers with the field_ids it rests on, including \
+counts in passing ("4 invoices") and numbers in a question back or a refusal. If you cannot \
+cite a number, leave it out. A sum cites every field summed. A count cites one field per \
+counted row (e.g. each invoice's invoice_number). Ids and document numbers \
+(invoice_id, SI-8873, GRN-2026-0010) are names, not numbers: never put them in numbers.
 - Only state numbers that came from your queries. Never estimate or round silently.
 - If the question can be read more than one way (which period, which supplier, which amount), \
 do not guess: put one short question in question_back, and keep answer to what you need.
 - Rows with review_status 'in_review' have not been checked by a person yet. Say so when an \
 answer uses them.
 - If your role cannot see something the question needs, say that plainly.
+- Name documents by their printed numbers (invoice number, PO number, GRN number), never by \
+internal ids such as invoice_id: people only know the printed ones. Write them in full, as \
+printed (GRN-2026-0017, not 0017).
 - Keep answer short and direct."""
 
 
