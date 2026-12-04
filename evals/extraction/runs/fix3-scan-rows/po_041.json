@@ -1,0 +1,201 @@
+{
+ "doc_name": "po_041",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0041",
+   "text": "PO-2026-0041",
+   "confidence": 0.99,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-08-29",
+   "text": "29-Aug-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Chenab Packaging",
+   "text": "Chenab Packaging",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    116.04,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "7247317-8",
+   "text": "7247317-8",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Floor Cleaner 1L x 12",
+   "text": "Floor Cleaner 1L x 12",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    142.92,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "93",
+   "text": "93",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2910.00",
+   "text": "2,910.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    132.69,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.01,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "20",
+   "text": "20",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    66.0,
+    206.0,
+    166.93,
+    214.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    256.0,
+    206.0,
+    280.01,
+    214.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "86",
+   "text": "86",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    358.1,
+    206.0,
+    367.0,
+    214.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    415.86,
+    206.0,
+    447.0,
+    214.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0008887000000000001,
+ "latency_ms": 6125,
+ "scanned_detected": false
+}

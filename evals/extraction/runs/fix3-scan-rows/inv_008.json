@@ -1,0 +1,453 @@
+{
+ "doc_name": "inv_008",
+ "fields": {
+  "supplier_name": {
+   "value": "ASKARI TISSUES",
+   "text": "ASKARI TISSUES",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    330.0,
+    60.57,
+    422.4,
+    71.57
+   ]
+  },
+  "seller_ntn": {
+   "value": "2906594-0",
+   "text": "2906594-0",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.0,
+    88.33,
+    473.6,
+    97.33
+   ]
+  },
+  "seller_strn": {
+   "value": "2399049027874",
+   "text": "2399049027874",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    425.0,
+    100.33,
+    495.2,
+    109.33
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    97.33,
+    183.6,
+    106.33
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    109.33,
+    205.2,
+    118.33
+   ]
+  },
+  "invoice_number": {
+   "value": "AS-8581",
+   "text": "AS-8581",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    135.33,
+    172.8,
+    144.33
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-12",
+   "text": "12/07/26",
+   "confidence": 0.75,
+   "page": 1,
+   "box": [
+    135.0,
+    147.33,
+    178.2,
+    156.33
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-008",
+   "text": "PO2026-008",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    159.33,
+    189.0,
+    168.33
+   ]
+  },
+  "value_excl_tax": {
+   "value": "483497.00",
+   "text": "Rs 483,497.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    295.33,
+    547.0,
+    304.33
+   ]
+  },
+  "sales_tax": {
+   "value": "87029.46",
+   "text": "Rs 87,029.46",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    482.2,
+    309.33,
+    547.0,
+    318.33
+   ]
+  },
+  "discount": {
+   "value": "1000.00",
+   "text": "Rs 1,000.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    487.6,
+    323.33,
+    547.0,
+    332.33
+   ]
+  },
+  "total": {
+   "value": "569526.46",
+   "text": "Rs 569,526.46",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    337.33,
+    547.0,
+    346.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    123.6,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "12",
+   "text": "12",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "39624.00",
+   "text": "39,624.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    419.8,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "7132.32",
+   "text": "7,132.32",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    508.6,
+    223.3,
+    547.0,
+    231.3
+   ]
+  },
+  "lines[2].description": {
+   "value": "Shampoo 400ml x 12",
+   "text": "Shampoo 400ml x 12",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    237.3,
+    128.4,
+    245.3
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3305.1000",
+   "text": "3305.1000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    237.3,
+    245.2,
+    245.3
+   ]
+  },
+  "lines[2].qty": {
+   "value": "50",
+   "text": "50",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    237.3,
+    299.0,
+    245.3
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "5522.00",
+   "text": "5,522.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    237.3,
+    373.0,
+    245.3
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "276100.00",
+   "text": "276,100.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    415.0,
+    237.3,
+    463.0,
+    245.3
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "49698.00",
+   "text": "49,698.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    503.8,
+    237.3,
+    547.0,
+    245.3
+   ]
+  },
+  "lines[3].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    251.3,
+    142.8,
+    259.3
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "1905.3100",
+   "text": "1905.3100",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    251.3,
+    245.2,
+    259.3
+   ]
+  },
+  "lines[3].qty": {
+   "value": "69",
+   "text": "69",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    251.3,
+    299.0,
+    259.3
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "2033.00",
+   "text": "2,033.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    251.3,
+    373.0,
+    259.3
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "140277.00",
+   "text": "140,277.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    415.0,
+    251.3,
+    463.0,
+    259.3
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "25249.86",
+   "text": "25,249.86",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    503.8,
+    251.3,
+    547.0,
+    259.3
+   ]
+  },
+  "lines[4].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    265.3,
+    118.8,
+    273.3
+   ]
+  },
+  "lines[4].hs_code": {
+   "value": "0402.2100",
+   "text": "0402.2100",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    265.3,
+    245.2,
+    273.3
+   ]
+  },
+  "lines[4].qty": {
+   "value": "14",
+   "text": "14",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    265.3,
+    299.0,
+    273.3
+   ]
+  },
+  "lines[4].unit_price": {
+   "value": "1964.00",
+   "text": "1,964.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    265.3,
+    373.0,
+    273.3
+   ]
+  },
+  "lines[4].value_excl_tax": {
+   "value": "27496.00",
+   "text": "27,496.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    419.8,
+    265.3,
+    463.0,
+    273.3
+   ]
+  },
+  "lines[4].sales_tax": {
+   "value": "4949.28",
+   "text": "4,949.28",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    508.6,
+    265.3,
+    547.0,
+    273.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.002018,
+ "latency_ms": 12531,
+ "scanned_detected": false
+}

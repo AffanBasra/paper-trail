@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_056",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0056",
+   "text": "GRN-2026-0056",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-11-04",
+   "text": "04/11/2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/56",
+   "text": "PO 2026/56",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    503.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Crescent Dairy Supplies",
+   "text": "Crescent Dairy Supplies",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    196.53,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    129.58,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    307.11,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.66,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005895,
+ "latency_ms": 5906,
+ "scanned_detected": false
+}

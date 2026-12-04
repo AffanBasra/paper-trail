@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_043",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0043",
+   "text": "GRN-2026-0043",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-22",
+   "text": "22/07/2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-043",
+   "text": "PO2026-043",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Iqbal Distribution Services",
+   "text": "Iqbal Distribution Services",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    204.03,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Safety Matches x 100",
+   "text": "Safety Matches x 100",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    142.93,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "21",
+   "text": "21",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    121.58,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    313.78,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "70",
+   "text": "70",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Juice 1L x 12",
+   "text": "Juice 1L x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    113.14,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    186.0,
+    320.01,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "58",
+   "text": "58",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005922999999999999,
+ "latency_ms": 4328,
+ "scanned_detected": false
+}

@@ -1,0 +1,201 @@
+{
+ "doc_name": "grn_008",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0008",
+   "text": "GRN-2026-0008",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-07-11",
+   "text": "11/07/2026",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0008",
+   "text": "PO-2026-0008",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Askari Tissues",
+   "text": "Askari Tissues",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    158.51,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    132.69,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "12",
+   "text": "12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Shampoo 400ml x 12",
+   "text": "Shampoo 400ml x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    141.59,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "50",
+   "text": "50",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    142.47,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    186.0,
+    320.01,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "69",
+   "text": "69",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  },
+  "lines[4].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    200.0,
+    129.58,
+    208.0
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    200.0,
+    307.11,
+    208.0
+   ]
+  },
+  "lines[4].qty": {
+   "value": "14",
+   "text": "14",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    200.0,
+    431.0,
+    208.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007773,
+ "latency_ms": 5781,
+ "scanned_detected": false
+}

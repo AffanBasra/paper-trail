@@ -1,0 +1,357 @@
+{
+ "doc_name": "inv_dup_006",
+ "fields": {
+  "supplier_name": {
+   "value": "Karakoram Rice Mills",
+   "text": "Karakoram Rice Mills",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    45.6,
+    52.8,
+    159.36,
+    68.64
+   ]
+  },
+  "seller_ntn": {
+   "value": "8182278-2",
+   "text": "8182278-2",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    139.68,
+    81.6,
+    183.84,
+    95.52
+   ]
+  },
+  "seller_strn": {
+   "value": "5896383465787",
+   "text": "5896383465787",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    139.2,
+    94.56,
+    206.4,
+    106.56
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    44.16,
+    131.04,
+    148.8,
+    145.44
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    138.72,
+    156.0,
+    182.88,
+    169.44
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    138.72,
+    168.48,
+    204.48,
+    181.44
+   ]
+  },
+  "invoice_number": {
+   "value": "KA-2758",
+   "text": "KA-2758",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    440.64,
+    59.52,
+    477.12,
+    72.0
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "250983-041026090019-0060",
+   "text": "250983-041026090019-0060",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    440.16,
+    94.56,
+    558.24,
+    109.44
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-04",
+   "text": "04-10-2026",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    440.64,
+    70.56,
+    486.24,
+    84.48
+   ]
+  },
+  "po_number": {
+   "value": "po#0038",
+   "text": "po#0038",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    441.6,
+    83.52,
+    476.64,
+    96.48
+   ]
+  },
+  "value_excl_tax": {
+   "value": "342211.00",
+   "text": "342,211.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    514.08,
+    272.16,
+    559.68,
+    285.6
+   ]
+  },
+  "sales_tax": {
+   "value": "61597.98",
+   "text": "61,597.98",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    518.88,
+    286.08,
+    560.16,
+    299.52
+   ]
+  },
+  "total": {
+   "value": "403808.98",
+   "text": "403,808.98",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    513.12,
+    300.96,
+    559.68,
+    313.44
+   ]
+  },
+  "lines[1].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    67.68,
+    220.32,
+    144.0,
+    235.2
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.1100",
+   "text": "3401.1100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    216.96,
+    223.2,
+    256.32,
+    235.68
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    276.0,
+    224.64,
+    299.04,
+    236.16
+   ]
+  },
+  "lines[1].qty": {
+   "value": "58",
+   "text": "58",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    337.44,
+    225.12,
+    346.56,
+    237.6
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "5059.00",
+   "text": "5,059.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    374.88,
+    225.12,
+    407.04,
+    238.08
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "293422.00",
+   "text": "293,422.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    434.4,
+    226.56,
+    474.24,
+    239.04
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    489.6,
+    227.52,
+    502.08,
+    240.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "52815.96",
+   "text": "52,815.96",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    525.12,
+    228.0,
+    559.68,
+    240.48
+   ]
+  },
+  "lines[2].description": {
+   "value": "Plastic Bags 1kg",
+   "text": "Plastic Bags 1kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    67.2,
+    234.72,
+    127.68,
+    248.64
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3923.2100",
+   "text": "3923.2100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    216.96,
+    237.12,
+    256.32,
+    249.12
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Kg",
+   "text": "Kg",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    274.08,
+    239.04,
+    286.08,
+    251.04
+   ]
+  },
+  "lines[2].qty": {
+   "value": "117",
+   "text": "117",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    332.64,
+    240.0,
+    346.56,
+    251.04
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "417.00",
+   "text": "417.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    380.16,
+    239.04,
+    407.04,
+    252.0
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "48789.00",
+   "text": "48,789.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    439.68,
+    241.44,
+    474.24,
+    252.96
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    488.16,
+    241.92,
+    502.08,
+    252.96
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "8782.02",
+   "text": "8,782.02",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    529.44,
+    242.88,
+    560.16,
+    254.4
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0015451,
+ "latency_ms": 9266,
+ "scanned_detected": true
+}

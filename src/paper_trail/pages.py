@@ -83,10 +83,38 @@ def ocr_page(pdf_path: Path, page_index: int) -> tuple[list[Word], float]:
         for text, _score, corners in line:
             xs, ys = [c[0] * scale for c in corners], [c[1] * scale for c in corners]
             words.append(Word(text, page_index + 1, min(xs), min(ys), max(xs), max(ys), line_no))
-            (x_a, y_a), (x_b, y_b) = corners[0], corners[1]  # top edge, left to right
-            if x_b - x_a > 20:
-                angles.append(math.atan2(y_b - y_a, x_b - x_a))
-    return words, median(angles) if angles else 0.0
+    # Tilt from the text-line boxes, which follow the page. (Word boxes are always level.)
+    for (x_a, y_a), (x_b, y_b), *_ in result.boxes if result.boxes is not None else []:
+        if x_b - x_a > 40:  # top edge of a line wide enough to show its slope
+            angles.append(math.atan2(y_b - y_a, x_b - x_a))
+    skew = median(angles) if angles else 0.0
+    return into_rows(words, skew), skew
+
+
+def into_rows(words: list[Word], skew: float) -> list[Word]:
+    """Put OCR words back into printed rows, top to bottom and left to right.
+
+    OCR finds each table cell as its own text line, and not in reading order, so a row's
+    numbers can come out under the next row's description. Words whose centres sit at the
+    same height (after undoing the page tilt) are one row.
+    """
+
+    def height(w: Word) -> float:  # vertical centre, as if the page were straight
+        return (w.top + w.bottom) / 2 - math.tan(skew) * (w.x0 + w.x1) / 2
+
+    rows: list[list[Word]] = []
+    for w in sorted(words, key=height):
+        tolerance = (w.bottom - w.top) / 2
+        if rows and abs(height(w) - sum(map(height, rows[-1])) / len(rows[-1])) <= tolerance:
+            rows[-1].append(w)
+        else:
+            rows.append([w])
+    ordered = []
+    for row_no, row in enumerate(rows):
+        for w in sorted(row, key=lambda w: w.x0):
+            w.line = row_no
+            ordered.append(w)
+    return ordered
 
 
 def read_words(pdf_path: Path) -> PdfWords:
