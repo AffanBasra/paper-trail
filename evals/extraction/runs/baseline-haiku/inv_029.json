@@ -1,0 +1,333 @@
+{
+ "doc_name": "inv_029",
+ "fields": {
+  "buyer_name": {
+   "value": "ZAITOON EDIBLE OILS",
+   "text": "ZAITOON EDIBLE OILS",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    336.48,
+    60.96,
+    459.36,
+    73.44
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4430980-5",
+   "text": "4430980-5",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    429.6,
+    87.36,
+    479.04,
+    99.36
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    140.16,
+    105.12,
+    211.2,
+    117.12
+   ]
+  },
+  "invoice_number": {
+   "value": "ZA-6781",
+   "text": "ZA-6781",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    138.72,
+    131.52,
+    176.64,
+    143.04
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-28",
+   "text": "28/10/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    138.24,
+    143.04,
+    182.4,
+    155.04
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0029",
+   "text": "PO-2026-0029",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    138.24,
+    155.04,
+    203.52,
+    167.52
+   ]
+  },
+  "value_excl_tax": {
+   "value": "954500.00",
+   "text": "954,500.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    496.32,
+    282.24,
+    550.56,
+    294.24
+   ]
+  },
+  "sales_tax": {
+   "value": "171810.00",
+   "text": "171,810.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    495.84,
+    296.16,
+    549.6,
+    308.16
+   ]
+  },
+  "total": {
+   "value": "1126310.00",
+   "text": "1,126,310.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    483.84,
+    310.08,
+    550.08,
+    323.04
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    44.16,
+    217.44,
+    141.6,
+    229.44
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.3000",
+   "text": "3401.3000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    204.0,
+    219.36,
+    250.08,
+    232.32
+   ]
+  },
+  "lines[1].qty": {
+   "value": "102",
+   "text": "102",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    287.52,
+    221.28,
+    301.44,
+    232.32
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "4358.00",
+   "text": "4,358.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    337.92,
+    222.72,
+    376.32,
+    232.8
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "444516.00",
+   "text": "444,516.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    417.6,
+    222.24,
+    467.04,
+    234.24
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "80012.88",
+   "text": "80,012.88",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    506.88,
+    223.68,
+    550.08,
+    235.68
+   ]
+  },
+  "lines[2].description": {
+   "value": "Basmati Rice 25kg",
+   "text": "Basmati Rice 25kg",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    44.64,
+    231.36,
+    127.2,
+    243.84
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "1006.3000",
+   "text": "1006.3000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    204.48,
+    233.28,
+    248.16,
+    245.28
+   ]
+  },
+  "lines[2].qty": {
+   "value": "25",
+   "text": "25",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    291.84,
+    235.68,
+    302.4,
+    246.24
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "9076.00",
+   "text": "9,076.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    337.44,
+    235.2,
+    377.28,
+    247.2
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "226900.00",
+   "text": "226,900.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    416.64,
+    236.64,
+    466.08,
+    248.64
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "40842.00",
+   "text": "40,842.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    506.4,
+    237.6,
+    549.6,
+    249.6
+   ]
+  },
+  "lines[3].description": {
+   "value": "Face Cream 50g x 24",
+   "text": "Face Cream 50g x 24",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    44.16,
+    245.76,
+    136.8,
+    257.76
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "3304.9900",
+   "text": "3304.9900",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    204.0,
+    247.68,
+    248.16,
+    258.24
+   ]
+  },
+  "lines[3].qty": {
+   "value": "68",
+   "text": "68",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    292.32,
+    249.6,
+    302.4,
+    259.68
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "4163.00",
+   "text": "4,163.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    337.92,
+    250.56,
+    376.32,
+    260.64
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "283084.00",
+   "text": "283,084.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    416.64,
+    250.56,
+    466.08,
+    262.56
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "50955.12",
+   "text": "50,955.12",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    505.92,
+    251.52,
+    549.12,
+    263.52
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0022944000000000003,
+ "latency_ms": 15811,
+ "scanned_detected": true
+}

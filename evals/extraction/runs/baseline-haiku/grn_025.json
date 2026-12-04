@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_025",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0025",
+   "text": "GRN-2026-0025",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.52,
+    76.8,
+    520.32,
+    88.32
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-01",
+   "text": "01/09/2026",
+   "confidence": 0.7,
+   "page": 1,
+   "box": [
+    455.52,
+    88.8,
+    500.16,
+    100.32
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/25",
+   "text": "PO 2026/25",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    454.08,
+    101.28,
+    502.56,
+    112.8
+   ]
+  },
+  "supplier_name": {
+   "value": "Askari Tissues",
+   "text": "Askari Tissues",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.8,
+    78.24,
+    156.96,
+    89.76
+   ]
+  },
+  "lines[1].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    65.28,
+    155.52,
+    123.36,
+    166.56
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.64,
+    155.52,
+    319.68,
+    167.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "103",
+   "text": "103",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    418.56,
+    155.04,
+    430.08,
+    166.56
+   ]
+  },
+  "lines[2].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.24,
+    170.4,
+    141.6,
+    181.44
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.64,
+    169.92,
+    319.68,
+    181.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "21",
+   "text": "21",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    420.96,
+    169.44,
+    432.0,
+    181.44
+   ]
+  },
+  "lines[3].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    65.28,
+    183.36,
+    129.6,
+    196.32
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    297.12,
+    183.84,
+    305.76,
+    195.36
+   ]
+  },
+  "lines[3].qty": {
+   "value": "60",
+   "text": "60",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    420.96,
+    183.36,
+    432.48,
+    195.36
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007273,
+ "latency_ms": 7813,
+ "scanned_detected": true
+}

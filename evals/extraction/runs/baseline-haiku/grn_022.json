@@ -1,0 +1,165 @@
+{
+ "doc_name": "grn_022",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0022",
+   "text": "GRN-2026-0022",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-22",
+   "text": "22/08/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0022",
+   "text": "PO-2026-0022",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "ASKARI TISSUES",
+   "text": "ASKARI TISSUES",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    174.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    132.69,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "72",
+   "text": "72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Cooking Oil 5L",
+   "text": "Cooking Oil 5L",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    118.46,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    120.69,
+    172.0,
+    131.8,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "42",
+   "text": "42",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Tissue Box x 24",
+   "text": "Tissue Box x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    122.91,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    186.0,
+    320.01,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "55",
+   "text": "55",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.000594,
+ "latency_ms": 6750,
+ "scanned_detected": false
+}

@@ -1,0 +1,153 @@
+{
+ "doc_name": "po_016",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0016",
+   "text": "PO-2026-0016",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-10-15",
+   "text": "15-Oct-2026",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    525.02,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Taj Spices",
+   "text": "Taj Spices",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    82.01,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "7342160-7",
+   "text": "7342160-7",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Banaspati Ghee 1kg x 12",
+   "text": "Banaspati Ghee 1kg x 12",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    155.83,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "72",
+   "text": "72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "6667.00",
+   "text": "6,667.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Iodised Salt 800g x 24",
+   "text": "Iodised Salt 800g x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    145.16,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.01,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "59",
+   "text": "59",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1131.00",
+   "text": "1,131.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0008136,
+ "latency_ms": 5703,
+ "scanned_detected": false
+}

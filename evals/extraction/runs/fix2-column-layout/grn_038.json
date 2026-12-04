@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_038",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0038",
+   "text": "GRN-2026-0038",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-30",
+   "text": "30/09/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-038",
+   "text": "PO2026-038",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "KARAKORAM RICE MILLS",
+   "text": "KARAKORAM RICE MILLS",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    210.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    140.72,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "58",
+   "text": "58",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Plastic Bags 1kg",
+   "text": "Plastic Bags 1kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    125.14,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Kg",
+   "text": "Kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    305.78,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "117",
+   "text": "117",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.66,
+    172.0,
+    431.0,
+    180.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006722999999999999,
+ "latency_ms": 5344,
+ "scanned_detected": false
+}

@@ -1,0 +1,329 @@
+{
+ "doc_name": "inv_dup_004",
+ "fields": {
+  "supplier_name": {
+   "value": "Bolan Salt Works",
+   "text": "Bolan Salt Works",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    338.4,
+    60.0,
+    443.04,
+    74.4
+   ]
+  },
+  "seller_ntn": {
+   "value": "9236629-9",
+   "text": "9236629-9",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    432.48,
+    88.8,
+    481.92,
+    100.8
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    46.08,
+    66.24,
+    193.92,
+    80.16
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    141.6,
+    91.68,
+    191.52,
+    104.16
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    141.6,
+    103.68,
+    213.12,
+    117.12
+   ]
+  },
+  "invoice_number": {
+   "value": "BO-8692",
+   "text": "BO-8692",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    140.16,
+    129.6,
+    180.48,
+    142.56
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-14",
+   "text": "14/10/26",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    140.16,
+    141.6,
+    184.32,
+    154.56
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/50",
+   "text": "PO 2026/50",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    142.08,
+    154.08,
+    194.88,
+    166.56
+   ]
+  },
+  "value_excl_tax": {
+   "value": "809952.00",
+   "text": "Rs 809,952.00",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    479.04,
+    282.72,
+    551.52,
+    296.64
+   ]
+  },
+  "sales_tax": {
+   "value": "0.00",
+   "text": "Rs 0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    511.2,
+    297.6,
+    551.52,
+    311.52
+   ]
+  },
+  "total": {
+   "value": "809952.00",
+   "text": "Rs 809,952.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    478.56,
+    311.52,
+    550.56,
+    324.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Red Chilli Powder 200g x 24",
+   "text": "Red Chilli Powder 200g x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    45.6,
+    229.44,
+    176.16,
+    243.36
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "0904.2200",
+   "text": "0904.2200",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    204.96,
+    232.8,
+    250.56,
+    245.28
+   ]
+  },
+  "lines[1].qty": {
+   "value": "35",
+   "text": "35",
+   "confidence": 0.9
+  },
+  "lines[1].unit_price": {
+   "value": "4280.00",
+   "text": "4,280.00",
+   "confidence": 0.3,
+   "page": 1,
+   "box": [
+    338.4,
+    235.68,
+    378.24,
+    247.68
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "115570.00",
+   "text": "115,570.00",
+   "confidence": 0.6
+  },
+  "lines[1].sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    531.36,
+    239.52,
+    552.0,
+    251.52
+   ]
+  },
+  "lines[2].description": {
+   "value": "Dishwash Bar x 48",
+   "text": "Dishwash Bar x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    46.08,
+    215.52,
+    129.6,
+    228.48
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3401.2000",
+   "text": "3401.2000",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    206.4,
+    218.4,
+    250.08,
+    231.36
+   ]
+  },
+  "lines[2].qty": {
+   "value": "75",
+   "text": "75",
+   "confidence": 0.9
+  },
+  "lines[2].unit_price": {
+   "value": "3302.00",
+   "text": "3,302.00",
+   "confidence": 0.3,
+   "page": 1,
+   "box": [
+    338.4,
+    221.76,
+    378.24,
+    234.24
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "321000.00",
+   "text": "321,000.00",
+   "confidence": 0.6
+  },
+  "lines[2].sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    531.84,
+    225.6,
+    552.48,
+    237.6
+   ]
+  },
+  "lines[3].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    45.12,
+    244.32,
+    95.04,
+    256.32
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "1701.9900",
+   "text": "1701.9900",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    205.44,
+    246.72,
+    249.12,
+    259.2
+   ]
+  },
+  "lines[3].qty": {
+   "value": "46",
+   "text": "46",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    293.28,
+    249.6,
+    303.84,
+    260.16
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    337.44,
+    249.6,
+    377.28,
+    261.6
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "373382.00",
+   "text": "373,382.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    418.08,
+    251.52,
+    467.04,
+    263.04
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "0.00",
+   "text": "0.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    530.4,
+    253.92,
+    552.48,
+    265.44
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0020377,
+ "latency_ms": 13500,
+ "scanned_detected": true
+}

@@ -1,0 +1,261 @@
+{
+ "doc_name": "inv_040",
+ "fields": {
+  "supplier_name": {
+   "value": "Karakoram Rice Mills",
+   "text": "Karakoram Rice Mills",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    60.0,
+    151.27,
+    71.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "8182278-2",
+   "text": "8182278-2",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    88.0,
+    178.03,
+    97.0
+   ]
+  },
+  "seller_strn": {
+   "value": "5896383465787",
+   "text": "5896383465787",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    100.0,
+    200.05,
+    109.0
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    138.0,
+    142.02,
+    147.0
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    162.0,
+    178.03,
+    171.0
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    174.0,
+    200.05,
+    183.0
+   ]
+  },
+  "invoice_number": {
+   "value": "KA-1187",
+   "text": "KA-1187",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    435.0,
+    60.0,
+    470.02,
+    69.0
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "250983-270826141937-0017",
+   "text": "250983-270826141937-0017",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.0,
+    96.0,
+    551.08,
+    105.0
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-08-27",
+   "text": "27-08-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.0,
+    72.0,
+    481.03,
+    81.0
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/40",
+   "text": "PO 2026/40",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    435.0,
+    84.0,
+    483.03,
+    93.0
+   ]
+  },
+  "value_excl_tax": {
+   "value": "67628.00",
+   "text": "67,628.00",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    516.97,
+    258.0,
+    557.0,
+    267.0
+   ]
+  },
+  "sales_tax": {
+   "value": "12173.04",
+   "text": "12,173.04",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    516.97,
+    272.0,
+    557.0,
+    281.0
+   ]
+  },
+  "total": {
+   "value": "79901.04",
+   "text": "79,901.04",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    516.97,
+    286.0,
+    557.0,
+    295.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Cooking Oil 5L",
+   "text": "Cooking Oil 5L",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    64.0,
+    228.0,
+    116.46,
+    236.0
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    214.0,
+    228.0,
+    251.81,
+    236.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    118.69,
+    228.0,
+    129.8,
+    236.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "22",
+   "text": "22",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    334.1,
+    228.0,
+    343.0,
+    236.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    371.86,
+    228.0,
+    403.0,
+    236.0
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "67628.00",
+   "text": "67,628.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    435.42,
+    228.0,
+    471.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    484.99,
+    228.0,
+    501.0,
+    236.0
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "12173.04",
+   "text": "12,173.04",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    521.42,
+    228.0,
+    557.0,
+    236.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0013124,
+ "latency_ms": 8203,
+ "scanned_detected": false
+}

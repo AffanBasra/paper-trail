@@ -1,0 +1,369 @@
+{
+ "doc_name": "inv_031",
+ "fields": {
+  "supplier_name": {
+   "value": "Askari Tissues",
+   "text": "Askari Tissues",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    326.4,
+    57.6,
+    418.56,
+    71.04
+   ]
+  },
+  "seller_ntn": {
+   "value": "2906594-0",
+   "text": "2906594-0",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    420.0,
+    84.48,
+    469.92,
+    95.52
+   ]
+  },
+  "seller_strn": {
+   "value": "2399049027874",
+   "text": "2399049027874",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    420.48,
+    95.52,
+    491.52,
+    107.52
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    34.56,
+    72.96,
+    181.92,
+    85.92
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    130.08,
+    96.96,
+    179.52,
+    108.96
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    131.52,
+    109.44,
+    201.6,
+    120.48
+   ]
+  },
+  "invoice_number": {
+   "value": "AS-6456",
+   "text": "AS-6456",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    130.08,
+    134.4,
+    169.92,
+    146.88
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-22",
+   "text": "22/10/26",
+   "confidence": 0.92,
+   "page": 1,
+   "box": [
+    130.56,
+    146.4,
+    174.24,
+    158.88
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-031",
+   "text": "PO2026-031",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    130.56,
+    158.88,
+    185.76,
+    170.88
+   ]
+  },
+  "value_excl_tax": {
+   "value": "245151.00",
+   "text": "245,151.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    491.52,
+    276.0,
+    545.76,
+    288.0
+   ]
+  },
+  "sales_tax": {
+   "value": "44127.18",
+   "text": "44,127.18",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    497.28,
+    289.92,
+    545.28,
+    301.92
+   ]
+  },
+  "total": {
+   "value": "289278.18",
+   "text": "289,278.18",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    492.0,
+    304.32,
+    546.24,
+    316.32
+   ]
+  },
+  "lines[1].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    38.88,
+    223.68,
+    142.08,
+    235.2
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1905.3100",
+   "text": "1905.3100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    199.2,
+    222.24,
+    242.88,
+    233.28
+   ]
+  },
+  "lines[1].qty": {
+   "value": "21",
+   "text": "21",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    286.56,
+    221.76,
+    297.12,
+    232.32
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "2033.00",
+   "text": "2,033.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    331.68,
+    219.84,
+    372.0,
+    232.32
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "42693.00",
+   "text": "42,693.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.6,
+    218.4,
+    461.28,
+    230.88
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "7684.74",
+   "text": "7,684.74",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    505.92,
+    217.44,
+    546.24,
+    229.92
+   ]
+  },
+  "lines[2].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    39.36,
+    238.56,
+    118.08,
+    249.6
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "0402.2100",
+   "text": "0402.2100",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    198.72,
+    235.68,
+    244.32,
+    247.68
+   ]
+  },
+  "lines[2].qty": {
+   "value": "17",
+   "text": "17",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    286.56,
+    235.68,
+    297.12,
+    246.24
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "1964.00",
+   "text": "1,964.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    331.2,
+    233.76,
+    372.0,
+    246.24
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "33388.00",
+   "text": "33,388.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.12,
+    232.32,
+    460.8,
+    244.8
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "6009.84",
+   "text": "6,009.84",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    505.44,
+    231.36,
+    546.24,
+    243.84
+   ]
+  },
+  "lines[3].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    39.36,
+    252.0,
+    127.68,
+    263.52
+   ]
+  },
+  "lines[3].hs_code": {
+   "value": "1517.9000",
+   "text": "1517.9000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    199.68,
+    249.6,
+    242.88,
+    261.6
+   ]
+  },
+  "lines[3].qty": {
+   "value": "55",
+   "text": "55",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    287.04,
+    249.6,
+    297.6,
+    260.16
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "3074.00",
+   "text": "3,074.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    332.16,
+    247.68,
+    372.48,
+    259.68
+   ]
+  },
+  "lines[3].value_excl_tax": {
+   "value": "169070.00",
+   "text": "169,070.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    412.32,
+    246.24,
+    462.24,
+    258.24
+   ]
+  },
+  "lines[3].sales_tax": {
+   "value": "30432.60",
+   "text": "30,432.60",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    502.08,
+    246.72,
+    545.76,
+    256.8
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0018034000000000001,
+ "latency_ms": 10828,
+ "scanned_detected": true
+}

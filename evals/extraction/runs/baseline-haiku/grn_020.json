@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_020",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0020",
+   "text": "GRN-2026-0020",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    447.84,
+    71.52,
+    513.12,
+    85.44
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-10",
+   "text": "10/08/2026",
+   "confidence": 0.75,
+   "page": 1,
+   "box": [
+    449.28,
+    84.0,
+    492.48,
+    96.96
+   ]
+  },
+  "po_number": {
+   "value": "po#0020",
+   "text": "po#0020",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    447.84,
+    96.0,
+    484.32,
+    111.36
+   ]
+  },
+  "supplier_name": {
+   "value": "SAPPHIRE CLEANING PRODUCTS",
+   "text": "SAPPHIRE CLEANING PRODUCTS",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    91.68,
+    78.24,
+    240.0,
+    94.08
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    60.48,
+    160.32,
+    123.84,
+    171.84
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.93,
+   "page": 1,
+   "box": [
+    289.92,
+    155.52,
+    306.24,
+    168.48
+   ]
+  },
+  "lines[1].qty": {
+   "value": "41",
+   "text": "41",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.6,
+    153.12,
+    424.32,
+    163.2
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006705,
+ "latency_ms": 7750,
+ "scanned_detected": true
+}
