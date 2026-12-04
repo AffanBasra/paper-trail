@@ -86,3 +86,35 @@ def test_openai_compatible_adapter_validates_json(monkeypatch):
     reply = extract.ask_openai_compatible("llama3.1:8b", "page text", Invoice)
     assert seen["response_format"]["json_schema"]["name"] == "Invoice"
     assert isinstance(reply.parsed, Invoice) and reply.input_tokens == 5
+
+
+def test_claude_cli_adapter_reads_structured_output(monkeypatch):
+    seen = {}
+
+    def fake_run(command, **kw):
+        seen["command"], seen["kw"] = command, kw
+        out = {
+            "is_error": False,
+            "structured_output": empty_invoice().model_dump(mode="json"),
+            "usage": {"input_tokens": 3, "cache_creation_input_tokens": 1000, "output_tokens": 9},
+        }
+        return SimpleNamespace(returncode=0, stdout=json.dumps(out), stderr="")
+
+    monkeypatch.setattr(extract, "claude_executable", lambda: "claude")
+    monkeypatch.setattr(extract.subprocess, "run", fake_run)
+    reply = extract.ask_claude_cli("claude-haiku-5-5", "page text", Invoice)
+    assert isinstance(reply.parsed, Invoice)
+    assert (reply.input_tokens, reply.output_tokens) == (1003, 9)
+    assert seen["kw"]["input"] == "page text"  # page text goes in on stdin, not the command line
+    assert "--json-schema" in seen["command"] and "--strict-mcp-config" in seen["command"]
+
+
+def test_claude_cli_failure_is_an_error(monkeypatch):
+    monkeypatch.setattr(extract, "claude_executable", lambda: "claude")
+    monkeypatch.setattr(
+        extract.subprocess,
+        "run",
+        lambda command, **kw: SimpleNamespace(returncode=1, stdout="", stderr="not logged in"),
+    )
+    with pytest.raises(RuntimeError, match="not logged in"):
+        extract.ask_claude_cli("claude-haiku-5-5", "page text", Invoice)
