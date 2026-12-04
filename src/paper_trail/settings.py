@@ -11,3 +11,15 @@ SUPPLIER_NAME_MATCH = 0.85
 
 # An invoice line matches a PO line at or above this description similarity (0-1).
 LINE_DESCRIPTION_MATCH = 0.6
+
+# Which model reads the documents. Any provider in extract.PROVIDERS works; override with
+# the EXTRACT_PROVIDER / EXTRACT_MODEL env vars (and OPENAI_BASE_URL for a local server).
+EXTRACT_PROVIDER = "anthropic"
+EXTRACT_MODEL = "claude-haiku-5-5"
+
+# USD per million tokens (input, output). Source: Anthropic pricing, checked 2026-12-03.
+# Models not listed (e.g. a local Ollama model) are reported with an unknown cost.
+PRICES = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+}
