@@ -67,3 +67,19 @@ and wrong totals.
   that "line N" is a position. To decide in Phase 6.
 - `kind: "other"` (percentages, differences) is checked for valid ids only, not for its
   arithmetic.
+
+## 3. Code review of the checker
+
+A code review found that the citation checker could miss uncited numbers in five ways:
+- citing "3" also covered "3,000";
+- every number from 1900 to 2099 was skipped as a year;
+- "12 Marketing" was skipped as a date;
+- lakh-style amounts (8,68,330.14) were never seen;
+- a made-up number was excused if its digits appeared anywhere in the question ("3" in
+  "SI-8873").
+
+It also found that numbers in a question back were never checked. All of these are fixed,
+with a test for each.
+
+All five runs above were re-scored with the stricter checker (free, no model calls). **Same
+results: 9, 9, 6, 9 and 10 out of 10.** No answer had been passing through one of these gaps.

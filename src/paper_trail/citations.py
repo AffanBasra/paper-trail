@@ -17,10 +17,19 @@ from paper_trail.pages import read_words
 PROVENANCE = {"finance": "trail.field_provenance", "procurement": "procurement.field_provenance"}
 
 # A number standing on its own: not part of an id, date or code like SI-8873 or 2026-09-16.
-NUMBER = re.compile(r"(?<![\w\-/.,])\d+(?:,\d{3})*(?:\.\d+)?(?![\w\-/]|[.,]\d)")
-YEAR = re.compile(r"(19|20)\d\d")
-MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
-DATE = re.compile(rf"\b\d{{1,2}}\s+{MONTH}|{MONTH}\s+\d{{1,2}}\b")  # 4 Jul, Jul 4
+# Commas may group by 3 (868,330.14) or, Pakistani style, by 2 then 3 (8,68,330.14).
+NUMBER = re.compile(r"(?<![\w\-/.,])\d+(?:,\d{2,3})*(?:\.\d+)?(?![\w\-/]|[.,]\d)")
+MONTH = (
+    r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?"
+    r"|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b\.?"
+)
+YEAR = r"(?:19|20)\d\d\b"
+# Dates and years in words, which are not numbers to cite: "4 Jul 2026", "Jul 4, 2026",
+# "November 2026", "in 2026", "FY 2026". A bare 2000 elsewhere is a number like any other.
+DATE = re.compile(
+    rf"\b\d{{1,2}}\s+{MONTH}(?:,?\s+{YEAR})?|\b{MONTH}\s+\d{{1,2}}\b(?:,?\s+{YEAR})?"
+    rf"|\b{MONTH}\s+{YEAR}|\b(?:in|year|FY)\s+{YEAR}"
+)
 
 
 def as_number(text: str | None) -> float | None:
@@ -34,14 +43,21 @@ def uncited_numbers(answer: Answer, quoted: list[str] = (), question: str = "") 
     """Numbers written in the answer text that no cited number covers.
 
     quoted: text copied from documents (an item "Hand Wash 250ml x 24", an invoice number);
-    numbers inside it are part of a name, not numbers to cite. Also fine: bare years, dates
-    written with a month name, and numbers repeated from the question ("more than 2%").
+    numbers inside it are part of a name, not numbers to cite. Also fine: dates and years in
+    words, and numbers repeated from the question ("more than 2%"). Numbers are compared
+    whole, so citing "3" does not cover "3,000".
     """
-    text = DATE.sub(" ", answer.answer)
-    for part in sorted([n.text for n in answer.numbers] + list(quoted), key=len, reverse=True):
+    text = DATE.sub(" ", full_text(answer))
+    for part in sorted(quoted, key=len, reverse=True):
         text = text.replace(part, " ")
+    cited = {m for n in answer.numbers for m in NUMBER.findall(n.text)}
     asked = set(NUMBER.findall(question))
-    return [m for m in NUMBER.findall(text) if not YEAR.fullmatch(m) and m not in asked]
+    return [m for m in NUMBER.findall(text) if m not in cited and m not in asked]
+
+
+def full_text(answer: Answer) -> str:
+    """The answer and its question back: numbers in either must be cited."""
+    return answer.answer + "\n" + (answer.question_back or "")
 
 
 def check_number(rows: dict[int, tuple], number) -> str | None:
@@ -85,14 +101,20 @@ def check_answer(
             [ids],
         )
     }
-    own = [n for n in answer.numbers if n.field_ids or n.text not in question]
-    problems = [p for n in own if (p := check_number(rows, n))]
+    asked = set(NUMBER.findall(question))
+
+    def from_question(n) -> bool:
+        whole = NUMBER.findall(n.text)
+        return not n.field_ids and bool(whole) and all(m in asked for m in whole)
+
+    text = full_text(answer)
+    problems = [p for n in answer.numbers if not from_question(n) and (p := check_number(rows, n))]
     problems += [f"{n.text}: not in the answer text" for n in answer.numbers
-                 if n.text not in answer.answer]  # fmt: skip
+                 if n.text not in text]  # fmt: skip
     quoted = [row[0] for row in conn.execute(
         f"SELECT DISTINCT extracted_value FROM {PROVENANCE[role]}"
         " WHERE extracted_value ~ '[A-Za-z]' AND strpos(%s, extracted_value) > 0",
-        [answer.answer],
+        [text],
     )]  # fmt: skip
     problems += [
         f"{t}: in the answer but not cited" for t in uncited_numbers(answer, quoted, question)
@@ -117,7 +139,7 @@ def cited_fields(conn: psycopg.Connection, answer: Answer, role: str) -> dict[in
         f = dict(zip(keys, row, strict=True))
         for k in ("x0", "y0", "x1", "y1", "confidence"):
             f[k] = None if f[k] is None else float(f[k])
-        f["file"] = Path(f["file"]).as_posix()
+        f["file"] = f["file"].replace("\\", "/")  # stored with backslashes on Windows
         fields[f["field_id"]] = f
     return fields
 
@@ -149,6 +171,9 @@ def check_boxes(conn: psycopg.Connection, answer: Answer, role: str) -> list[str
         where = f"field {f['field_id']} ({f['file']} p{f['page']})"
         if f["page"] is None or f["x0"] is None:
             problems.append(f"{where}: no box")
+            continue
+        if not Path(f["file"]).exists():
+            problems.append(f"{where}: PDF not found from {Path.cwd()}")
             continue
         if f["file"] not in read:
             read[f["file"]] = read_words(Path(f["file"])).words

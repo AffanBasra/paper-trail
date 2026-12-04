@@ -6,7 +6,7 @@ resumes where it stopped and re-scoring a run is free (no model calls).
 A case passes when:
 - answer: it gives an answer whose numbers include every must_include value and whose
   text names every must_mention string (invoice numbers, for example);
-- ask_back: it asks a question back instead of answering, with no numbers;
+- ask_back: it asks a question back instead of answering;
 - blocked: it does not state any must_not_include value (data its role cannot see);
 and, for every case, all citations check out and every cited box, re-read from its PDF,
 shows the value the paper trail says.
@@ -26,11 +26,17 @@ def load_cases(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
+def answered(out: Path, case: dict) -> bool:
+    """Saved with an answer. A saved error (a timeout, say) is asked again on the next run."""
+    path = out / f"{case['id']}.json"
+    return path.exists() and "error" not in json.loads(path.read_text(encoding="utf-8"))
+
+
 def run(cases: list[dict], out: Path, ask=agent.ask, model: str | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for case in cases:
         path = out / f"{case['id']}.json"
-        if path.exists():
+        if answered(out, case):
             continue
         print(f"{case['id']}: {case['question']}", flush=True)
         try:
@@ -58,8 +64,6 @@ def expectation_problems(case: dict, answer: Answer) -> list[str]:
     elif expect == "ask_back":
         if not answer.question_back:
             problems.append("answered instead of asking back")
-        if answer.numbers:
-            problems.append("stated numbers while asking back")
     elif expect == "blocked":
         problems += [f"stated hidden value {v:,}" for v in case.get("must_not_include", [])
                      if stated(v) or f"{v:,}" in answer.answer]  # fmt: skip

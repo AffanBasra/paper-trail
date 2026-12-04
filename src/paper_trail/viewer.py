@@ -10,6 +10,7 @@ import base64
 import html
 import io
 import json
+import re
 from pathlib import Path
 
 import psycopg
@@ -73,13 +74,16 @@ def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
         if problems
         else "<p class='ok'>Every number checks out against the paper trail.</p>"
     )
-    return (
-        TEMPLATE.replace("{{question}}", html.escape(question))
-        .replace("{{role}}", html.escape(role))
-        .replace("{{answer}}", marked_answer(answer) + ask_back)
-        .replace("{{checks}}", checks)
-        .replace("{{data}}", json.dumps(data).replace("</", "<\\/"))
-    )
+    values = {
+        "question": html.escape(question),
+        "role": html.escape(role),
+        "answer": marked_answer(answer) + ask_back,
+        "checks": checks,
+        # No "<" at all inside the script block, so no text can close it or open a tag.
+        "data": json.dumps(data).replace("<", "\\u003c"),
+    }
+    # One pass: a "{{data}}" typed into a question or answer is left as plain text.
+    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], TEMPLATE)
 
 
 TEMPLATE = """<!doctype html>

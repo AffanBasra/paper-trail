@@ -79,3 +79,33 @@ def test_eval_run_saves_each_answer_and_resumes(tmp_path):
     eval_agent.run(cases[:1], tmp_path, ask=fake_ask)
     eval_agent.run(cases, tmp_path, ask=fake_ask)
     assert calls == ["Q1", "Q2"] and (tmp_path / "b.json").exists()
+
+
+def test_placeholders_typed_into_text_are_not_filled(conn, generated):
+    load_truth(conn, generated)
+    _field_id, a = cited_total(conn)
+    a.answer += " {{data}} <img src=x onerror=alert(1)>"
+    page = build(conn, "Show {{data}} please", a, "finance", [])
+    assert "Show {{data}} please" in page and "<img src=x" not in page
+    script = page.split("const data = ", 1)[1].split(";\n", 1)[0]
+    assert "<" not in script
+
+
+def test_a_missing_pdf_is_a_problem_not_a_crash(conn, generated):
+    load_truth(conn, generated)
+    field_id, a = cited_total(conn)
+    conn.execute(
+        "UPDATE trail.documents SET file_path = 'gone.pdf' WHERE document_id ="
+        " (SELECT document_id FROM trail.field_provenance WHERE field_id = %s)",
+        [field_id],
+    )
+    assert "PDF not found" in check_boxes(conn, a, "finance")[0]
+
+
+def test_a_saved_error_is_asked_again(tmp_path):
+    (tmp_path / "a.json").write_text('{"error": "TimeoutError: slow"}')
+    case = {"id": "a", "question": "Q1", "role": "finance"}
+    assert not eval_agent.answered(tmp_path, case)
+    eval_agent.run([case], tmp_path, ask=lambda q, r, m: SimpleNamespace(
+        answer=answer("No."), model="m", cost_usd=0.0, latency_ms=1, queries=[]))  # fmt: skip
+    assert eval_agent.answered(tmp_path, case)

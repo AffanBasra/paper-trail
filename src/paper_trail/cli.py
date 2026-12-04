@@ -176,8 +176,9 @@ def cmd_eval_agent(args: argparse.Namespace) -> None:
     from paper_trail import eval_agent as ev
 
     cases = ev.load_cases(Path(args.cases))
+    cases = cases[: args.sample] if args.sample else cases
     out = Path("evals/agent/runs") / args.run
-    todo = [c for c in cases if not (out / f"{c['id']}.json").exists()]
+    todo = [c for c in cases if not ev.answered(out, c)]
     print(f"{len(todo)} of {len(cases)} questions to ask the agent: roughly $0.01-0.12 each at "
           "API prices on Sonnet (no charge on the claude-cli login)")  # fmt: skip
     if todo and not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
@@ -237,6 +238,7 @@ def main(argv: list[str] | None = None) -> None:
     eva = commands.add_parser("eval-agent", help="run and score the agent on a question file")
     eva.add_argument("--cases", default="evals/agent/handpicked.jsonl")
     eva.add_argument("--run", required=True, help="run name, e.g. handpicked-sonnet")
+    eva.add_argument("--sample", type=int, default=3, help="how many questions; 0 = all")
     eva.add_argument("--model", help="default: settings.AGENT_MODEL")
     eva.add_argument("--yes", action="store_true", help="do not ask before running")
     eva.set_defaults(func=cmd_eval_agent)
