@@ -58,7 +58,20 @@ def test_procurement_cannot_read_tax_even_with_raw_sql(conn, login, generated):
             "SELECT DISTINCT target_table, target_column FROM procurement.field_provenance"
         ).fetchall()
         assert seen and not [(t, c) for t, c in seen if c in HIDDEN.get(t, set())]
+        # A failing cast on a hidden row would print its value in the error, so the
+        # view's own filter must run first: this returns no rows instead of raising.
+        assert not as_procurement.execute(
+            "SELECT 1 FROM procurement.field_provenance"
+            " WHERE target_column = 'sales_tax' AND extracted_value::int = 0"
+        ).fetchall()
         assert as_procurement.execute("SELECT count(*) FROM procurement.invoices").fetchone()[0]
+
+
+def test_the_row_hiding_view_is_a_security_barrier(conn):
+    options = conn.execute(
+        "SELECT reloptions FROM pg_class WHERE oid = 'procurement.field_provenance'::regclass"
+    ).fetchone()[0]
+    assert "security_barrier=true" in options
 
 
 def test_views_hide_exactly_the_columns_the_trail_hides(conn):
