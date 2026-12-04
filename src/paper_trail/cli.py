@@ -45,11 +45,18 @@ def cmd_generate(args: argparse.Namespace) -> None:
 
 
 def cmd_load_truth(args: argparse.Namespace) -> None:
+    from collections import Counter
+
     from paper_trail.load import load_truth
+    from paper_trail.match import three_way_match
 
     with db.connect() as conn:
         counts = load_truth(conn, Path(args.folder))
-    print(f"Loaded new documents: {counts} (already loaded files are skipped)")
+        print(f"Loaded new documents: {counts} (already loaded files are skipped)")
+        results = three_way_match(conn)
+        conn.commit()
+    found = Counter(issue.code for issues in results.values() for issue in issues)
+    print(f"Three-way match on {len(results)} invoices: {dict(found) or 'no problems'}")
 
 
 def main(argv: list[str] | None = None) -> None:
