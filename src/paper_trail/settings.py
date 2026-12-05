@@ -37,3 +37,7 @@ REQUIRED_FIELDS = {
 # Rough token counts per document for the cost estimate printed before a paid run.
 EST_PROMPT_TOKENS = 1500  # instructions + JSON schema
 EST_OUTPUT_TOKENS = 1500
+
+# The analyst agent (Claude Agent SDK). It answers through safe-warehouse-mcp only.
+AGENT_MODEL = "claude-sonnet-5-5"
+AGENT_MAX_TURNS = 25  # tool calls + replies before it must give its answer

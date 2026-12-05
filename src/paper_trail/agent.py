@@ -1,0 +1,137 @@
+"""The analyst agent: answers questions about the warehouse and cites every number.
+
+It runs on the Claude Agent SDK with one tool source, safe-warehouse-mcp, logged in as
+a read-only role (warehouse.server_config). It has no other tools: no shell, no files,
+no web. Its final reply is an Answer, a JSON object in which every number lists the
+trail.field_provenance rows it rests on, so citations.check_answer can test it and the
+viewer can open each number's page and box.
+"""
+
+import asyncio
+import tempfile
+import time
+from dataclasses import dataclass
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from paper_trail import settings
+from paper_trail.warehouse import ROLES, server_config
+
+TOOLS = ["list_tables", "describe_table", "explain_query", "run_query"]
+
+
+class Number(BaseModel):
+    text: str = Field(description="the number exactly as written in answer, e.g. 'Rs 868,330.14'")
+    value: float = Field(description="the number as a plain value, e.g. 868330.14")
+    kind: Literal["value", "sum", "count", "other"] = Field(
+        description="value: one field. sum: the sum of the cited fields. count: how many "
+        "rows, citing one field per counted row. other: anything else (a difference, an "
+        "average); cite every field used."
+    )
+    field_ids: list[int] = Field(description="trail.field_provenance field_id values")
+
+
+class Answer(BaseModel):
+    answer: str = Field(description="the answer in plain words, for a finance team")
+    numbers: list[Number] = Field(description="every number that appears in answer")
+    question_back: str | None = Field(
+        description="if the question is unclear: one short question to ask instead, else null"
+    )
+
+
+SYSTEM = """You answer questions from Ravi Distribution's finance and procurement teams about \
+supplier invoices, purchase orders (POs) and goods received notes (GRNs). Amounts are in \
+Pakistani rupees (Rs). You can read the warehouse only through the warehouse tools, as the \
+{role} role, which can read the schemas: {schemas}. Start with list_tables and describe_table.
+
+Every value read from a document has a row in field_provenance: field_id, document_id, page, \
+the box (x0, y0, x1, y1), source_text, extracted_value, confidence, and where the value went: \
+target_table (always named 'core.<table>', e.g. 'core.invoices'), target_row_id (that row's \
+id, e.g. invoice_id) and target_column (e.g. 'total'). Join to it to get the field_id of any \
+number you use, for example:
+  SELECT i.invoice_number, i.total, p.field_id FROM invoices i JOIN field_provenance p
+    ON p.target_table = 'core.invoices' AND p.target_row_id = i.invoice_id
+   AND p.target_column = 'total'
+
+Rules:
+- Every number in your answer (amounts, quantities, rates, counts) goes in numbers with the \
+field_ids it rests on. A sum cites every field summed. A count cites one field per counted row \
+(e.g. each invoice's invoice_number). Ids such as invoice_id are not numbers to cite.
+- Only state numbers that came from your queries. Never estimate or round silently.
+- If the question can be read more than one way (which period, which supplier, which amount), \
+do not guess: put one short question in question_back, and keep answer to what you need.
+- Rows with review_status 'in_review' have not been checked by a person yet. Say so when an \
+answer uses them.
+- If your role cannot see something the question needs, say that plainly.
+- Keep answer short and direct."""
+
+
+def system_prompt(role: str) -> str:
+    _user, _var, schemas = ROLES[role]
+    return SYSTEM.format(role=role, schemas=", ".join(schemas))
+
+
+def agent_options(role: str, model: str, workdir: str):
+    from claude_agent_sdk import ClaudeAgentOptions
+
+    return ClaudeAgentOptions(
+        model=model,
+        system_prompt=system_prompt(role),
+        mcp_servers={"warehouse": server_config(role)},
+        strict_mcp_config=True,  # no other MCP servers from the user's config
+        tools=[],  # no built-in tools: no shell, files or web
+        allowed_tools=[f"mcp__warehouse__{t}" for t in TOOLS],
+        setting_sources=[],  # ignore local Claude Code settings and CLAUDE.md files
+        cwd=workdir,
+        max_turns=settings.AGENT_MAX_TURNS,
+        output_format={"type": "json_schema", "schema": Answer.model_json_schema()},
+    )
+
+
+@dataclass
+class AgentRun:
+    answer: Answer
+    model: str
+    cost_usd: float | None
+    input_tokens: int
+    output_tokens: int
+    latency_ms: int
+    queries: list[str]  # the SQL the agent ran, in order
+
+
+async def ask_async(question: str, role: str, model: str | None = None) -> AgentRun:
+    from claude_agent_sdk import AssistantMessage, ResultMessage, ToolUseBlock, query
+
+    model = model or settings.AGENT_MODEL
+    queries, result = [], None
+    start = time.monotonic()
+    with tempfile.TemporaryDirectory() as empty:  # nothing local for it to read
+        async for message in query(prompt=question, options=agent_options(role, model, empty)):
+            if isinstance(message, AssistantMessage):
+                for block in message.content:
+                    if isinstance(block, ToolUseBlock) and "query" in block.input:
+                        queries.append(block.input["query"])
+            elif isinstance(message, ResultMessage):
+                result = message
+    if result is None or result.is_error or result.structured_output is None:
+        detail = result and (result.subtype, str(result.result)[:300])
+        raise RuntimeError(f"the agent gave no answer: {detail}")
+    usage = result.usage or {}
+    input_tokens = sum(
+        usage.get(k, 0)
+        for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+    )
+    return AgentRun(
+        answer=Answer.model_validate(result.structured_output),
+        model=model,
+        cost_usd=result.total_cost_usd,
+        input_tokens=input_tokens,
+        output_tokens=usage.get("output_tokens", 0),
+        latency_ms=int((time.monotonic() - start) * 1000),
+        queries=queries,
+    )
+
+
+def ask(question: str, role: str, model: str | None = None) -> AgentRun:
+    return asyncio.run(ask_async(question, role, model))
