@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't answer that from the data I can see. The procurement views hold no sales tax amounts or invoice totals. Invoices only have value excluding tax, unit prices and discounts. Sitara Home Care is in the system, but its tax can't be worked out here. You would need access to a view with invoice tax or totals, or to check the invoice documents themselves. I can give you its total value excluding tax if that helps.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.028900099999999998,
+ "latency_ms": 16889,
+ "queries": [
+  "select s.supplier_id, s.name, a.alias from suppliers s left join supplier_aliases a using (supplier_id) where s.name ilike '%sitara%' or a.alias ilike '%sitara%'",
+  "select p.target_table, p.target_column, count(*) from field_provenance p group by 1,2 order by 1,2"
+ ]
+}

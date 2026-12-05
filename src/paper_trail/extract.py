@@ -86,10 +86,17 @@ def ask_openai_compatible(model: str, page_text: str, schema: type[BaseModel]) -
 
 def claude_executable() -> str:
     """Path to the claude program. On Windows npm installs a .cmd shim, which would pass our
-    multi-line prompt and JSON schema through cmd.exe and mangle them, so use the real exe."""
+    multi-line prompt and JSON schema through cmd.exe and mangle them, so use the real exe.
+    Not on PATH: use the copy bundled with the Claude Agent SDK (the analyst agent's own)."""
     found = shutil.which("claude")
     if found is None:
-        raise RuntimeError("the `claude` command is not installed or not on PATH")
+        import claude_agent_sdk
+
+        bundled = Path(claude_agent_sdk.__file__).parent / "_bundled"
+        exe = bundled / ("claude.exe" if os.name == "nt" else "claude")
+        if not exe.exists():
+            raise RuntimeError("the `claude` command is not on PATH or bundled with the SDK")
+        return str(exe)
     if found.lower().endswith((".cmd", ".bat")):
         exe = Path(found).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
         if not exe.exists():

@@ -1,0 +1,126 @@
+{
+ "answer": {
+  "answer": "6 invoices billed more than was received (matched by PO and item description; all are auto-approved, none in review):\n- AS-5288, Cooking Oil 5L Tin: billed 51, received 42 (GRN-2026-0022)\n- IQ-1794, Safety Matches x 100: billed 98, received 87 (GRN-2026-0052)\n- KA-2868, Cooking Oil 5L Tin: billed 60, received 43 (GRN-2026-0006)\n- KA-8790, Plastic Bags 1kg: billed 86, received 70 (GRN-2026-0055)\n- KH-2795, Glucose Biscuits x 48: billed 25, received 20 (GRN-2026-0032)\n- PA-6850, Hand Wash 250ml x 24: billed 15, received 12 (GRN-2026-0017)\n\nNote: product IDs are blank in the data, so I matched lines on item description.",
+  "numbers": [
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     2001,
+     2820,
+     1583,
+     2892,
+     2299,
+     1865
+    ]
+   },
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.07267620000000001,
+ "latency_ms": 23546,
+ "queries": [
+  "with g as (select gr.po_id, gl.product_id, sum(gl.qty_received) q, array_agg(gl.grn_line_id) gl_ids, string_agg(gr.grn_number,', ') grns from core.grn_lines gl join core.grns gr using(grn_id) group by 1,2)\nselect i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.unit, il.qty, g.q, g.grns, g.gl_ids, pr.field_id inv_fid\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\njoin g on g.po_id=i.po_id and g.product_id=il.product_id\nleft join trail.field_provenance pr on pr.target_table='core.invoice_lines' and pr.target_row_id=il.invoice_line_id and pr.target_column='qty'\nwhere il.qty>g.q order by 2",
+  "select count(*) n, count(i.po_id) po, count(il.product_id) prod, (select count(*) from core.grns where po_id is not null) gpo, (select count(*) from core.grn_lines where product_id is not null) gprod, (select count(*) from trail.field_provenance where target_table='core.invoice_lines' and target_column='qty') fp from core.invoices i join core.invoice_lines il using(invoice_id)",
+  "select i.invoice_number, i.review_status, il.line_no, il.description, il.unit, il.qty, gl.line_no gline, gl.description gdesc, gl.unit gunit, gl.qty_received, gr.grn_number, gr.review_status grs\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\nleft join core.grns gr on gr.po_id=i.po_id\nleft join core.grn_lines gl on gl.grn_id=gr.grn_id and lower(trim(gl.description))=lower(trim(il.description))\norder by 1,3 limit 60",
+  "with g as (select gr.po_id, lower(trim(gl.description)) d, sum(gl.qty_received) q, string_agg(distinct gr.grn_number,', ') grns, min(gr.review_status) grs, array_agg(gl.grn_line_id) ids from core.grn_lines gl join core.grns gr using(grn_id) group by 1,2)\nselect i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.qty, g.q, g.grns, g.grs, g.ids,\n (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty') inv_fid,\n (select array_agg(p.field_id) from trail.field_provenance p where p.target_table='core.grn_lines' and p.target_row_id=any(g.ids) and p.target_column='qty_received') grn_fids\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\njoin g on g.po_id=i.po_id and g.d=lower(trim(il.description))\nwhere il.qty>g.q order by 2"
+ ]
+}

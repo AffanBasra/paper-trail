@@ -93,3 +93,54 @@ def test_check_answer(conn, generated):
     taxed = answer(number(f"{tax:,}", float(tax), "value", [tax_id]))
     assert check_answer(conn, taxed, "finance") == []
     assert "not in the paper trail for this role" in check_answer(conn, taxed, "procurement")[0]
+
+
+def test_dates_and_numbers_from_the_question_need_no_citation():
+    answer = Answer(
+        answer="Invoices from 4 Jul 2026 to Nov 8, 2026 priced more than 2% over the PO: 3.",
+        numbers=[number("2%", 2, "value", [])],
+        question_back=None,
+    )
+    question = "Which invoices are priced more than 2% over the PO?"
+    assert uncited_numbers(answer, question=question) == ["3"]
+
+
+def test_one_value_may_be_cited_from_several_documents(conn, generated):
+    load_truth(conn, generated)
+    price, ids = conn.execute(
+        "SELECT extracted_value, array_agg(field_id) FROM trail.field_provenance"
+        " WHERE target_column = 'unit_price' GROUP BY 1 HAVING count(*) > 1 LIMIT 1"
+    ).fetchone()
+    same = Answer(answer=f"Rs {price}", numbers=[number(f"Rs {price}", float(price), "value",
+                  ids)], question_back=None)  # fmt: skip
+    assert check_answer(conn, same, "finance") == []
+
+
+def say(text, *numbers, question_back=None):
+    return Answer(answer=text, numbers=list(numbers), question_back=question_back)
+
+
+def test_citing_a_small_number_does_not_cover_a_bigger_one():
+    three = number("3", 3, "count", [1, 2, 3])
+    assert uncited_numbers(say("3 invoices total Rs 3,000", three)) == ["3,000"]
+
+
+def test_amounts_that_look_like_years_or_dates_are_still_checked():
+    assert uncited_numbers(say("We received 2000 cartons and paid Rs 1950")) == ["2000", "1950"]
+    assert uncited_numbers(say("12 Marketing items")) == ["12"]
+    assert uncited_numbers(say("Invoices in 2026, from November 2026 to 4 Jul 2026")) == []
+
+
+def test_lakh_style_amounts_are_checked():
+    assert uncited_numbers(say("Total Rs 8,68,330.14 across lines")) == ["8,68,330.14"]
+
+
+def test_numbers_in_a_question_back_must_be_cited_too():
+    back = say("Which period?", question_back="Do you mean the last 30 days?")
+    assert uncited_numbers(back) == ["30"]
+
+
+def test_a_made_up_number_is_not_excused_by_a_digit_inside_the_question(conn):
+    made_up = say("3 tax lines.", number("3", 3, "count", []))
+    problems = check_answer(conn, made_up, "finance", "How much tax was on invoice SI-8873?")
+    assert problems == ["3: no field ids"]

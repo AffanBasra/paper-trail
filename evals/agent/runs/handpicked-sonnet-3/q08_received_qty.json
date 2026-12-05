@@ -1,0 +1,128 @@
+{
+ "answer": {
+  "answer": "We received 732 cartons of Hand Wash 250ml x 24 across 10 GRNs (GRN-2026-0010: 106, 0017: 12, 0028: 49, 0029: 102, 0036: 96, 0039: 108, 0042: 72, 0046: 81, 0055: 6, 0057: 100). All 10 GRNs are auto-approved.",
+  "numbers": [
+   {
+    "text": "732",
+    "value": 732.0,
+    "kind": "sum",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "10",
+    "value": 10.0,
+    "kind": "count",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "106",
+    "value": 106.0,
+    "kind": "value",
+    "field_ids": [
+     872
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "49",
+    "value": 49.0,
+    "kind": "value",
+    "field_ids": [
+     1061
+    ]
+   },
+   {
+    "text": "102",
+    "value": 102.0,
+    "kind": "value",
+    "field_ids": [
+     1068
+    ]
+   },
+   {
+    "text": "96",
+    "value": 96.0,
+    "kind": "value",
+    "field_ids": [
+     1147
+    ]
+   },
+   {
+    "text": "108",
+    "value": 108.0,
+    "kind": "value",
+    "field_ids": [
+     1177
+    ]
+   },
+   {
+    "text": "72",
+    "value": 72.0,
+    "kind": "value",
+    "field_ids": [
+     1210
+    ]
+   },
+   {
+    "text": "81",
+    "value": 81.0,
+    "kind": "value",
+    "field_ids": [
+     1256
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "value",
+    "field_ids": [
+     1352
+    ]
+   },
+   {
+    "text": "100",
+    "value": 100.0,
+    "kind": "value",
+    "field_ids": [
+     1372
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0298683,
+ "latency_ms": 14531,
+ "queries": [
+  "SELECT l.grn_line_id, l.grn_id, g.grn_number, g.review_status, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%hand wash%' OR l.product_id IN (SELECT product_id FROM products WHERE description ILIKE '%hand wash%')"
+ ]
+}

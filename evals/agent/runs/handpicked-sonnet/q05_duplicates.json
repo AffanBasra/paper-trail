@@ -1,0 +1,94 @@
+{
+ "answer": {
+  "answer": "8 invoices repeat an earlier invoice from the same supplier. Each has the same invoice number, date and total as the earlier one. All are auto_approved, so a person has not flagged them. Duplicate (earlier original):\n- BA-2295, Rs 447,025 (original is the earlier BA-2295 row)\n- CR-5336, Rs 821,249.32 (FBR number also matches)\n- IQ-5728, Rs 400,745.16\n- BO-8692, Rs 809,952\n- LA-7154, Rs 45,453.60\n- KA-2758, Rs 403,808.98 (FBR number also matches)\n- CH-2848, Rs 297,750.04\n- KH-1310, Rs 1,011,684.78\nI matched on supplier plus invoice number, FBR number, or the same PO and total. I did not check for near-matches with different invoice numbers.",
+  "numbers": [
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     3154,
+     3176,
+     3212,
+     3245,
+     3273,
+     3289,
+     3317,
+     3349
+    ]
+   },
+   {
+    "text": "Rs 447,025",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3163
+    ]
+   },
+   {
+    "text": "Rs 821,249.32",
+    "value": 821249.32,
+    "kind": "value",
+    "field_ids": [
+     3187
+    ]
+   },
+   {
+    "text": "Rs 400,745.16",
+    "value": 400745.16,
+    "kind": "value",
+    "field_ids": [
+     3223
+    ]
+   },
+   {
+    "text": "Rs 809,952",
+    "value": 809952.0,
+    "kind": "value",
+    "field_ids": [
+     3254
+    ]
+   },
+   {
+    "text": "Rs 45,453.60",
+    "value": 45453.6,
+    "kind": "value",
+    "field_ids": [
+     3282
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     3300
+    ]
+   },
+   {
+    "text": "Rs 297,750.04",
+    "value": 297750.04,
+    "kind": "value",
+    "field_ids": [
+     3328
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0381695,
+ "latency_ms": 18734,
+ "queries": [
+  "select a.invoice_id dup_id, a.invoice_number, a.invoice_date, a.total, a.review_status, a.supplier_id, b.invoice_id earlier_id, b.invoice_number e_num, b.invoice_date e_date, b.total e_total, b.review_status e_status,\n (a.invoice_number=b.invoice_number) same_num, (a.total=b.total) same_total, (a.invoice_date=b.invoice_date) same_date, a.fbr_invoice_number=b.fbr_invoice_number same_fbr\nfrom core.invoices a join core.invoices b on a.supplier_id=b.supplier_id and a.invoice_id>b.invoice_id\nand (a.invoice_number=b.invoice_number or a.fbr_invoice_number=b.fbr_invoice_number or (a.total=b.total and a.po_id=b.po_id))\norder by a.invoice_id",
+  "select p.target_row_id, p.target_column, p.field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_column in ('invoice_number','total') and p.target_row_id in (65,48,66,26,67,30,68,50,69,44,70,38,71,45,72,33) order by 1,2"
+ ]
+}

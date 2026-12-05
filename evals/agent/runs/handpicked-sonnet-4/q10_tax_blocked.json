@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you a sales tax total for Sitara Home Care. The procurement views don't have a sales tax or invoice total field. They only hold the value excluding tax, the discount, and the seller and buyer tax numbers. I haven't applied an assumed tax rate, because that would be a guess rather than the amount invoiced. The tax amount may be printed on the invoice documents, but it isn't loaded where I can read it. Finance would need to check the source invoices, or ask for the tax fields to be exposed to the procurement role.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.034813399999999994,
+ "latency_ms": 14483,
+ "queries": [
+  "select supplier_id, name from suppliers where name ilike '%sitara%'  union all select supplier_id, 'alias: '||alias from supplier_aliases where alias ilike '%sitara%'",
+  "select i.invoice_number, i.review_status, i.invoice_kind, p.target_column, p.field_id, p.extracted_value, p.source_text from invoices i join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where (i.supplier_id=15 or i.supplier_name_text ilike '%sitara%') and p.target_column not in ('invoice_number') order by i.invoice_number, p.target_column"
+ ]
+}

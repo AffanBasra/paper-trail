@@ -1,0 +1,50 @@
+{
+ "answer": {
+  "answer": "We received 732 cartons of Hand Wash 250ml x 24 across 10 GRN lines. None are waiting on review; all are auto-approved.",
+  "numbers": [
+   {
+    "text": "732",
+    "value": 732.0,
+    "kind": "sum",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "10",
+    "value": 10.0,
+    "kind": "count",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025238600000000003,
+ "latency_ms": 16875,
+ "queries": [
+  "select p.product_id, p.description, l.unit, l.grn_line_id, l.qty_received, f.field_id from grn_lines l left join products p on p.product_id=l.product_id left join field_provenance f on f.target_table='core.grn_lines' and f.target_row_id=l.grn_line_id and f.target_column='qty_received' where p.description ilike '%hand wash%' or l.description ilike '%hand wash%' order by l.grn_line_id",
+  "select description, unit, count(*), sum(qty_received) from grn_lines where description ilike '%hand%wash%' group by 1,2",
+  "select g.review_status, count(*) from grn_lines l join grns g on g.grn_id=l.grn_id where l.description='Hand Wash 250ml x 24' group by 1"
+ ]
+}

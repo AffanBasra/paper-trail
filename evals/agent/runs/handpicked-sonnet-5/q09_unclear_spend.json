@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before giving a figure.",
+  "numbers": [],
+  "question_back": "What should \"spend\" cover: invoiced totals (including tax) or PO values, and for which period and supplier (or all suppliers, July to November 2026)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0186364,
+ "latency_ms": 11406,
+ "queries": [
+  "select invoice_kind, review_status, count(*), sum(total), min(invoice_date), max(invoice_date) from core.invoices group by 1,2"
+ ]
+}

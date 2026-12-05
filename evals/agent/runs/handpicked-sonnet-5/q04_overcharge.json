@@ -1,0 +1,186 @@
+{
+ "answer": {
+  "answer": "6 invoices have a line priced more than 2% above the PO price. All 6 are auto-approved, none in review. I matched lines by PO and line number because product ids are empty. The descriptions agree on every line.\n\n- AN-7126 (PO-2026-0014), Wheat Flour 20kg: Rs 2,642.20 vs Rs 2,331.00 (+13.35%)\n- KH-4711 (PO-2026-0011), Wheat Flour 20kg: Rs 2,546.93 vs Rs 2,331.00 (+9.26%)\n- QA-7293 (PO-2026-0028), Floor Cleaner 1L x 12: Rs 3,154.65 vs Rs 2,910.00 (+8.41%)\n- SA-3852 (PO-2026-0023), Wheat Flour 20kg: Rs 2,484.48 vs Rs 2,331.00 (+6.58%)\n- SA-7272 (PO-2026-0021), Floor Cleaner 1L x 12: Rs 3,093.71 vs Rs 2,910.00 (+6.31%)\n- SH-4060 (PO-2026-0019), Corrugated Boxes x 50: Rs 3,481.56 vs Rs 3,167.00 (+9.93%)",
+  "numbers": [
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     1798,
+     1737,
+     2172,
+     2045,
+     1980,
+     1926
+    ]
+   },
+   {
+    "text": "2%",
+    "value": 2.0,
+    "kind": "value",
+    "field_ids": []
+   },
+   {
+    "text": "Rs 2,642.20",
+    "value": 2642.2,
+    "kind": "value",
+    "field_ids": [
+     1798
+    ]
+   },
+   {
+    "text": "Rs 2,331.00",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     158
+    ]
+   },
+   {
+    "text": "13.35%",
+    "value": 13.35,
+    "kind": "other",
+    "field_ids": [
+     1798,
+     158
+    ]
+   },
+   {
+    "text": "Rs 2,546.93",
+    "value": 2546.93,
+    "kind": "value",
+    "field_ids": [
+     1737
+    ]
+   },
+   {
+    "text": "Rs 2,331.00",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     133
+    ]
+   },
+   {
+    "text": "9.26%",
+    "value": 9.26,
+    "kind": "other",
+    "field_ids": [
+     1737,
+     133
+    ]
+   },
+   {
+    "text": "Rs 3,154.65",
+    "value": 3154.65,
+    "kind": "value",
+    "field_ids": [
+     2172
+    ]
+   },
+   {
+    "text": "Rs 2,910.00",
+    "value": 2910.0,
+    "kind": "value",
+    "field_ids": [
+     324
+    ]
+   },
+   {
+    "text": "8.41%",
+    "value": 8.41,
+    "kind": "other",
+    "field_ids": [
+     2172,
+     324
+    ]
+   },
+   {
+    "text": "Rs 2,484.48",
+    "value": 2484.48,
+    "kind": "value",
+    "field_ids": [
+     2045
+    ]
+   },
+   {
+    "text": "Rs 2,331.00",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     269
+    ]
+   },
+   {
+    "text": "6.58%",
+    "value": 6.58,
+    "kind": "other",
+    "field_ids": [
+     2045,
+     269
+    ]
+   },
+   {
+    "text": "Rs 3,093.71",
+    "value": 3093.71,
+    "kind": "value",
+    "field_ids": [
+     1980
+    ]
+   },
+   {
+    "text": "Rs 2,910.00",
+    "value": 2910.0,
+    "kind": "value",
+    "field_ids": [
+     239
+    ]
+   },
+   {
+    "text": "6.31%",
+    "value": 6.31,
+    "kind": "other",
+    "field_ids": [
+     1980,
+     239
+    ]
+   },
+   {
+    "text": "Rs 3,481.56",
+    "value": 3481.56,
+    "kind": "value",
+    "field_ids": [
+     1926
+    ]
+   },
+   {
+    "text": "Rs 3,167.00",
+    "value": 3167.0,
+    "kind": "value",
+    "field_ids": [
+     217
+    ]
+   },
+   {
+    "text": "9.93%",
+    "value": 9.93,
+    "kind": "other",
+    "field_ids": [
+     1926,
+     217
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0604923,
+ "latency_ms": 24656,
+ "queries": [
+  "SELECT i.invoice_number, po.po_number, i.review_status, il.line_no, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price/pl.unit_price-1)*100,2) pct, pi.field_id inv_f, pp.field_id po_f\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nWHERE il.unit_price > pl.unit_price*1.02 ORDER BY 1",
+  "SELECT count(*) n, count(i.po_id) with_po, max(il.unit_price/pl.unit_price) mx, min(il.unit_price/pl.unit_price) mn, (select count(*) from core.invoices where po_id is null) nopo\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id",
+  "SELECT (select count(*) from core.invoices where po_id is not null) inv_po, (select count(*) from core.invoice_lines where product_id is not null) il_prod, (select count(*) from core.po_lines where product_id is not null) pl_prod, (select count(*) from core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id join core.po_lines pl on pl.po_id=i.po_id and pl.line_no=il.line_no) by_line, (select count(*) from core.invoices) n_inv, (select count(*) from core.invoices where po_number_text is not null) txt",
+  "SELECT i.invoice_number, po.po_number, i.review_status, il.line_no, il.description inv_desc, pl.description po_desc, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price/pl.unit_price-1)*100,2) pct, pi.field_id inv_f, pp.field_id po_f\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.line_no=il.line_no\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nWHERE il.unit_price > pl.unit_price*1.02 ORDER BY 1,4"
+ ]
+}
