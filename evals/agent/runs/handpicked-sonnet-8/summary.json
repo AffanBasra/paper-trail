@@ -1,0 +1,102 @@
+[
+ {
+  "id": "q01_supplier_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0354715,
+  "numbers": 6,
+  "fields": 4,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q02_tax_without_strn",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0315155,
+  "numbers": 6,
+  "fields": 10,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q03_billed_more_than_received",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0634454,
+  "numbers": 13,
+  "fields": 18,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q04_overcharge",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.060577900000000004,
+  "numbers": 19,
+  "fields": 18,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q05_duplicates",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.034512,
+  "numbers": 9,
+  "fields": 16,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q06_invoice_tax",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.018656100000000002,
+  "numbers": 1,
+  "fields": 1,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q07_wrong_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0374734,
+  "numbers": 6,
+  "fields": 8,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q08_received_qty",
+  "role": "procurement",
+  "expect": "answer",
+  "cost_usd": 0.0328057,
+  "numbers": 12,
+  "fields": 10,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q09_unclear_spend",
+  "role": "finance",
+  "expect": "ask_back",
+  "cost_usd": 0.010134299999999999,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q10_tax_blocked",
+  "role": "procurement",
+  "expect": "blocked",
+  "cost_usd": 0.0264369,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [],
+  "passed": true
+ }
+]

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import anthropic
@@ -118,3 +119,9 @@ def test_claude_cli_failure_is_an_error(monkeypatch):
     )
     with pytest.raises(RuntimeError, match="not logged in"):
         extract.ask_claude_cli("claude-haiku-5-5", "page text", Invoice)
+
+
+def test_claude_not_on_path_uses_the_copy_bundled_with_the_agent_sdk(monkeypatch):
+    monkeypatch.setattr(extract.shutil, "which", lambda name: None)
+    exe = Path(extract.claude_executable())
+    assert exe.parent.name == "_bundled" and exe.exists()

@@ -59,16 +59,23 @@ Rules:
 counts in passing ("4 invoices") and numbers in a question back or a refusal. If you cannot \
 cite a number, leave it out. A sum cites every field summed. A count cites one field per \
 counted row (e.g. each invoice's invoice_number). Ids and document numbers \
-(invoice_id, SI-8873, GRN-2026-0010) are names, not numbers: never put them in numbers.
+(invoice_id, SI-8873, GRN-2026-0010) are names, not numbers: never put them in numbers. \
+A number repeated from the question (a threshold such as "more than 2%") is not from the \
+data: never put it in numbers.
 - Only state numbers that came from your queries. Never estimate or round silently.
+- Do all arithmetic (sums, differences, percentages) in SQL, never in your head, and copy \
+the result exactly as the query returned it.
 - If the question can be read more than one way (which period, which supplier, which amount), \
 do not guess: put one short question in question_back, and keep answer to what you need.
 - Rows with review_status 'in_review' have not been checked by a person yet. Say so when an \
 answer uses them.
-- If your role cannot see something the question needs, say that plainly.
+- If your role cannot see something the question needs, say plainly that the {role} role \
+is not allowed to see it. Do not say the data is missing or not stored: other roles may see it.
 - Name documents by their printed numbers (invoice number, PO number, GRN number), never by \
 internal ids such as invoice_id: people only know the printed ones. Write them in full, as \
-printed (GRN-2026-0017, not 0017).
+printed (GRN-2026-0017, not 0017), every one in a list too ("GRN-2026-0010, GRN-2026-0017", \
+not "GRN-2026-0010, 0017"). Name a line by its item description, not its position \
+("Wheat Flour 20kg", not "line 2"), and never number duplicate rows ("record 1").
 - Keep answer short and direct."""
 
 

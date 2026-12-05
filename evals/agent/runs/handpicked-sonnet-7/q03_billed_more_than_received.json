@@ -1,0 +1,126 @@
+{
+ "answer": {
+  "answer": "Six invoices billed more than the GRN received (all reviewed, none in review). I matched invoice lines to GRN lines on the same PO and item description.\n- AS-5288, Cooking Oil 5L Tin: billed 51, received 42 (GRN-2026-0022)\n- IQ-1794, Safety Matches x 100: billed 98, received 87 (GRN-2026-0052)\n- KA-2868, Cooking Oil 5L Tin: billed 60, received 43 (GRN-2026-0006)\n- KA-8790, Plastic Bags 1kg: billed 86, received 70 (GRN-2026-0055)\n- KH-2795, Glucose Biscuits x 48: billed 25, received 20 (GRN-2026-0032)\n- PA-6850, Hand Wash 250ml x 24: billed 15, received 12 (GRN-2026-0017)",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     2001,
+     2820,
+     1583,
+     2892,
+     2299,
+     1865
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0585812,
+ "latency_ms": 20062,
+ "queries": [
+  "WITH g AS (\n SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, array_agg(gl.grn_line_id) gl_ids, string_agg(DISTINCT gr.grn_number, ', ') grns, string_agg(DISTINCT gr.review_status, ',') grs\n FROM core.grn_lines gl JOIN core.grns gr ON gr.grn_id=gl.grn_id GROUP BY 1,2)\nSELECT i.invoice_number, i.review_status, il.description, il.qty, g.rec, g.grns, g.grs, il.invoice_line_id, g.gl_ids,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty') inv_f,\n (SELECT array_agg(field_id) FROM trail.field_provenance p WHERE p.target_table='core.grn_lines' AND p.target_row_id = ANY(g.gl_ids) AND p.target_column='qty_received') grn_f\nFROM core.invoice_lines il JOIN core.invoices i ON i.invoice_id=il.invoice_id\nJOIN g ON g.po_id=i.po_id AND g.product_id=il.product_id\nWHERE il.qty > g.rec ORDER BY 1",
+  "SELECT count(*) n, count(i.po_id) inv_po, count(il.product_id) pr, (SELECT count(*) FROM core.grns WHERE po_id IS NULL) grn_nopo, (SELECT count(*) FROM core.grn_lines WHERE product_id IS NULL) gl_nopr FROM core.invoice_lines il JOIN core.invoices i USING(invoice_id)",
+  "WITH g AS (\n SELECT gr.po_id, lower(trim(gl.description)) d, sum(gl.qty_received) rec, array_agg(gl.grn_line_id) gl_ids, string_agg(DISTINCT gr.grn_number, ', ') grns, string_agg(DISTINCT gr.review_status, ',') grs\n FROM core.grn_lines gl JOIN core.grns gr ON gr.grn_id=gl.grn_id GROUP BY 1,2)\nSELECT i.invoice_number, i.review_status, il.description, il.qty, g.rec, g.grns, g.grs,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty') inv_f,\n (SELECT array_agg(field_id) FROM trail.field_provenance p WHERE p.target_table='core.grn_lines' AND p.target_row_id = ANY(g.gl_ids) AND p.target_column='qty_received') grn_f\nFROM core.invoice_lines il JOIN core.invoices i ON i.invoice_id=il.invoice_id\nJOIN g ON g.po_id=i.po_id AND g.d=lower(trim(il.description))\nWHERE il.qty > g.rec ORDER BY 1",
+  "SELECT count(*) FROM core.invoice_lines il JOIN core.invoices i USING(invoice_id) JOIN core.grns gr ON gr.po_id=i.po_id JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id AND lower(trim(gl.description))=lower(trim(il.description))"
+ ]
+}

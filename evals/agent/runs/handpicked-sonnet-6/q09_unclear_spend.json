@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I need to know which spend you mean before I give a figure.",
+  "numbers": [],
+  "question_back": "Which period (for example a month, or all invoices to date) and which supplier, or all suppliers, should I total? Should I count supplier invoice totals, including tax?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0194874,
+ "latency_ms": 10125,
+ "queries": [
+  "select invoice_kind, review_status, count(*), sum(total), min(invoice_date), max(invoice_date) from core.invoices group by 1,2"
+ ]
+}

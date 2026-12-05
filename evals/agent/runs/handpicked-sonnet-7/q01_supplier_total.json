@@ -1,0 +1,69 @@
+{
+ "answer": {
+  "answer": "The total payable, including tax, across all 4 Sitara Home Care invoices is Rs 2,244,691.58. The invoices are SI-5381 (Rs 271,080.22), SI-8873 (Rs 868,330.14), SI-9525 (Rs 601,953.40) and SI-9777 (Rs 503,327.82). All four are auto-approved, and none is still in review.",
+  "numbers": [
+   {
+    "text": "Rs 2,244,691.58",
+    "value": 2244691.58,
+    "kind": "sum",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "Rs 271,080.22",
+    "value": 271080.22,
+    "kind": "value",
+    "field_ids": [
+     1461
+    ]
+   },
+   {
+    "text": "Rs 868,330.14",
+    "value": 868330.14,
+    "kind": "value",
+    "field_ids": [
+     1767
+    ]
+   },
+   {
+    "text": "Rs 601,953.40",
+    "value": 601953.4,
+    "kind": "value",
+    "field_ids": [
+     2555
+    ]
+   },
+   {
+    "text": "Rs 503,327.82",
+    "value": 503327.82,
+    "kind": "value",
+    "field_ids": [
+     2844
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0335327,
+ "latency_ms": 11342,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.supplier_id, i.total, i.review_status, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id in (select supplier_id from core.suppliers where name ilike '%sitara%' union select supplier_id from core.supplier_aliases where alias ilike '%sitara%') or i.supplier_name_text ilike '%sitara%' order by 1",
+  "select sum(total) from core.invoices where supplier_id=15"
+ ]
+}

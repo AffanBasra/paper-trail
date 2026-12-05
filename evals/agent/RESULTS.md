@@ -83,3 +83,26 @@ with a test for each.
 
 All five runs above were re-scored with the stricter checker (free, no model calls). **Same
 results: 9, 9, 6, 9 and 10 out of 10.** No answer had been passing through one of these gaps.
+
+## 4. End-to-end test on extracted PDFs, and four more prompt rules
+
+**End to end.** Two document chains (PO, GRN, invoice) were read from the PDFs by Haiku
+(`EXTRACT_PROVIDER=claude-cli`), not loaded from ground truth: chain 019 (scanned, planted
+overcharge) and chain 007 (clean, tax without STRN). Every key field was right, and both
+planted problems went to review. The agent then answered three questions on that data.
+Every box checked out, but the test showed two problems:
+- the finance answer said "line 2", which is flagged as an uncited number;
+- the procurement answer said the warehouse "doesn't store" sales tax. It does: that role is
+  not allowed to see it.
+
+| Run | Prompt change | Passed | Failures |
+|---|---|---|---|
+| handpicked-sonnet-6 | + say the role is not allowed to see it, not that the data is missing | 7/10 | q01 summed 4 totals by hand, Rs 1,000 too high (caught by the checker); q04 "line 1" cited as a number; q07 "record 1" |
+| handpicked-sonnet-7 | + all arithmetic in SQL; name lines by description, not position | 8/10 | q04 cited "2%" from the question with a price field; q08 shortened GRN numbers in a list |
+| handpicked-sonnet-8 | + numbers from the question are not cited; every document number in full, in lists too | **10/10** | - |
+
+q01 in run 6 is the citation checker doing its job: a wrong total that read fine was caught
+because the cited fields did not add up to it.
+
+The line-number question from section 2 is settled: lines are named by their description.
+Still open: `kind: "other"` (percentages, differences) is checked for valid ids only.
