@@ -20,6 +20,7 @@ import psycopg
 from paper_trail import agent
 from paper_trail.agent import Answer
 from paper_trail.citations import check_answer, check_boxes
+from paper_trail.doubt import doubts, headline
 
 
 def load_cases(path: Path) -> list[dict]:
@@ -85,6 +86,7 @@ def score(conn: psycopg.Connection, cases: list[dict], out: Path) -> list[dict]:
             answer = Answer.model_validate(saved["answer"])
             row["numbers"] = len(answer.numbers)
             row["fields"] = len({i for n in answer.numbers for i in n.field_ids})
+            row["doubt"] = headline(doubts(conn, answer, case["role"]))
             row["problems"] = (
                 expectation_problems(case, answer)
                 + check_answer(conn, answer, case["role"], case["question"])
@@ -96,13 +98,14 @@ def score(conn: psycopg.Connection, cases: list[dict], out: Path) -> list[dict]:
 
 
 def report(rows: list[dict]) -> str:
-    lines = ["| Case | Role | Expect | Numbers | Fields | Pass | Problems |",
-             "|---|---|---|---|---|---|---|"]  # fmt: skip
+    lines = ["| Case | Role | Expect | Numbers | Fields | Doubt | Pass | Problems |",
+             "|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for r in rows:
         problems = "; ".join(r["problems"])[:200] or "-"
         passed = "yes" if r["passed"] else "NO"
+        doubt = "yes" if r.get("doubt") else "-"
         lines.append(f"| {r['id']} | {r['role']} | {r['expect']} | {r['numbers']} | "
-                     f"{r['fields']} | {passed} | {problems} |")  # fmt: skip
+                     f"{r['fields']} | {doubt} | {passed} | {problems} |")  # fmt: skip
     cost = sum(r["cost_usd"] or 0 for r in rows)
     lines.append(f"\nPassed {sum(r['passed'] for r in rows)}/{len(rows)}. Cited numbers: "
                  f"{sum(r['numbers'] for r in rows)}, fields: {sum(r['fields'] for r in rows)}. "

@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I need to know which period and which basis you mean before I give a total. Invoices in the warehouse run from July to November 2026, and some of them haven't been reviewed by a person yet.",
+  "numbers": [],
+  "question_back": "Do you want total invoiced spend (including or excluding invoices still in review), or PO value, and for which period or supplier?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.018526900000000002,
+ "latency_ms": 9641,
+ "queries": [
+  "select invoice_kind, review_status, count(*), min(invoice_date), max(invoice_date), sum(total) from invoices group by 1,2"
+ ]
+}

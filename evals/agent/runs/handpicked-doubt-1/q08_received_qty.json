@@ -1,0 +1,50 @@
+{
+ "answer": {
+  "answer": "We received 732 cartons of Hand Wash 250ml x 24 across 10 GRNs: GRN-2026-0010, GRN-2026-0017, GRN-2026-0028, GRN-2026-0029, GRN-2026-0036, GRN-2026-0039, GRN-2026-0042, GRN-2026-0046, GRN-2026-0055 and GRN-2026-0057. None of them is in review. All 10 are auto-approved.",
+  "numbers": [
+   {
+    "text": "732",
+    "value": 732.0,
+    "kind": "sum",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "10",
+    "value": 10.0,
+    "kind": "count",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.030059000000000002,
+ "latency_ms": 15843,
+ "queries": [
+  "SELECT l.grn_line_id, l.grn_id, g.grn_number, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%hand wash%' ORDER BY 1",
+  "SELECT sum(l.qty_received) total, count(*) n FROM grn_lines l WHERE l.description ILIKE '%hand wash%'",
+  "SELECT grn_number, review_status FROM grns WHERE grn_id IN (10,17,28,29,36,39,42,46,55,57) AND review_status<>'reviewed'"
+ ]
+}

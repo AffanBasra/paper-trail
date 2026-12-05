@@ -49,12 +49,13 @@ def cmd_load_truth(args: argparse.Namespace) -> None:
 
     from paper_trail.load import load_truth
     from paper_trail.match import three_way_match
+    from paper_trail.pipeline import route_match
 
     with db.connect() as conn:
         counts = load_truth(conn, Path(args.folder))
         print(f"Loaded new documents: {counts} (already loaded files are skipped)")
         results = three_way_match(conn)
-        conn.commit()
+        route_match(conn, results)
     found = Counter(issue.code for issues in results.values() for issue in issues)
     print(f"Three-way match on {len(results)} invoices: {dict(found) or 'no problems'}")
 
@@ -142,6 +143,7 @@ def cmd_ask(args: argparse.Namespace) -> None:
     from paper_trail import settings, viewer
     from paper_trail.agent import ask
     from paper_trail.citations import check_answer, check_boxes
+    from paper_trail.doubt import doubts, headline
 
     model = args.model or settings.AGENT_MODEL
     with db.connect() as conn:
@@ -155,11 +157,14 @@ def cmd_ask(args: argparse.Namespace) -> None:
         problems = check_answer(conn, answer, args.role, args.question) + check_boxes(
             conn, answer, args.role
         )
-        page = viewer.build(conn, args.question, answer, args.role, problems)
+        found = doubts(conn, answer, args.role)
+        page = viewer.build(conn, args.question, answer, args.role, problems, found)
     out = Path("data/answers") / f"{time.strftime('%Y%m%d-%H%M%S')}.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page, encoding="utf-8")
 
+    if unsure := headline(found):
+        print(unsure, end="\n\n")
     print(answer.answer)
     if answer.question_back:
         print(f"\nQuestion back: {answer.question_back}")

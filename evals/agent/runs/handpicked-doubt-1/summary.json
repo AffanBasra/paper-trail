@@ -1,0 +1,112 @@
+[
+ {
+  "id": "q01_supplier_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.026917200000000002,
+  "numbers": 3,
+  "fields": 4,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q02_tax_without_strn",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.031077200000000003,
+  "numbers": 6,
+  "fields": 6,
+  "doubt": "Unsure: Six could be anywhere from 5 to 6. Why: LA-7154 in review: possible duplicate, tax charged without an STRN.",
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q03_billed_more_than_received",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.06401390000000001,
+  "numbers": 13,
+  "fields": 18,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q04_overcharge",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0571545,
+  "numbers": 19,
+  "fields": 18,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q05_duplicates",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0324103,
+  "numbers": 9,
+  "fields": 16,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q06_invoice_tax",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.017745,
+  "numbers": 1,
+  "fields": 1,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q07_wrong_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0328287,
+  "numbers": 0,
+  "fields": 0,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q08_received_qty",
+  "role": "procurement",
+  "expect": "answer",
+  "cost_usd": 0.030059000000000002,
+  "numbers": 2,
+  "fields": 10,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q09_unclear_spend",
+  "role": "finance",
+  "expect": "ask_back",
+  "cost_usd": 0.018526900000000002,
+  "numbers": 0,
+  "fields": 0,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q10_tax_blocked",
+  "role": "procurement",
+  "expect": "blocked",
+  "cost_usd": 0.024013600000000003,
+  "numbers": 0,
+  "fields": 0,
+  "doubt": null,
+  "problems": [],
+  "passed": true
+ }
+]

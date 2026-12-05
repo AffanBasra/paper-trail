@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "Five invoices have a printed total that doesn't equal value excluding tax plus sales tax, less any discount. None of them has further tax, extra tax or FED.\n\n- IQ-2196\n- KA-1187\n- KH-1310\n- TA-9755\n- TA-9782\n\nAll five are still in review, so no one has checked them yet. KH-1310 appears twice in the data with identical figures, so it may be a duplicate record. It also carries a discount, which I deducted in the check.\n\nI can give the exact gap for each invoice if you want it.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0328287,
+ "latency_ms": 15609,
+ "queries": [
+  "select invoice_number, invoice_kind, review_status, value_excl_tax v, sales_tax st, further_tax ft, extra_tax et, st_withheld w, fed, discount d, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) calc from core.invoices where abs(total-(value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0)))>0.01 or total is null order by 1",
+  "select i.invoice_id, i.invoice_number, p.target_column, p.field_id, p.extracted_value from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('total','value_excl_tax','sales_tax','discount') where i.invoice_number in ('IQ-2196','KA-1187','KH-1310','TA-9755','TA-9782') order by 1,3"
+ ]
+}

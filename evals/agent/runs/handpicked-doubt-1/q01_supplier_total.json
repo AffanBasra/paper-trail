@@ -1,0 +1,45 @@
+{
+ "answer": {
+  "answer": "Total payable including tax across all 4 Sitara Home Care invoices (SI-5381, SI-8873, SI-9525, SI-9777) is Rs 2,244,691.58. Note: SI-9525 (Rs 601,953.40) is still in review and has not been checked by a person yet; the other three are auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 2,244,691.58",
+    "value": 2244691.58,
+    "kind": "sum",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     1461,
+     1767,
+     2555,
+     2844
+    ]
+   },
+   {
+    "text": "Rs 601,953.40",
+    "value": 601953.4,
+    "kind": "value",
+    "field_ids": [
+     2555
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.026917200000000002,
+ "latency_ms": 11016,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, s.name, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%sitara%' OR i.supplier_name_text ILIKE '%sitara%' ORDER BY i.invoice_id",
+  "SELECT SUM(total) FROM core.invoices WHERE invoice_id IN (1,13,42,53)"
+ ]
+}

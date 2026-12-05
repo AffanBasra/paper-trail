@@ -106,3 +106,54 @@ because the cited fields did not add up to it.
 
 The line-number question from section 2 is settled: lines are named by their description.
 Still open: `kind: "other"` (percentages, differences) is checked for valid ids only.
+
+## 5. Phase 5: answers that admit doubt
+
+**What it does.** After the agent answers, `doubt.py` looks at the fields each number cites.
+A field is unsure when its document is in review, or when it was read with low confidence and
+no person has approved it. Each unsure field gets the other readings the documents point to:
+- a total that does not add up: what value + tax - discount gives;
+- an overcharge: the PO price, and the line, tax and total that price gives;
+- billed more than received: the quantity still to be billed;
+- tax charged without an STRN: no tax;
+- a duplicate counted together with its original: nothing.
+
+Each number gets a range and the share of it that rests on unsure data. A low-confidence
+value with no other reading gets no range: it is reported as unsure, not guessed. This is
+code, not the model, so it always runs.
+
+**What leads the answer.** A line before the answer names only numbers that could really be
+different by at least `DOUBT_SHARE` (5%), and only totals, counts, or the answer's single
+number. A list of per-document values is the evidence the reader is already reading. Its
+ranges show when a number is clicked in the viewer. That a document is in review, the agent
+already says (prompt rule).
+
+**Also changed.** `load-truth` now routes documents like real extraction: rule problems and
+three-way match problems go to review. Before this, every ground-truth row was auto-approved,
+so no answer could show doubt. On seed 42: 35 invoices in review (37 planted problems), 37
+clean invoices and every PO and GRN auto-approved.
+
+**Tests** (`tests/test_doubt.py`, 15) check each range against the ground truth files: wrong
+total, overcharge, billed more than received, tax without STRN, a duplicate with and without
+its original, a clean invoice, a mixed sum, approved by a person, low confidence, wrongly
+cited numbers, and the viewer.
+
+**Live answers** (claude-sonnet-5-5, Claude login):
+
+| Question | Line before the answer |
+|---|---|
+| Total payable to Shan-e-Punjab Foods | Rs 486,881.83 could be 454,589.10 to 486,881.83 (SH-4060: price above the PO) |
+| Total payable to Taj Spices | Rs 1,142,490.40 could be 1,141,390.40 to 1,142,490.40 (two totals that do not add up) |
+| Total payable to Barkat General Store | Rs 725,476.68 could be 683,001 to 725,476.68 (BA-8354: tax without STRN). The agent counted duplicate BA-2295 once, so no double count was flagged. |
+
+**Hand-picked questions on the routed data** (`handpicked-doubt-1`): **10/10** still pass.
+One answer leads with doubt, and it is a real catch. q02 says "six invoices", but LA-7154 is
+in the list twice, as itself and as its duplicate, so it could be five.
+
+**Found while building it.**
+- First version: every answer about the problems themselves ("which invoices were
+  overcharged?") led with doubt that repeated the answer. Fixed by naming only totals, counts
+  and single answers.
+- A duplicate shrank any number it was part of, even when its original was not counted.
+  Fixed: only a duplicate counted with its original is a double count.
+- A count before other numbers hid their ranges: a name clash in `doubts()`. Fixed, with a test.

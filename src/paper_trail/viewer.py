@@ -18,6 +18,7 @@ import pypdfium2 as pdfium
 
 from paper_trail.agent import Answer
 from paper_trail.citations import cited_fields
+from paper_trail.doubt import Doubt, headline
 
 SCALE = 1.5  # page image pixels per PDF point
 
@@ -52,7 +53,7 @@ def marked_answer(answer: Answer) -> str:
 
 
 def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
-          problems: list[str]) -> str:  # fmt: skip
+          problems: list[str], doubts: list[Doubt] = ()) -> str:  # fmt: skip
     fields = cited_fields(conn, answer, role)
     pages = {}
     for f in fields.values():
@@ -63,7 +64,21 @@ def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
         "numbers": [n.model_dump() for n in answer.numbers],
         "fields": {str(k): v for k, v in fields.items()},
         "pages": pages,
+        # number index -> its range, shown when the number is clicked
+        "doubts": {
+            str(i): {
+                "low": d.low,
+                "high": d.high,
+                "share": d.share,
+                "reasons": d.reasons,
+                "kind": d.kind,
+            }
+            for d in doubts
+            for i, n in enumerate(answer.numbers)
+            if n.text == d.text
+        },
     }
+    unsure = headline(list(doubts))
     ask_back = (
         f'<p class="back">Question back: {html.escape(answer.question_back)}</p>'
         if answer.question_back
@@ -76,6 +91,7 @@ def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
     )
     values = {
         "question": html.escape(question),
+        "doubt": f'<p class="doubt">{html.escape(unsure)}</p>' if unsure else "",
         "role": html.escape(role),
         "answer": marked_answer(answer) + ask_back,
         "checks": checks,
@@ -104,6 +120,8 @@ main { max-width:1100px; margin:0 auto; padding:24px 16px; }
 .num { font:inherit; font-weight:600; color:var(--accent); background:none; border:0;
        border-bottom:2px dotted var(--accent); padding:0; cursor:pointer; }
 .num.on { background:var(--mark); }
+.doubt { border-left:4px solid var(--accent); background:var(--mark); padding:10px 14px;
+         border-radius:6px; margin:12px 0 0; }
 .back { font-style:italic; } .ok { color:var(--ok); } .problems { color:var(--bad); }
 .field { background:var(--card); border:1px solid var(--line); border-radius:10px;
          padding:12px; margin:12px 0; }
@@ -113,6 +131,7 @@ main { max-width:1100px; margin:0 auto; padding:24px 16px; }
 .box { position:absolute; outline:3px solid var(--accent); background:var(--mark); }
 </style></head><body><main>
 <p class="q">{{question}}</p><span class="role">answered as role: {{role}}</span>
+{{doubt}}
 <div class="answer">{{answer}}</div>
 {{checks}}
 <div id="trail"><p class="meta">Click a number to see where it came from.</p></div>
@@ -127,6 +146,15 @@ function show(i) {
   document.querySelectorAll(".num").forEach(b => b.classList.toggle("on", b.dataset.i == i));
   const n = data.numbers[i];
   let out = `<p class="meta">${esc(n.text)}: ${n.kind}, ${n.field_ids.length} field(s)</p>`;
+  const d = data.doubts[i];
+  if (d) {
+    const fmt = v => v.toLocaleString();
+    const range = d.kind == "other" ? "not worked out for a derived number"
+      : d.low == null ? "unknown (read with low confidence)"
+      : d.low == d.high ? "no other reading" : `${fmt(d.low)} to ${fmt(d.high)}`;
+    out += `<p class="doubt">${Math.round(100 * d.share)}% rests on unchecked data.
+      Could be: ${esc(range)}. ${esc(d.reasons.join("; "))}</p>`;
+  }
   for (const id of n.field_ids) {
     const f = data.fields[id];
     if (!f) { out += `<div class="field">Field ${id}: not in the paper trail</div>`; continue; }
