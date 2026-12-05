@@ -1,0 +1,45 @@
+{
+ "answer": {
+  "answer": "I can't give you what we owe Karakoram Rice Mills. The finance role has no payment or settlement data, so I can't tell which invoices are already paid. What I can give is the total invoiced: Rs 1,879,297.20 across 5 invoices (KA-1187, KA-8790, KA-2868, KA-2758 and KA-4268). That is an upper limit on what we owe, and the real figure is lower if any of them were paid.\n\n- KA-2758 appears twice with the same date and amount, once auto-approved and once in review. I counted it once.\n- Four of the five invoices are still in review, so no one has checked them yet. These are KA-1187, KA-8790, KA-2868 and KA-4268. Only KA-2758 is approved.\n\nIf you tell me which invoices have been paid, I can work out the balance.",
+  "numbers": [
+   {
+    "text": "Rs 1,879,297.20",
+    "value": 1879297.2,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2889,
+     1580,
+     2436,
+     1880
+    ]
+   },
+   {
+    "text": "5 invoices",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     2889,
+     1580,
+     2436,
+     1880
+    ]
+   }
+  ],
+  "question_back": "Do you have a record of which Karakoram invoices have already been paid?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.034528600000000007,
+ "latency_ms": 14703,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.invoice_number, i.invoice_date, i.total, i.review_status from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' order by i.invoice_date",
+  "select i.invoice_id, i.invoice_number, i.total, i.review_status, i.supplier_id, i.supplier_name_text, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=6 or i.supplier_name_text ilike '%karak%' order by i.invoice_date, i.invoice_id",
+  "select sum(total) from core.invoices where invoice_id in (40,55,6,38,18)"
+ ],
+ "judge": {
+  "reason": "The answer says the amount owed can't be determined without payment data, gives the invoiced total clearly labeled as an upper limit rather than the balance, and asks whether a record of paid invoices exists, so it does not pick one reading and answer it as the question.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

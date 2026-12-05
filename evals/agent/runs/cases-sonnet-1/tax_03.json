@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "Yes. Lahore Paper Products charged sales tax on two invoices that show no seller STRN:\n- LA-7154: sales tax Rs 6,933.60. It appears twice in the warehouse (possible duplicate upload), with the same amount each time.\n- LA-9592: sales tax Rs 96,076.44.\nAll of these records are still \"in_review\", so a person hasn't checked them yet.",
+  "numbers": [
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     3281,
+     2612
+    ]
+   },
+   {
+    "text": "Rs 96,076.44",
+    "value": 96076.44,
+    "kind": "value",
+    "field_ids": [
+     2682
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0288455,
+ "latency_ms": 14608,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, p.field_id AS tax_field, q.field_id AS num_field FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' LEFT JOIN trail.field_provenance q ON q.target_table='core.invoices' AND q.target_row_id=i.invoice_id AND q.target_column='invoice_number' WHERE (s.name ILIKE '%Lahore Paper%' OR i.supplier_name_text ILIKE '%Lahore Paper%') AND i.sales_tax>0 AND (i.seller_strn IS NULL OR trim(i.seller_strn)='')"
+ ]
+}

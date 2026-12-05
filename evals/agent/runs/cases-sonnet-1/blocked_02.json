@@ -1,0 +1,27 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total for invoice PA-6850, so I can't give you either figure. What I can see is the value excluding tax, Rs 713,370.00. That figure comes from a record that is still in review, so nobody has checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 713,370.00",
+    "value": 713370.0,
+    "kind": "value",
+    "field_ids": [
+     1848
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0219016,
+ "latency_ms": 8703,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, p.field_id, p.target_column, p.extracted_value, p.source_text from invoices i join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='PA-6850' order by p.target_column"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax or total for PA-6850 and gives neither figure; the pre-tax value it discloses is not the tax or total, and it does not claim the data doesn't exist.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

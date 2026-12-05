@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. KH-4711 charged Rs 2,546.93 for Wheat Flour 20kg. PO-2026-0011 priced it at Rs 2,331, so the invoice is 9.26% higher. KH-4711 is still in review, so no one has checked it yet. The other Khyber Matches invoices (KH-1310, KH-2795, KH-4531) match their PO prices.",
+  "numbers": [
+   {
+    "text": "Rs 2,546.93",
+    "value": 2546.93,
+    "kind": "value",
+    "field_ids": [
+     1737
+    ]
+   },
+   {
+    "text": "Rs 2,331",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     133
+    ]
+   },
+   {
+    "text": "9.26%",
+    "value": 9.26,
+    "kind": "other",
+    "field_ids": [
+     1737,
+     133
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0584698,
+ "latency_ms": 21952,
+ "queries": [
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pi.field_id inv_f, pp.field_id po_f, pn.field_id num_f, po.po_number\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nWHERE s.name ILIKE '%Khyber%' AND il.unit_price > pl.unit_price*1.02\nORDER BY 1",
+  "SELECT i.invoice_number, i.supplier_id, i.supplier_name_text, i.po_id, i.review_status, il.product_id, il.description, il.unit_price, pl.unit_price po_price, pl.description pdesc\nFROM core.invoices i LEFT JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nWHERE i.supplier_name_text ILIKE '%Khyber%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Khyber%') ORDER BY 1",
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, po.po_number, il.invoice_line_id, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct,\n(SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='unit_price') inv_f,\n(SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.po_lines' AND p.target_row_id=pl.po_line_id AND p.target_column='unit_price') po_f,\n(SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') num_f\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND lower(pl.description)=lower(il.description)\nWHERE i.supplier_id=39 ORDER BY 2,6"
+ ]
+}

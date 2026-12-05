@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I list them.",
+  "numbers": [],
+  "question_back": "What counts as a big invoice: an invoice total above a certain amount in Rs (and if so, what amount), or the top few by total (for example the top 10)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0069945,
+ "latency_ms": 5250,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"Show me the big invoices\" is ambiguous, and the answer correctly asks back what \"big\" means (a threshold amount in Rs or the top N by total) without listing anything under an assumed reading.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

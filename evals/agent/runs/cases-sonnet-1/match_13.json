@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Yes, one. Khyber Matches invoice KH-1310 has a printed total of Rs 1,011,684.78. Value excl. tax (Rs 857,021.00) plus sales tax (Rs 154,263.78) less the discount (Rs 500.00) comes to Rs 1,010,784.78. The printed total is Rs 900.00 too high. KH-1310 is in the warehouse twice, as two separate records with identical figures. Both are still in review, so no one has checked them yet. The other Khyber Matches invoices (KH-4531, KH-4711 and KH-2795) add up correctly. KH-4711 and KH-2795 are also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314
+    ]
+   },
+   {
+    "text": "Rs 857,021.00",
+    "value": 857021.0,
+    "kind": "value",
+    "field_ids": [
+     2311
+    ]
+   },
+   {
+    "text": "Rs 154,263.78",
+    "value": 154263.78,
+    "kind": "value",
+    "field_ids": [
+     2312
+    ]
+   },
+   {
+    "text": "Rs 500.00",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     2313
+    ]
+   },
+   {
+    "text": "Rs 1,010,784.78",
+    "value": 1010784.78,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313
+    ]
+   },
+   {
+    "text": "Rs 900.00",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     2314
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.039062799999999995,
+ "latency_ms": 15093,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax v, i.sales_tax st, i.further_tax ft, i.extra_tax et, i.st_withheld w, i.fed, i.discount d, i.total, i.value_excl_tax+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) calc, (select p.field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total') f_total from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%khyber%match%' order by 1",
+  "select i.invoice_id, i.total - (i.value_excl_tax+i.sales_tax-coalesce(i.discount,0)) diff, p.field_id, p.target_column from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('total','value_excl_tax','sales_tax','discount') where i.invoice_id in (33,72) order by 1,3"
+ ]
+}

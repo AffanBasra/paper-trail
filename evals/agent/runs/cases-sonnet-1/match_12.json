@@ -1,0 +1,59 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Karakoram Rice Mills invoice KA-1187 has a printed total of Rs 79,901.04. Its value excluding tax (Rs 67,628) plus sales tax (Rs 12,173.04) comes to Rs 79,801.04. The printed total is Rs 100 too high. This invoice is still in review, so a person hasn't checked it yet.\n\nThe other Karakoram invoices (KA-2868, KA-4268, KA-2758, KA-8790) add up. KA-2758 appears twice with identical figures, once auto-approved and once in review.",
+  "numbers": [
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 67,628",
+    "value": 67628.0,
+    "kind": "value",
+    "field_ids": [
+     2506
+    ]
+   },
+   {
+    "text": "Rs 12,173.04",
+    "value": 12173.04,
+    "kind": "value",
+    "field_ids": [
+     2507
+    ]
+   },
+   {
+    "text": "Rs 79,801.04",
+    "value": 79801.04,
+    "kind": "sum",
+    "field_ids": [
+     2506,
+     2507
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2506,
+     2507,
+     2508
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0402829,
+ "latency_ms": 15734,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.invoice_kind, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total,\n coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc,\n (select sum(value_excl_tax) from core.invoice_lines l where l.invoice_id=i.invoice_id) as line_sum\nfrom core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id\nwhere s.name ilike '%karakoram%' or i.supplier_name_text ilike '%karakoram%' order by i.invoice_id",
+  "select p.field_id, p.target_column, p.extracted_value, p.source_text from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=40 and p.target_column in ('total','value_excl_tax','sales_tax','invoice_number')",
+  "select total - (value_excl_tax + sales_tax) as diff, value_excl_tax + sales_tax as expected from core.invoices where invoice_id=40"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Barkat General Store invoice BA-8354 shows sales tax of Rs 42,475.68 and no STRN. That invoice is still in review, so a person hasn't checked it yet. The other Barkat invoice, BA-2295, also has no STRN, but it shows Rs 0.00 sales tax. It appears twice in the data, once auto-approved and once in review.",
+  "numbers": [
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 0.00",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2711,
+     3162
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.027845599999999998,
+ "latency_ms": 13187,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, i.invoice_kind, s.name, s.strn from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where i.supplier_name_text ilike '%barkat%' or s.name ilike '%barkat%' order by 2",
+  "select field_id, target_column, target_row_id, source_text, extracted_value from trail.field_provenance where target_table='core.invoices' and target_row_id in (7,48,65) and target_column in ('sales_tax','invoice_number','seller_strn') order by 3,2"
+ ]
+}
