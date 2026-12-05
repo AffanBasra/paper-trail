@@ -165,12 +165,17 @@ def load_truth(conn: psycopg.Connection, folder: Path) -> dict[str, int]:
     """Load a generated folder's ground truth as if extraction were perfect.
 
     POs first, then GRNs, then invoices. Returns how many new documents of each type.
+    Documents are routed like real extraction: one that breaks a rule (a planted wrong total,
+    say) goes to review. Three-way match problems are routed after, by pipeline.route_match.
     """
+    from paper_trail.pipeline import review_reasons  # pipeline imports this module
+
     truths = [json.loads(p.read_text()) for p in sorted((folder / "ground_truth").glob("*.json"))]
     order = {"po": 0, "grn": 1, "invoice": 2}
     counts = {"po": 0, "grn": 0, "invoice": 0}
     for t in sorted(truths, key=lambda t: (order[t["doc_type"]], t["doc_name"])):
         fields = {k: {**f, "confidence": 1.0} for k, f in t["fields"].items()}
+        reasons = review_reasons(t["doc_type"], fields)
         doc = DocumentIn(
             file_path=folder / t["file"],
             doc_type=t["doc_type"],
@@ -178,6 +183,8 @@ def load_truth(conn: psycopg.Connection, folder: Path) -> dict[str, int]:
             layout=t["layout"],
             scanned=t["scanned"],
             page_count=1,
+            review_status="in_review" if reasons else "auto_approved",
+            review_reasons=reasons,
         )
         _, is_new = load_document(conn, doc)
         counts[t["doc_type"]] += is_new

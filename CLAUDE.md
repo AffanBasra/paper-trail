@@ -95,7 +95,7 @@ docker compose up -d          # local Postgres 16 on port 5434
 docker compose exec postgres createdb -U paper_trail paper_trail_test   # once, for tests
 uv run paper-trail db reset   # drop and recreate all tables; agent role logins from WAREHOUSE_*_URL in .env
 uv run paper-trail generate    # 200 synthetic PDFs + ground truth, reseeds the DB
-uv run paper-trail load-truth  # load ground truth as perfect extraction (for testing)
+uv run paper-trail load-truth  # load ground truth as perfect extraction; planted problems go to review
 uv run paper-trail extract --sample 20   # PAID: prints estimated cost and asks first
 uv run paper-trail ask "Which invoices charged sales tax without an STRN?" --role finance
 uv run paper-trail eval-agent --run my-run   # 3 hand-picked questions; --sample 0 for all 10

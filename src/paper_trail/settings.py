@@ -27,6 +27,10 @@ PRICES = {
 # A value read with less confidence than this sends its document to human review.
 REVIEW_CONFIDENCE = 0.8
 
+# An answer says it is unsure first when at least this share of a number rests on data that
+# is in review or read with low confidence (doubt.py).
+DOUBT_SHARE = 0.05
+
 # Without these a document cannot be checked or matched, so it goes to review.
 REQUIRED_FIELDS = {
     "invoice": ["supplier_name", "invoice_date", "total"],

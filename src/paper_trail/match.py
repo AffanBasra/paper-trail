@@ -13,6 +13,7 @@ Nothing here knows about templates: it uses names, numbers and descriptions only
 
 import re
 from collections import defaultdict
+from dataclasses import dataclass
 from decimal import Decimal
 from difflib import SequenceMatcher
 
@@ -152,9 +153,29 @@ def find_duplicates(invoices) -> dict[int, int]:
     return dups
 
 
+@dataclass(frozen=True)
+class LineCheck:
+    """What the PO and GRNs say one invoice line should be."""
+
+    po_price: Decimal | None
+    allowed_qty: Decimal  # received, less what earlier distinct invoices already billed
+
+
 def three_way_match(conn: psycopg.Connection) -> dict[int, list[Issue]]:
     """Link documents, then check every invoice. Returns {invoice_id: issues}."""
-    link_documents(conn)
+    return check_invoices(conn)[0]
+
+
+def check_invoices(
+    conn: psycopg.Connection, link: bool = True
+) -> tuple[dict[int, list[Issue]], dict[int, LineCheck], dict[int, int]]:
+    """The three-way match, plus a LineCheck per paired invoice line (by invoice_line_id)
+    and the duplicates found ({invoice_id: the earlier invoice_id it repeats}).
+
+    link=False reads the links already stored, so a read-only connection can use it.
+    """
+    if link:
+        link_documents(conn)
     cur = conn.cursor(row_factory=psycopg.rows.dict_row)
     invoices = cur.execute(
         "SELECT i.invoice_id, i.supplier_id, i.po_id, i.invoice_number, i.fbr_invoice_number,"
@@ -184,7 +205,7 @@ def three_way_match(conn: psycopg.Connection) -> dict[int, list[Issue]]:
     duplicates = find_duplicates(invoices)
     billed = defaultdict(Decimal)  # po_line_id -> qty billed by earlier, distinct invoices
     tolerance = 1 + Decimal(settings.PRICE_TOLERANCE_PERCENT) / 100
-    results = {}
+    results, checks = {}, {}
     for inv in invoices:
         iid, issues = inv["invoice_id"], []
         if iid in duplicates:
@@ -227,6 +248,7 @@ def three_way_match(conn: psycopg.Connection) -> dict[int, list[Issue]]:
                 over_price.append(f"'{r['description']}' Rs {r['unit_price']} vs PO Rs {po_price}")
             # A duplicate is the same bill again: check it as if it stood alone.
             already = Decimal(0) if iid in duplicates else billed[po_line_id]
+            checks[r["invoice_line_id"]] = LineCheck(po_price, received[po_line_id] - already)
             if r["qty"] is not None and already + r["qty"] > received[po_line_id]:
                 got = received[po_line_id]
                 over_qty.append(f"'{r['description']}' billed {already + r['qty']}, received {got}")
@@ -237,4 +259,4 @@ def three_way_match(conn: psycopg.Connection) -> dict[int, list[Issue]]:
         if over_qty:
             issues.append(Issue("billed_more_than_received", "; ".join(over_qty), ()))
         results[iid] = issues
-    return results
+    return results, checks, duplicates
