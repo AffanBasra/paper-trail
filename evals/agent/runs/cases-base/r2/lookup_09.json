@@ -1,0 +1,25 @@
+{
+ "answer": {
+  "answer": "We have received 2 invoices from Taj Spices: TA-9782 and TA-9755. Both are still in review, so nobody has checked them yet.",
+  "numbers": [
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1817,
+     3105
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0300016,
+ "latency_ms": 10797,
+ "queries": [
+  "SELECT s.supplier_id, s.name, (SELECT string_agg(alias, ' | ') FROM core.supplier_aliases a WHERE a.supplier_id=s.supplier_id) aliases FROM core.suppliers s WHERE s.name ILIKE '%taj%'",
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_id, i.supplier_name_text, i.review_status FROM core.invoices i WHERE i.supplier_name_text ILIKE '%taj%' ORDER BY i.invoice_id",
+  "SELECT i.invoice_number, i.review_status, i.supplier_id, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number' WHERE i.supplier_id=14 OR i.supplier_name_text ILIKE '%taj%' ORDER BY i.invoice_id"
+ ]
+}

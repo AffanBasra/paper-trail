@@ -1,0 +1,35 @@
+{
+ "answer": {
+  "answer": "The five Askari Tissues invoices (AS-8581, AS-5288, AS-2292, AS-6456, AS-3527) total Rs 2,498,611.16 including tax. AS-5288 (Rs 640,891.04) is still in review, so nobody has checked it yet. The total includes it.",
+  "numbers": [
+   {
+    "text": "Rs 2,498,611.16",
+    "value": 2498611.16,
+    "kind": "sum",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "Rs 640,891.04",
+    "value": 640891.04,
+    "kind": "value",
+    "field_ids": [
+     1992
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0295061,
+ "latency_ms": 12217,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.supplier_id, s.name, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_name_text ILIKE '%askari%' OR s.name ILIKE '%askari%' OR i.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%askari%') ORDER BY i.invoice_id",
+  "SELECT SUM(total) FROM core.invoices WHERE invoice_id IN (8,22,25,31,58)"
+ ]
+}

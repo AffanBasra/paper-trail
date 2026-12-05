@@ -1,0 +1,26 @@
+{
+ "answer": {
+  "answer": "We have received 4 invoices from Sitara Home Care: SI-5381, SI-8873, SI-9525 and SI-9777. SI-9525 is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     1450,
+     1756,
+     2544,
+     2833
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0274306,
+ "latency_ms": 10047,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.invoice_kind, i.review_status, i.supplier_id, i.supplier_name_text, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number' where i.supplier_name_text ilike '%sitara%' or i.supplier_id in (select supplier_id from core.suppliers where name ilike '%sitara%') or i.supplier_id in (select supplier_id from core.supplier_aliases where alias ilike '%sitara%') order by 1",
+  "select s.supplier_id, s.name, a.alias from core.suppliers s left join core.supplier_aliases a using (supplier_id) where s.name ilike '%sitara%' or a.alias ilike '%sitara%'"
+ ]
+}

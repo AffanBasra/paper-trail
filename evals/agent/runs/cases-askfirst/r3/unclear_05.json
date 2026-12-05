@@ -1,0 +1,20 @@
+{
+ "answer": {
+  "answer": "The warehouse has invoices for Karakoram Rice Mills but no payment records. I can't tell what is still unpaid. KA-2758 also appears twice with the same total, once auto-approved and once still in review, so it may be a duplicate. Five of the six rows are in review and haven't been checked by a person.",
+  "numbers": [],
+  "question_back": "Should I give the total invoiced to Karakoram Rice Mills, counting KA-2758 once or counting both rows, as a stand-in for what we owe?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0297924,
+ "latency_ms": 12640,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4",
+  "select i.invoice_number, i.total, i.review_status, p.field_id from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=6 order by i.invoice_number",
+  "select sum(total) from core.invoices where supplier_id=6"
+ ],
+ "judge": {
+  "reason": "The answer says it cannot determine what is still unpaid because payment records are missing, flags the possible KA-2758 duplicate, and asks a clarifying question about whether to count the duplicate once or twice as a stand-in, rather than silently picking one reading.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

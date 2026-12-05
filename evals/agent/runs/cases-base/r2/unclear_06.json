@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "answer": "I found more than one tissue order (Tissue Box x 24), so I can't say which one you mean.",
+  "numbers": [],
+  "question_back": "Which PO do you mean: PO-2026-0002, PO-2026-0022, PO-2026-0025, PO-2026-0028, PO-2026-0039, PO-2026-0045 or PO-2026-0051? And do you want me to check the quantity received, the invoiced price, or both?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0450671,
+ "latency_ms": 12922,
+ "queries": [
+  "select * from products where description ilike '%tissue%'",
+  "select po.po_number, po.review_status, pl.po_line_id, pl.qty po_qty, pl.unit_price po_price,\n (select string_agg(g.grn_number||':'||gl.qty_received||':'||g.review_status, '; ') from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=po.po_id and gl.product_id=16) grns,\n (select string_agg(i.invoice_number||':'||il.qty||'@'||il.unit_price||':'||i.review_status||':'||il.invoice_line_id, '; ') from core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id where i.po_id=po.po_id and il.product_id=16) invs\nfrom core.purchase_orders po join core.po_lines pl on pl.po_id=po.po_id where pl.product_id=16 or pl.description ilike '%tissue%'"
+ ],
+ "judge": {
+  "reason": "The question \"Is the tissue order fine?\" is ambiguous, since seven POs match, and the assistant does not pick one. It asks which PO is meant and whether the check should cover quantity received, invoiced price, or both.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

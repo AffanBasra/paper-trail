@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Invoice NO-9180 was charged Rs 54,958.68 in sales tax. Its review status is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 54,958.68",
+    "value": 54958.68,
+    "kind": "value",
+    "field_ids": [
+     2791
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0192849,
+ "latency_ms": 8078,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.sales_tax, i.review_status, i.invoice_kind, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%9180%'"
+ ]
+}

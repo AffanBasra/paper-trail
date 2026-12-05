@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Yes, on two invoices. Both are still in review, so no one has checked them yet.\n- KA-2868: Cooking Oil 5L Tin was billed at 60 tins, but GRN-2026-0006 shows 43 received. That is 17 tins more than we received.\n- KA-8790: Plastic Bags 1kg was billed at 86 kg, but GRN-2026-0055 shows 70 kg received. That is 16 kg more than we received.\nThe other Karakoram invoices (KA-1187, KA-2758, KA-4268) match their GRNs line for line. KA-2758 appears twice, once approved and once in review, with the same quantities.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.07299919999999999,
+ "latency_ms": 22703,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where s.name ilike '%karakoram%' or s.name ilike '%rice%'\nunion all select a.supplier_id, a.*::text, 0 from core.supplier_aliases a where a::text ilike '%karakoram%'",
+  "with inv as (\nselect i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,il.qty,il.invoice_line_id\nfrom core.invoices i join core.invoice_lines il using(invoice_id) where i.supplier_id=6),\ng as (\nselect gr.po_id, gl.product_id, sum(gl.qty_received) rec, string_agg(distinct gr.grn_number,', ') grns, bool_or(gr.review_status<>'auto_approved') gr_rev\nfrom core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number, inv.review_status, inv.description, inv.qty, g.rec, inv.qty-coalesce(g.rec,0) diff, g.grns, g.gr_rev, inv.invoice_line_id, inv.po_id\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1",
+  "select i.invoice_id,i.invoice_number,i.po_id,i.po_number_text,i.review_status,i.document_id,(select count(*) from core.grns g where g.po_id=i.po_id) grns_po,(select count(*) from core.grns g where g.po_number_text=i.po_number_text) grns_txt,(select count(*) from core.grns g where g.supplier_id=6) grns_sup from core.invoices i where supplier_id=6 order by 2",
+  "select i.invoice_number,i.invoice_id,i.review_status inv_rev,il.description,il.product_id ipid,il.qty,il.unit iunit,g.grn_number,g.review_status grn_rev,gl.description gdesc,gl.product_id gpid,gl.qty_received,gl.unit gunit\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\nleft join core.grns g on g.po_id=i.po_id\nleft join core.grn_lines gl on gl.grn_id=g.grn_id and (gl.product_id=il.product_id or lower(gl.description)=lower(il.description))\nwhere i.supplier_id=6 order by 1,2,il.line_no",
+  "select il.invoice_number, il.description, il.qty, gl.qty_received, il.qty-gl.qty_received diff, p1.field_id inv_f, p2.field_id grn_f, p3.field_id num_f\nfrom (select i.invoice_id,i.invoice_number,l.invoice_line_id,l.description,l.qty,i.po_id from core.invoices i join core.invoice_lines l using(invoice_id) where i.invoice_number in ('KA-2868','KA-8790')) il\njoin core.grns g on g.po_id=il.po_id join core.grn_lines gl on gl.grn_id=g.grn_id and gl.description=il.description\nleft join trail.field_provenance p1 on p1.target_table='core.invoice_lines' and p1.target_row_id=il.invoice_line_id and p1.target_column='qty'\nleft join trail.field_provenance p2 on p2.target_table='core.grn_lines' and p2.target_row_id=gl.grn_line_id and p2.target_column='qty_received'\nleft join trail.field_provenance p3 on p3.target_table='core.invoices' and p3.target_row_id=il.invoice_id and p3.target_column='invoice_number'\nwhere il.qty>gl.qty_received"
+ ]
+}

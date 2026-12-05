@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. IQ-1794 billed 98 units of Safety Matches x 100, but GRN-2026-0052 shows only 87 received, so we were billed 11 more than we received. The other lines on IQ-1794 (Black Tea 950g and Juice 1L x 12) match what we received. IQ-1794 is still in review, so a person hasn't checked it yet. I checked every Iqbal Distribution Services invoice against its GRN, line by line. IQ-2196 and IQ-5728 match on all lines.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0660201,
+ "latency_ms": 22344,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Iqbal Distribution%'),\ng AS (SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, string_agg(DISTINCT gr.grn_number, ', ') grns FROM core.grns gr JOIN core.grn_lines gl USING(grn_id) GROUP BY 1,2),\nil AS (SELECT i.invoice_id, i.invoice_number, i.po_id, i.review_status, l.invoice_line_id, l.product_id, l.description, l.qty FROM core.invoices i JOIN core.invoice_lines l USING(invoice_id) WHERE i.supplier_id IN (SELECT supplier_id FROM s))\nSELECT il.invoice_number, il.review_status, il.description, il.qty, g.rec, g.grns, il.qty-coalesce(g.rec,0) diff, il.invoice_line_id, il.invoice_id, g.po_id,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty') qty_fid,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=il.invoice_id AND p.target_column='invoice_number') inv_fid\nFROM il LEFT JOIN g ON g.po_id=il.po_id AND g.product_id=il.product_id ORDER BY 1,3",
+  "SELECT i.invoice_id,i.invoice_number,i.po_number_text,i.po_id,i.supplier_name_text,i.review_status,i.invoice_date,(SELECT string_agg(grn_number||':'||coalesce(po_number_text,'')||':'||coalesce(po_id::text,''),', ') FROM core.grns g WHERE g.po_number_text=i.po_number_text) grns FROM core.invoices i WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Iqbal Distribution%') ORDER BY 1",
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, l.description, l.qty, gl.qty_received, g.grn_number, l.qty-gl.qty_received diff,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=l.invoice_line_id AND p.target_column='qty') qty_fid,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.grn_lines' AND p.target_row_id=gl.grn_line_id AND p.target_column='qty_received') rec_fid,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') inv_fid\nFROM core.invoices i JOIN core.invoice_lines l USING(invoice_id) JOIN core.grns g ON g.po_id=i.po_id JOIN core.grn_lines gl ON gl.grn_id=g.grn_id AND lower(gl.description)=lower(l.description)\nWHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Iqbal Distribution%') ORDER BY 2,4,1"
+ ]
+}

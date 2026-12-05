@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes. One Anwar Glass Works invoice, AN-7126, charged more than 2% above the PO price. It is for Wheat Flour 20kg and is billed at Rs 2642.2 per unit. The price on PO2026-014 is Rs 2331, so the invoice is 13.35% higher. AN-7126 is still in review, so no one has checked it yet. It is also the only invoice we have for this supplier.",
+  "numbers": [
+   {
+    "text": "Rs 2642.2",
+    "value": 2642.2,
+    "kind": "value",
+    "field_ids": [
+     1798
+    ]
+   },
+   {
+    "text": "Rs 2331",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     158
+    ]
+   },
+   {
+    "text": "13.35%",
+    "value": 13.35,
+    "kind": "other",
+    "field_ids": [
+     1798,
+     158
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0463987,
+ "latency_ms": 16608,
+ "queries": [
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, p1.field_id inv_fid, p2.field_id po_fid, p3.field_id numfid\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance p1 ON p1.target_table='core.invoice_lines' AND p1.target_row_id=il.invoice_line_id AND p1.target_column='unit_price'\nLEFT JOIN trail.field_provenance p2 ON p2.target_table='core.po_lines' AND p2.target_row_id=pl.po_line_id AND p2.target_column='unit_price'\nLEFT JOIN trail.field_provenance p3 ON p3.target_table='core.invoices' AND p3.target_row_id=i.invoice_id AND p3.target_column='invoice_number'\nWHERE s.name ILIKE '%Anwar Glass%' ORDER BY i.invoice_number, il.line_no",
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_id, i.supplier_name_text, i.po_id, i.po_number_text, i.review_status, (SELECT string_agg(name,',') FROM core.suppliers WHERE name ILIKE '%anwar%') sn, (SELECT string_agg(alias::text,',') FROM core.supplier_aliases a WHERE a::text ILIKE '%anwar%') al FROM core.invoices i WHERE i.supplier_name_text ILIKE '%anwar%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%anwar%')",
+  "SELECT pl.po_line_id, pl.description, pl.product_id, pl.unit_price, (SELECT product_id FROM core.invoice_lines WHERE invoice_id=14) ip, (SELECT unit_price FROM core.invoice_lines WHERE invoice_id=14) iprice, round(((SELECT unit_price FROM core.invoice_lines WHERE invoice_id=14)-pl.unit_price)/pl.unit_price*100,2) pct, p.field_id FROM core.po_lines pl LEFT JOIN trail.field_provenance p ON p.target_table='core.po_lines' AND p.target_row_id=pl.po_line_id AND p.target_column='unit_price' WHERE pl.po_id=14"
+ ]
+}

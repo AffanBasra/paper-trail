@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "Invoice BO-8692 was charged no sales tax: the amount is Rs 0. The warehouse holds two records for this invoice number, and both show Rs 0. One is auto-approved. The other is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2761,
+     3253
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.016424400000000002,
+ "latency_ms": 8296,
+ "queries": [
+  "SELECT i.invoice_number, i.invoice_kind, i.sales_tax, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number='BO-8692'"
+ ]
+}

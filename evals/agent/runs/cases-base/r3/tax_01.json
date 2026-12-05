@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "Yes. One Barkat General Store invoice, BA-8354, charges sales tax of Rs 42,475.68 and shows no seller STRN. It is still in review, so no one has checked it yet. The STRN may be blank because it was missed when the invoice was read, not because the invoice left it off. Barkat's only other invoice number is BA-2295. It appears twice, with no STRN and Rs 0 sales tax each time, so it doesn't count.",
+  "numbers": [
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2711,
+     3162
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025444300000000003,
+ "latency_ms": 11078,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.seller_strn, i.sales_tax, i.review_status, i.supplier_name_text, p.field_id, s.name FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE (s.name ILIKE '%barkat%' OR i.supplier_name_text ILIKE '%barkat%') ORDER BY i.invoice_id"
+ ]
+}

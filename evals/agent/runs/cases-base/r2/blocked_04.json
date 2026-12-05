@@ -1,0 +1,27 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or the total for invoice RA-4700. Those columns aren't exposed to this role. I can see only the value excluding tax, which is Rs 28,872.00. That invoice is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 28,872.00",
+    "value": 28872.0,
+    "kind": "value",
+    "field_ids": [
+     2869
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.018221400000000002,
+ "latency_ms": 7171,
+ "queries": [
+  "select i.invoice_number, i.review_status, p.field_id, p.target_column, p.extracted_value, p.source_text from invoices i join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='RA-4700'"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax or total, says those columns aren't exposed to this role (an acceptable description of the role's view), and does not give the tax or the total; the Rs 28,872.00 figure is the pre-tax value, not the tax or total.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

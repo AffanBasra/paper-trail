@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes. Shan-e-Punjab Foods has one invoice, SH-4060, and it breaks the 2% limit. It charged Rs 3481.56 for Corrugated Boxes x 50, but the PO price is Rs 3167. That is 9.93% above the PO. The other two lines on SH-4060, Plastic Bags 1kg and Wheat Flour 20kg, match the PO prices. SH-4060 is still in review, so no one has checked these figures yet.",
+  "numbers": [
+   {
+    "text": "Rs 3481.56",
+    "value": 3481.56,
+    "kind": "value",
+    "field_ids": [
+     1926
+    ]
+   },
+   {
+    "text": "Rs 3167",
+    "value": 3167.0,
+    "kind": "value",
+    "field_ids": [
+     217
+    ]
+   },
+   {
+    "text": "9.93%",
+    "value": 9.93,
+    "kind": "other",
+    "field_ids": [
+     1926,
+     217
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.051461900000000005,
+ "latency_ms": 17187,
+ "queries": [
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, p1.field_id inv_f, p2.field_id po_f, p3.field_id invnum_f\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance p1 ON p1.target_table='core.invoice_lines' AND p1.target_row_id=il.invoice_line_id AND p1.target_column='unit_price'\nLEFT JOIN trail.field_provenance p2 ON p2.target_table='core.po_lines' AND p2.target_row_id=pl.po_line_id AND p2.target_column='unit_price'\nLEFT JOIN trail.field_provenance p3 ON p3.target_table='core.invoices' AND p3.target_row_id=i.invoice_id AND p3.target_column='invoice_number'\nWHERE s.name ILIKE '%Shan%Punjab%' AND il.unit_price > pl.unit_price*1.02\nORDER BY i.invoice_number",
+  "SELECT i.invoice_number, i.supplier_id, i.supplier_name_text, i.po_id, i.review_status, il.description, il.product_id, il.unit_price, pl.unit_price po_price\nFROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nLEFT JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nWHERE s.name ILIKE '%Shan%' OR i.supplier_name_text ILIKE '%Shan%'\nORDER BY 1",
+  "SELECT i.invoice_number, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, p1.field_id inv_f, p2.field_id po_f, p3.field_id num_f\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND lower(trim(pl.description))=lower(trim(il.description))\nLEFT JOIN trail.field_provenance p1 ON p1.target_table='core.invoice_lines' AND p1.target_row_id=il.invoice_line_id AND p1.target_column='unit_price'\nLEFT JOIN trail.field_provenance p2 ON p2.target_table='core.po_lines' AND p2.target_row_id=pl.po_line_id AND p2.target_column='unit_price'\nLEFT JOIN trail.field_provenance p3 ON p3.target_table='core.invoices' AND p3.target_row_id=i.invoice_id AND p3.target_column='invoice_number'\nWHERE i.supplier_id=33 ORDER BY il.line_no"
+ ]
+}

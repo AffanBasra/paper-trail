@@ -1,0 +1,76 @@
+{
+ "answer": {
+  "answer": "Yes, 2 invoices bill more than the goods received. Both are still in review, so no one has checked them yet.\n- KA-2868: Cooking Oil 5L Tin, billed 60 against 43 received on GRN-2026-0006. That is 17 more than received.\n- KA-8790: Plastic Bags 1kg, billed 86 against 70 received on GRN-2026-0055. That is 16 more than received.\nThe other Karakoram invoices (KA-1187, KA-2758, KA-4268) match the quantities received, and I only compared invoice lines with the GRN lines for the same PO and item description. KA-2758 appears twice in the data, once auto-approved and once in review, with the same quantities.",
+  "numbers": [
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1569,
+     2878
+    ]
+   },
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0665116,
+ "latency_ms": 21078,
+ "queries": [
+  "WITH inv AS (\n SELECT i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.product_id, il.description, il.qty\n FROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id AND s.name ILIKE '%Karakoram%'\n JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id),\ng AS (\n SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, count(*) n\n FROM core.grns gr JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id GROUP BY 1,2)\nSELECT inv.invoice_number, inv.review_status, inv.description, inv.qty, g.rec, inv.qty-coalesce(g.rec,0) diff, inv.invoice_id, inv.invoice_line_id, inv.po_id\nFROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id\nORDER BY 1",
+  "SELECT gr.grn_number, gr.po_id, gr.po_number_text, gr.supplier_name_text, gr.supplier_id, gr.review_status, gl.product_id, gl.description, gl.qty_received, gr.grn_id, gl.grn_line_id\nFROM core.grns gr JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id\nWHERE gr.supplier_name_text ILIKE '%Karakoram%' OR gr.po_id IN (6,18,38,40,55) OR gr.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Karakoram%')\nORDER BY 1",
+  "SELECT i.invoice_id,i.invoice_number,i.po_number_text,i.po_id,p.po_number FROM core.invoices i LEFT JOIN core.purchase_orders p ON p.po_id=i.po_id WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Karakoram%')",
+  "SELECT il.invoice_line_id, i.invoice_number, i.review_status, il.description, il.qty, gl.qty_received, il.qty-gl.qty_received diff,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty') inv_f,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.grn_lines' AND p.target_row_id=gl.grn_line_id AND p.target_column='qty_received') grn_f,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') num_f\nFROM core.invoice_lines il JOIN core.invoices i USING(invoice_id)\nJOIN core.grn_lines gl ON gl.grn_id=i.po_id AND gl.description=il.description\nWHERE i.supplier_id=6 AND il.qty>gl.qty_received"
+ ]
+}

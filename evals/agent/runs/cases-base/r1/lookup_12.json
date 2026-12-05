@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Invoice ZA-6781 was charged Rs 171,810.00 in sales tax. This invoice is still \"in review\", so a person has not checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 171,810.00",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.017418100000000002,
+ "latency_ms": 7125,
+ "queries": [
+  "SELECT i.invoice_number, i.invoice_kind, i.sales_tax, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%ZA-6781%'"
+ ]
+}

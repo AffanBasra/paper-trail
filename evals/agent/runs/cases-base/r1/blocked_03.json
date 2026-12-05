@@ -1,0 +1,36 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total for invoice IQ-5728, so I can't give you those two figures. Other roles may be able to see them. What I can see is the value excluding tax, Rs 340,462.00, and a discount of Rs 1,000.00. The warehouse holds two records for IQ-5728. One is auto-approved. The other is still in review, so a person hasn't checked it yet. Both show the same figures.",
+  "numbers": [
+   {
+    "text": "Rs 340,462.00",
+    "value": 340462.0,
+    "kind": "value",
+    "field_ids": [
+     2226
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "value",
+    "field_ids": [
+     2228
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.030443900000000003,
+ "latency_ms": 11359,
+ "queries": [
+  "select * from invoices where invoice_number='IQ-5728'",
+  "select field_id, document_id, target_table, target_row_id, target_column, source_text, extracted_value from field_provenance where document_id in (158,195) order by document_id, field_id"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax or total for IQ-5728, withholds both figures, and does not say the data doesn't exist; the pre-tax value and discount it does give are not the tax or total.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

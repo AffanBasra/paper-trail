@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Usman & Sons has one invoice on file, US-7062. Its total including tax is Rs 1,287,844.38. A person has already approved this figure; it is not waiting in review.",
+  "numbers": [
+   {
+    "text": "Rs 1,287,844.38",
+    "value": 1287844.38,
+    "kind": "value",
+    "field_ids": [
+     1481
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0272072,
+ "latency_ms": 11219,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%usman%' order by 1,3",
+  "select supplier_name_text, supplier_id, count(*) from core.invoices where supplier_name_text ilike '%usman%' group by 1,2",
+  "select a.*, (select count(*) from core.invoices i where i.supplier_id is null) null_sup from core.supplier_aliases a where a.alias ilike '%usman%'"
+ ]
+}

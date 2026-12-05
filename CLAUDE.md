@@ -99,6 +99,10 @@ uv run paper-trail load-truth  # load ground truth as perfect extraction; plante
 uv run paper-trail extract --sample 20   # PAID: prints estimated cost and asks first
 uv run paper-trail ask "Which invoices charged sales tax without an STRN?" --role finance
 uv run paper-trail eval-agent --run my-run   # 3 hand-picked questions; --sample 0 for all 10
+uv run paper-trail make-cases                # writes evals/agent/cases.jsonl (51) from ground truth
+uv run paper-trail eval-agent --cases evals/agent/cases.jsonl --run my-run --sample 0 --repeat 3 --judge
+uv run paper-trail judge-check               # judge vs hand grades (EXTRACT_PROVIDER picks the model)
+uv run paper-trail eval-spread --run my-spread --sample 0   # errors at 0/1/5/10%, one DB copy each
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```

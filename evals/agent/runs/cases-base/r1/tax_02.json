@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Yes. Bolan Salt Works invoice BO-8531 shows sales tax of Rs 100,813.14 and no seller STRN. This invoice is still in review, so no one has checked it yet. Bolan's other invoice, BO-8692, has no STRN either, but it charged no sales tax. It appears twice in the data, and one of the two rows is also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 100,813.14",
+    "value": 100813.14,
+    "kind": "value",
+    "field_ids": [
+     2341
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024880899999999997,
+ "latency_ms": 12032,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, i.supplier_id, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='sales_tax' where (i.supplier_name_text ilike '%bolan%' or i.supplier_id in (select supplier_id from core.suppliers where name ilike '%bolan%')) order by i.invoice_number"
+ ]
+}

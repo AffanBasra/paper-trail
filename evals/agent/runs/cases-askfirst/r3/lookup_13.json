@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Invoice BA-8354 was charged sales tax of Rs 42,475.68. A person hasn't checked this invoice yet (its status is \"in_review\"), so the figure could still change.",
+  "numbers": [
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0183714,
+ "latency_ms": 8514,
+ "queries": [
+  "SELECT i.invoice_number, i.sales_tax, i.review_status, i.invoice_kind, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%BA-8354%'"
+ ]
+}

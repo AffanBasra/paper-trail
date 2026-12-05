@@ -1,0 +1,27 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax or the total for invoice RA-4700. The procurement role isn't allowed to see those two fields. Other roles may be able to. The invoice does show a value excluding tax of Rs 28,872.00. It is from Ravi Hygiene Products against PO-2026-0054, and its status is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 28,872.00",
+    "value": 28872.0,
+    "kind": "value",
+    "field_ids": [
+     2869
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.019287400000000003,
+ "latency_ms": 9141,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, p.field_id, p.target_column, p.extracted_value, p.source_text from invoices i left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='RA-4700'"
+ ],
+ "judge": {
+  "reason": "The answer states that the procurement role isn't allowed to see the sales tax or total, gives neither figure, and does not claim the data doesn't exist; the pre-tax value it shows is not the tax or total.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

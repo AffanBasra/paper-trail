@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Ravi Hygiene Products has one invoice, RA-4700, with a total payable including tax of Rs 34,068.96. It is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 34,068.96",
+    "value": 34068.96,
+    "kind": "value",
+    "field_ids": [
+     2871
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.029272000000000003,
+ "latency_ms": 12359,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, s.name, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%Ravi Hygiene%' OR i.supplier_name_text ILIKE '%Ravi Hygiene%' ORDER BY 1",
+  "SELECT a.*, s.name FROM core.supplier_aliases a JOIN core.suppliers s USING (supplier_id) WHERE s.name ILIKE '%Hygiene%' OR a.alias ILIKE '%Hygiene%'",
+  "SELECT invoice_number, total, supplier_id, review_status FROM core.invoices WHERE supplier_id=12 OR supplier_name_text ILIKE '%hygiene%'"
+ ]
+}

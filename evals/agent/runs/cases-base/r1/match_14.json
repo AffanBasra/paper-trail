@@ -1,0 +1,101 @@
+{
+ "answer": {
+  "answer": "Yes. Two Taj Spices invoices have a printed total that doesn't equal value excl. tax plus sales tax. Neither has any other tax, fee or discount. Both are still \"in_review\", so a person hasn't checked them yet.\n- TA-9782: value excl. tax Rs 537,705.00 plus sales tax Rs 96,786.90 should give Rs 634,491.90. The printed total is Rs 635,491.90, which is Rs 1,000.00 too high.\n- TA-9755: value excl. tax Rs 429,575.00 plus sales tax Rs 77,323.50 should give Rs 506,898.50. The printed total is Rs 506,998.50, which is Rs 100.00 too high.",
+  "numbers": [
+   {
+    "text": "Rs 537,705.00",
+    "value": 537705.0,
+    "kind": "value",
+    "field_ids": [
+     1825
+    ]
+   },
+   {
+    "text": "Rs 96,786.90",
+    "value": 96786.9,
+    "kind": "value",
+    "field_ids": [
+     1826
+    ]
+   },
+   {
+    "text": "Rs 634,491.90",
+    "value": 634491.9,
+    "kind": "sum",
+    "field_ids": [
+     1825,
+     1826
+    ]
+   },
+   {
+    "text": "Rs 635,491.90",
+    "value": 635491.9,
+    "kind": "value",
+    "field_ids": [
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 429,575.00",
+    "value": 429575.0,
+    "kind": "value",
+    "field_ids": [
+     3113
+    ]
+   },
+   {
+    "text": "Rs 77,323.50",
+    "value": 77323.5,
+    "kind": "value",
+    "field_ids": [
+     3114
+    ]
+   },
+   {
+    "text": "Rs 506,898.50",
+    "value": 506898.5,
+    "kind": "sum",
+    "field_ids": [
+     3113,
+     3114
+    ]
+   },
+   {
+    "text": "Rs 506,998.50",
+    "value": 506998.5,
+    "kind": "value",
+    "field_ids": [
+     3115
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     3113,
+     3114,
+     3115
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0387001,
+ "latency_ms": 14530,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, i.supplier_name_text, s.name, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.st_withheld, i.total,\n i.value_excl_tax+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) AS calc\nFROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nWHERE s.name ILIKE '%taj%' OR i.supplier_name_text ILIKE '%taj%' ORDER BY i.invoice_id",
+  "SELECT i.invoice_number, p.target_column, p.field_id, p.extracted_value, i.total - (i.value_excl_tax+i.sales_tax) AS diff\nFROM core.invoices i JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column IN ('total','value_excl_tax','sales_tax')\nWHERE i.invoice_id IN (16,63) ORDER BY i.invoice_id, p.target_column"
+ ]
+}

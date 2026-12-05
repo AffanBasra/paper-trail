@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Madina Wholesale has one invoice, MA-6731. Its total payable, including tax, is Rs 778,897.94. A person has already checked this invoice (it is auto-approved).",
+  "numbers": [
+   {
+    "text": "Rs 778,897.94",
+    "value": 778897.94,
+    "kind": "value",
+    "field_ids": [
+     1707
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0321126,
+ "latency_ms": 11375,
+ "queries": [
+  "select s.supplier_id, s.name, (select string_agg(alias, ' | ') from core.supplier_aliases a where a.supplier_id=s.supplier_id) aliases from core.suppliers s where s.name ilike '%madina%' or s.supplier_id in (select supplier_id from core.supplier_aliases where alias ilike '%madina%')",
+  "select invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status from core.invoices where supplier_name_text ilike '%madina%' order by invoice_id",
+  "select i.invoice_number, i.invoice_kind, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.total, i.review_status, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=27 or i.supplier_name_text ilike '%madina%'"
+ ]
+}

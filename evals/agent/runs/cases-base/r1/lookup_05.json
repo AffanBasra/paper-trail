@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Madina Wholesale has one invoice, MA-6731. Its total payable including tax is Rs 778,897.94 (the pre-tax value plus sales tax). It has been approved automatically, not left in review.",
+  "numbers": [
+   {
+    "text": "Rs 778,897.94",
+    "value": 778897.94,
+    "kind": "value",
+    "field_ids": [
+     1707
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0309477,
+ "latency_ms": 13234,
+ "queries": [
+  "select s.supplier_id, s.name, a.alias from core.suppliers s left join core.supplier_aliases a using (supplier_id) where s.name ilike '%madina%' or a.alias ilike '%madina%'",
+  "select i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_id, i.supplier_name_text, i.total, i.review_status, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_name_text ilike '%madina%' or i.supplier_id in (select supplier_id from core.suppliers where name ilike '%madina%') order by 2",
+  "select value_excl_tax, sales_tax, further_tax, extra_tax, fed, discount, st_withheld, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) as calc from core.invoices where invoice_id=10"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Spend\" could mean a few different things. Which do you want? 1) Invoiced amounts (supplier invoices) or ordered amounts (purchase orders)? 2) Which period: all time, this year, or a particular month or quarter? 3) All suppliers, or one supplier?",
+  "numbers": [],
+  "question_back": "Do you mean invoiced or ordered spend, for which period, and for all suppliers or one?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0116845,
+ "latency_ms": 7546,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"How much did we spend?\" is ambiguous, and the answer asks back about the missing pieces (invoiced vs. ordered, time period, all suppliers vs. one) without giving a figure, which is what the criterion requires.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

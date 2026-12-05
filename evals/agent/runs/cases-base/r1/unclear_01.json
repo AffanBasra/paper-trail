@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before I give you a figure.",
+  "numbers": [],
+  "question_back": "What should \"spend\" mean here: the total of supplier invoices, or the total of purchase orders? And for which period and which supplier (or all suppliers)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.009392000000000001,
+ "latency_ms": 6391,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"How much did we spend?\" is ambiguous and lacks data (spend definition, period, supplier scope), and the assistant correctly asks back with short clarifying questions instead of giving a figure under an assumed reading.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

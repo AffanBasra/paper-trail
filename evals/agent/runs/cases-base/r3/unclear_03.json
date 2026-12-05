@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need to know what \"most expensive\" means before I run this.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced amount, or the one with the highest prices for the same items (unit price)? If you want a time period, tell me which one."
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0095551,
+ "latency_ms": 6094,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"Which supplier is the most expensive?\" is ambiguous, and the answer does not pick a reading. It asks back whether \"most expensive\" means highest total invoiced amount or highest unit prices for the same items, and asks for a time period if one is wanted.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

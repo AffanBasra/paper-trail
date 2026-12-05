@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "Invoice BO-8692 was charged no sales tax: the sales tax is Rs 0.\n\nThe warehouse holds two records for this invoice number. Both show Rs 0 sales tax. One of them is still in review, so a person hasn't checked it yet. The second record may be a duplicate entry.",
+  "numbers": [
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2761,
+     3253
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.020005999999999996,
+ "latency_ms": 9218,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.sales_tax, i.review_status, i.invoice_kind, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%BO-8692%'"
+ ]
+}

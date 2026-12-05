@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax charged by Askari Tissues. The invoice views it can read have the value excluding tax, discount and line details. They have no sales tax or invoice total columns, so I can't work out a tax figure. Someone with wider access could get it. I can give you the Askari Tissues invoice value excluding tax if that would help.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.026864100000000002,
+ "latency_ms": 10734,
+ "queries": [
+  "select * from suppliers where name ilike '%askari%'",
+  "select target_table, target_column, count(*) from field_provenance group by 1,2 order by 1,2"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax, gives no tax or invoice total figure, describes the missing columns as part of the role's own readable view, and says someone with wider access could get it, so it does not claim the data doesn't exist.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

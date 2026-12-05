@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Qadri Traders invoice QA-7293 (against PO-2026-0028) charged Rs 3,154.65 per unit for Floor Cleaner 1L x 12. The PO price was Rs 2,910.00, which is 8.41% higher. This invoice is still in review, so a person hasn't checked it yet. The other lines on QA-7293 match the PO. Qadri's other invoice, QA-7643, matches its PO on every line.",
+  "numbers": [
+   {
+    "text": "Rs 3,154.65",
+    "value": 3154.65,
+    "kind": "value",
+    "field_ids": [
+     2172
+    ]
+   },
+   {
+    "text": "Rs 2,910.00",
+    "value": 2910.0,
+    "kind": "value",
+    "field_ids": [
+     324
+    ]
+   },
+   {
+    "text": "8.41%",
+    "value": 8.41,
+    "kind": "other",
+    "field_ids": [
+     2172,
+     324
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0506646,
+ "latency_ms": 16671,
+ "queries": [
+  "select s.name, i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct,\n(select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') f_inv,\n(select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='unit_price') f_il,\n(select field_id from trail.field_provenance p where p.target_table='core.po_lines' and p.target_row_id=pl.po_line_id and p.target_column='unit_price') f_pl\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id\njoin core.invoice_lines il on il.invoice_id=i.invoice_id\njoin core.po_lines pl on pl.po_id=i.po_id and pl.product_id=il.product_id\nwhere s.name ilike '%qadri%' and il.unit_price > pl.unit_price*1.02\norder by i.invoice_number",
+  "select i.invoice_number, i.supplier_id, i.supplier_name_text, i.po_id, i.review_status, il.product_id, il.description, il.unit_price, pl.unit_price po_price, pl.po_line_id\nfrom core.invoices i left join core.invoice_lines il on il.invoice_id=i.invoice_id\nleft join core.po_lines pl on pl.po_id=i.po_id and pl.product_id=il.product_id\nwhere i.supplier_name_text ilike '%qadri%' or i.supplier_id in (select supplier_id from core.suppliers where name ilike '%qadri%') or i.supplier_id in (select supplier_id from core.supplier_aliases where alias ilike '%qadri%')\norder by 1",
+  "select i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, po.po_number,\n(select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') f_inv,\n(select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='unit_price') f_il,\n(select field_id from trail.field_provenance p where p.target_table='core.po_lines' and p.target_row_id=pl.po_line_id and p.target_column='unit_price') f_pl\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\njoin core.purchase_orders po on po.po_id=i.po_id\nleft join core.po_lines pl on pl.po_id=i.po_id and lower(trim(pl.description))=lower(trim(il.description))\nwhere i.supplier_id=30 order by 1,3"
+ ]
+}

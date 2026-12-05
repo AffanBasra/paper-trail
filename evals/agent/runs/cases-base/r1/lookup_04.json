@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Anwar Glass Works has one invoice, AN-7126. Its total payable, including tax, is Rs 46,766.94. A person has not checked this invoice yet (review status \"in_review\"), so treat the figure as unconfirmed.",
+  "numbers": [
+   {
+    "text": "Rs 46,766.94",
+    "value": 46766.94,
+    "kind": "value",
+    "field_ids": [
+     1794
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.02548,
+ "latency_ms": 9703,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.supplier_id, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%anwar%' UNION SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%anwar%') OR i.supplier_name_text ILIKE '%anwar%' ORDER BY i.invoice_id"
+ ]
+}

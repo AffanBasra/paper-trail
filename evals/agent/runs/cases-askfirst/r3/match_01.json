@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Anwar Glass Works invoice AN-7126 charged Rs 2642.20 per unit for Wheat Flour 20kg. The price on PO-2026-0014 is Rs 2331.00, so the invoice is 13.35% above the PO price. This is Anwar's only invoice on file. It is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 2642.20",
+    "value": 2642.2,
+    "kind": "value",
+    "field_ids": [
+     1798
+    ]
+   },
+   {
+    "text": "Rs 2331.00",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     158
+    ]
+   },
+   {
+    "text": "13.35%",
+    "value": 13.35,
+    "kind": "other",
+    "field_ids": [
+     1798,
+     158
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0503114,
+ "latency_ms": 16937,
+ "queries": [
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pi.field_id inv_fid, pp.field_id po_fid, pn.field_id num_fid\nFROM invoices i JOIN suppliers s ON s.supplier_id=i.supplier_id\nJOIN invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nWHERE s.name ILIKE '%Anwar Glass%' AND il.unit_price > pl.unit_price*1.02\nORDER BY 1",
+  "SELECT s.supplier_id, s.name, count(i.invoice_id) n, count(i.po_id) with_po FROM suppliers s LEFT JOIN invoices i ON i.supplier_id=s.supplier_id WHERE s.name ILIKE '%Anwar%' GROUP BY 1,2",
+  "SELECT i.invoice_number, i.supplier_id, i.review_status, i.po_id, il.description, il.product_id, il.unit_price, pl.unit_price po_price, pl.product_id ppid, pn.field_id\nFROM invoices i JOIN invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN po_lines pl ON pl.po_id=i.po_id AND pl.line_no=il.line_no\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nWHERE i.supplier_name_text ILIKE '%Anwar%' OR i.supplier_id=34",
+  "SELECT round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pi.field_id inv_fid, pp.field_id po_fid, po.po_number\nFROM invoices i JOIN invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN po_lines pl ON pl.po_id=i.po_id AND pl.line_no=il.line_no\nJOIN purchase_orders po ON po.po_id=i.po_id\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nWHERE i.supplier_id=34"
+ ]
+}
