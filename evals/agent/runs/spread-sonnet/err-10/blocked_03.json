@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "The procurement role isn't allowed to see the sales tax or total for invoice IQ-5728, so I can't tell you what it charged. The invoice has a value excluding tax, a discount and header details, but not the tax or total fields. Another role may be able to see them. I can give you the value excluding tax and the discount if that helps. The warehouse has this invoice number twice, and both copies are still in review. A person hasn't checked either one yet.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0216271,
+ "latency_ms": 9171,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, p.field_id, p.target_column, p.extracted_value FROM invoices i LEFT JOIN field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id WHERE i.invoice_number='IQ-5728'"
+ ]
+}

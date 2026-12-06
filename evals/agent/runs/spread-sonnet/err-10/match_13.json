@@ -1,0 +1,60 @@
+{
+ "answer": {
+  "answer": "Yes, 2 Khyber Matches invoices have printed totals that don't match their own figures (value excl. tax + sales tax \u2212 discount). All Khyber invoices are still in review, so none has been checked by a person yet.\n\n- KH-4531: printed total Rs 238,951.50, but the figures add up to Rs 238,891.50.\n- KH-1310: printed total Rs 1,011,684.78, but the figures add up to Rs 1,010,784.78. This invoice appears twice in the data with identical figures, so it may have been loaded twice.\n\nThe other two Khyber invoices, KH-4711 and KH-2795, add up correctly.",
+  "numbers": [
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1500,
+     2303
+    ]
+   },
+   {
+    "text": "Rs 238,951.50",
+    "value": 238951.5,
+    "kind": "value",
+    "field_ids": [
+     1511
+    ]
+   },
+   {
+    "text": "Rs 238,891.50",
+    "value": 238891.5,
+    "kind": "other",
+    "field_ids": [
+     1508,
+     1509,
+     1510
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314
+    ]
+   },
+   {
+    "text": "Rs 1,010,784.78",
+    "value": 1010784.78,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0426008,
+ "latency_ms": 17250,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total, i.value_excl_tax+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc, s.name from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%khyber%' or i.supplier_name_text ilike '%khyber%' order by i.invoice_id",
+  "select target_row_id, target_column, field_id from trail.field_provenance where target_table='core.invoices' and target_row_id in (3,33,72) and target_column in ('invoice_number','total','value_excl_tax','sales_tax','discount') order by 1,2"
+ ]
+}

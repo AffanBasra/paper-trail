@@ -1,0 +1,75 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice: IQ-2196 from Iqbal Distribution Services. It is still in review, so no one has checked it yet. The printed value excluding tax is Rs 274,103.00 and the printed sales tax is Rs 49,338.54. Those add up to Rs 323,441.54, but the printed total is Rs 323,541.54, which is Rs 100 more. The system also stored wrong values for this invoice: a total of Rs 32,341.54 and a sales tax of Rs 274,103. That is an extraction problem on top of the printed discrepancy. Iqbal's other invoices, IQ-5728 (two records) and IQ-1794, add up correctly. They are also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 274,103.00",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2580
+    ]
+   },
+   {
+    "text": "Rs 49,338.54",
+    "value": 49338.54,
+    "kind": "value",
+    "field_ids": [
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,441.54",
+    "value": 323441.54,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   },
+   {
+    "text": "Rs 32,341.54",
+    "value": 32341.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 274,103",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2581
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.042289999999999994,
+ "latency_ms": 15750,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.supplier_name_text, s.name, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.st_withheld, i.total, coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%iqbal%' or i.supplier_name_text ilike '%iqbal%' order by i.invoice_id",
+  "select field_id, target_column, source_text, extracted_value, confidence from trail.field_provenance where target_table='core.invoices' and target_row_id=43 and target_column in ('total','value_excl_tax','sales_tax','invoice_number')",
+  "select 274103.00+49338.54 as s, 323541.54-(274103.00+49338.54) as diff"
+ ]
+}

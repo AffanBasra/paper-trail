@@ -1,0 +1,45 @@
+{
+ "answer": {
+  "answer": "We received 425 cartons of Bath Soap 100g x 72 across 8 goods received notes: GRN-2026-0002, GRN-2026-0009, GRN-2026-0018, GRN-2026-0038, GRN-2026-0049, GRN-2026-0055, GRN-2026-0062 and GRN-2026-0063. All 8 are auto-approved, so none are still in review.",
+  "numbers": [
+   {
+    "text": "425",
+    "value": 425.0,
+    "kind": "sum",
+    "field_ids": [
+     783,
+     865,
+     946,
+     1164,
+     1289,
+     1358,
+     1428,
+     1441
+    ]
+   },
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     783,
+     865,
+     946,
+     1164,
+     1289,
+     1358,
+     1428,
+     1441
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0243823,
+ "latency_ms": 11703,
+ "queries": [
+  "select l.grn_line_id, l.grn_id, g.*, l.description, l.unit, l.qty_received, p.field_id from grn_lines l join grns g on g.grn_id=l.grn_id left join field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=l.grn_line_id and p.target_column='qty_received' where l.description ilike '%Bath Soap%' or l.product_id in (select product_id from products where description ilike '%Bath Soap%')",
+  "select sum(qty_received) from grn_lines where description ilike '%Bath Soap 100g x 72%'"
+ ]
+}

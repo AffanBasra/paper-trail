@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" can be read a few ways, so I haven't picked one.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced spend, the highest average invoice, or the highest unit prices for the same items? And for which period?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0063965,
+ "latency_ms": 5547,
+ "queries": []
+}

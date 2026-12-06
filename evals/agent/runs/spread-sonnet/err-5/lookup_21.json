@@ -1,0 +1,90 @@
+{
+ "answer": {
+  "answer": "We received 228 tins of Milk Powder 900g across 6 goods received notes. All six are auto-approved.\n\n- GRN-2026-0008: 14\n- GRN-2026-0025: 60\n- GRN-2026-0031: 17\n- GRN-2026-0036: 15\n- GRN-2026-0046: 9\n- GRN-2026-0056: 113",
+  "numbers": [
+   {
+    "text": "228",
+    "value": 228.0,
+    "kind": "sum",
+    "field_ids": [
+     849,
+     1028,
+     1097,
+     1150,
+     1259,
+     1365
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     849,
+     1028,
+     1097,
+     1150,
+     1259,
+     1365
+    ]
+   },
+   {
+    "text": "14",
+    "value": 14.0,
+    "kind": "value",
+    "field_ids": [
+     849
+    ]
+   },
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1028
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "value",
+    "field_ids": [
+     1097
+    ]
+   },
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1150
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "value",
+    "field_ids": [
+     1259
+    ]
+   },
+   {
+    "text": "113",
+    "value": 113.0,
+    "kind": "value",
+    "field_ids": [
+     1365
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.039170699999999996,
+ "latency_ms": 11766,
+ "queries": [
+  "SELECT g.grn_number, g.review_status, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%milk powder%900%' ORDER BY 1",
+  "SELECT product_id, * FROM products WHERE name ILIKE '%milk%' OR 1=0",
+  "SELECT sum(qty_received) FROM grn_lines WHERE description ILIKE '%milk powder%900%'"
+ ]
+}

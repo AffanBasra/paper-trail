@@ -1,0 +1,79 @@
+{
+ "answer": {
+  "answer": "We received 400 cartons of Face Cream 50g x 24 in total. That is the sum of five goods received notes: GRN-2026-0009 (112 cartons), GRN-2026-0026 (80 cartons), GRN-2026-0029 (68 cartons), GRN-2026-0036 (41 cartons) and GRN-2026-0062 (99 cartons). All five are auto-approved. The notes record quantities in cartons, so I didn't convert the total to individual jars.",
+  "numbers": [
+   {
+    "text": "400",
+    "value": 400.0,
+    "kind": "sum",
+    "field_ids": [
+     862,
+     1041,
+     1074,
+     1144,
+     1425
+    ]
+   },
+   {
+    "text": "112",
+    "value": 112.0,
+    "kind": "value",
+    "field_ids": [
+     862
+    ]
+   },
+   {
+    "text": "80",
+    "value": 80.0,
+    "kind": "value",
+    "field_ids": [
+     1041
+    ]
+   },
+   {
+    "text": "68",
+    "value": 68.0,
+    "kind": "value",
+    "field_ids": [
+     1074
+    ]
+   },
+   {
+    "text": "41",
+    "value": 41.0,
+    "kind": "value",
+    "field_ids": [
+     1144
+    ]
+   },
+   {
+    "text": "99",
+    "value": 99.0,
+    "kind": "value",
+    "field_ids": [
+     1425
+    ]
+   },
+   {
+    "text": "five",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     862,
+     1041,
+     1074,
+     1144,
+     1425
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024312300000000002,
+ "latency_ms": 11640,
+ "queries": [
+  "select g.grn_number, g.review_status, l.description, l.unit, l.qty_received, p.field_id from grn_lines l join grns g using(grn_id) left join field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=l.grn_line_id and p.target_column='qty_received' where l.description ilike '%face cream%' order by 1",
+  "select sum(qty_received) from grn_lines where description ilike '%face cream 50g x 24%'"
+ ]
+}

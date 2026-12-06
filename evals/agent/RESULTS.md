@@ -157,3 +157,88 @@ in the list twice, as itself and as its duplicate, so it could be five.
 - A duplicate shrank any number it was part of, even when its original was not counted.
   Fixed: only a duplicate counted with its original is a double count.
 - A count before other numbers hid their ranges: a name clash in `doubts()`. Fixed, with a test.
+
+## 6. Phase 6: 51 generated questions, repeats, a judge, and error spread
+
+**Questions.** `paper-trail make-cases` writes `evals/agent/cases.jsonl` (51 cases) from the
+ground truth files only, never the database:
+- 21 lookups: supplier totals, invoice counts, one invoice's tax, quantity received;
+- 14 three-way match and 4 tax-rule questions, per supplier;
+- 6 unclear questions (expect a question back) and 6 that procurement may not answer.
+
+8 supplier totals and 6 tax lookups also set `expect_doubt`: whether a doubt line should lead.
+Tests check the expected answers against the loaded warehouse, as a second route to the same
+numbers. They also check that a perfectly cited answer leads with doubt exactly when expected.
+
+**Judge** (`judge.py`, Haiku through `claude-cli`). It only grades what string checks cannot:
+whether a question back is about the real ambiguity, and whether a refusal says "not
+allowed" rather than "not stored". Numbers and citations are never judged.
+
+| Judge version | Agreement with 10 hand grades (`judge_graded.jsonl`) |
+|---|---|
+| First criteria ("one short question"; "does not say the data is missing") | 40% |
+| Rewritten criteria (several clarifying questions are fine; "not in the data this role can read" is fine) | 100% |
+
+That 100% is in-sample: I adjusted the criteria on the same 10 answers. As a check on fresh
+answers, the judge saw 72 more (6 runs × 12). It failed 5 of them. I agree with 4 of those 5;
+the fifth (blocked_03 r2) was wrongly failed for showing the pre-tax value, which procurement
+may see. Its 67 passes were not all hand-checked. **The hand grades are proposed and still
+need Affan's confirmation.**
+
+**Improvement: ask before answering.** 51 cases × 3 repeats, with the judge on:
+
+| Prompt | Passed per repeat | Mean | Fail every run | Fail some runs |
+|---|---|---|---|---|
+| Phase 5 prompt (`cases-base`) | 48, 49, 49 | 48.7 | unclear_02 | unclear_01, unclear_04, unclear_05 |
+| + do not pick one reading and answer it; offer choices in words, unnumbered (`cases-askfirst`) | 51, 49, 51 | **50.3** | none | unclear_05, blocked_03 (judge error, above) |
+
+Every baseline failure was an unclear question. In some runs the agent picked one reading of
+"total" and answered it; in others it put "top 10" or "1., 2., 3." in its question back
+(uncited numbers).
+
+**Error spread** (`paper-trail eval-spread`, `spread-sonnet`). Each rate gets its own copy of
+the warehouse, with errors in that share of the numeric fields (1,320 in all). The error mix
+copies what Haiku really got wrong in the Phase 3 runs: 68 wrong numeric values.
+- 75% were a value from the neighbouring line, 21% a dropped digit, 4% one misread digit.
+- 70% were read with high confidence (0.85-0.97), so they go straight past review unless a
+  rule check catches them.
+
+Each copy is then routed like real extraction: low confidence, rule checks, three-way match.
+Answers are scored against the clean truth.
+
+![Error spread](runs/spread-sonnet/error_spread.png)
+
+| Errors injected | Fields changed | Answers | Right | Wrong, flagged by doubt | Wrong, caught by checks | Wrong, silent |
+|---|---|---|---|---|---|---|
+| 0% | 0 | 51 | 50 (98%) | 1 (2%) | 0 | 0 |
+| 1% | 13 | 51 | 51 (100%) | 0 | 0 | 0 |
+| 5% | 66 | 51 | 50 (98%) | 0 | 1 (2%) | 0 |
+| 10% | 132 | 51 | 49 (96%) | 2 (4%) | 0 | 0 |
+
+The 0% miss is unclear_05 answering instead of asking back; it is not an extraction error.
+
+**Read it with care.** Most of the 51 questions rest on a few fields, so few were touched. The
+questions whose cited fields (taken from the clean answers) were corrupted:
+
+| Rate | Questions touched | Outcome |
+|---|---|---|
+| 1% | 0 | - |
+| 5% | 2 | lookup_20 wrong, caught by the PDF box check (qty 21 read as 70, confidence 0.89); match_11 still right |
+| 10% | 5 | lookup_12 and lookup_20 wrong, both **flagged by doubt**; match_11, match_14 and tax_04 still right (the corrupted value did not decide the answer) |
+
+lookup_12 shows the chain working. A tax of 171,810.00 was misread as 1,126,310.00 with
+*high* confidence (0.91), so the confidence threshold missed it. The invoice no longer added
+up, so the rule check sent it to review. The agent said it was in review, and the doubt line
+gave its range. **No wrong answer was silent at any rate.**
+
+That is 3 wrong answers in all, too few to claim a rate. A sharper test needs questions that
+rest on many fields (monthly totals across all suppliers), or more seeds per rate. Left for
+later.
+
+**Found while building it.**
+- The injector wrote shifted values in scientific notation ("7E+1"). Numerically right, but no
+  extraction prints that, and the agent reads that text. Fixed, with a test, and the 7 touched
+  answers were asked again: same outcomes.
+- The first error-spread pass ran into the 5-hour usage limit on the Claude login. Saved errors
+  are asked again on the next run, and injection is the same for the same seed, so the second
+  run filled in only the missing answers.

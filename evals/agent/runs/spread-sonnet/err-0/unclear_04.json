@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need to know what \"big\" means before I list anything.",
+  "numbers": [],
+  "question_back": "How should I define big invoices: the largest few by total, or all invoices above an amount you choose (in Rs)? And should that cover all suppliers and all dates, or a specific supplier or period?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0059644,
+ "latency_ms": 4905,
+ "queries": []
+}

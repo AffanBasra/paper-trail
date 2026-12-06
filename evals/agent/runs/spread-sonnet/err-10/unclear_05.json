@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "The warehouse has no payment records, so I can't tell what is still unpaid to Karakoram Rice Mills. I can only total what they have invoiced. Invoice KA-2758 appears twice, once auto-approved and once in review, and most of their other invoices are still in review and haven't been checked by a person.",
+  "numbers": [],
+  "question_back": "Do you want the total invoiced by Karakoram Rice Mills, counting the duplicated KA-2758 once, or a different view, such as only checked invoices?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0285382,
+ "latency_ms": 11937,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.invoice_number, i.invoice_date, i.total, i.review_status, i.supplier_name_text from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' order by i.invoice_date",
+  "select invoice_number, invoice_date, total, review_status, supplier_name_text, supplier_id from core.invoices where supplier_name_text ilike '%karak%' and supplier_id is distinct from 6"
+ ]
+}

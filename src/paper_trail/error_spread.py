@@ -97,7 +97,7 @@ def row_shift(conn, table: str, row_id: int, column: str, rnd: random.Random) ->
         ).fetchone()
         near = list(row)
     near = [n for n in near if n is not None]
-    return str(rnd.choice(near).normalize()) if near else None
+    return format(rnd.choice(near).normalize(), "f") if near else None  # 70, not 7E+1
 
 
 def corrupt(conn, f: tuple, rnd: random.Random) -> tuple[str, str] | None:

@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "answer": "The two Saeed Brothers invoices come to Rs 749,097.04 in total, including tax. SA-6321 is Rs 19,254.06 and SA-4920 is Rs 729,842.98. SA-4920 is still in review, so a person hasn't checked it yet. That means the total depends on an unchecked figure.",
+  "numbers": [
+   {
+    "text": "Rs 749,097.04",
+    "value": 749097.04,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "Rs 19,254.06",
+    "value": 19254.06,
+    "kind": "value",
+    "field_ids": [
+     1560
+    ]
+   },
+   {
+    "text": "Rs 729,842.98",
+    "value": 729842.98,
+    "kind": "value",
+    "field_ids": [
+     2380
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.027055799999999998,
+ "latency_ms": 10250,
+ "queries": [
+  "SELECT s.supplier_id, s.name, i.invoice_id, i.invoice_kind, i.invoice_number, i.supplier_name_text, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%saeed%' OR i.supplier_name_text ILIKE '%saeed%' ORDER BY i.invoice_id",
+  "SELECT sum(total) FROM core.invoices WHERE supplier_id=26"
+ ]
+}

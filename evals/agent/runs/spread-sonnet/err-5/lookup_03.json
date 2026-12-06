@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Qadri Traders has two invoices. Together they total Rs 1,880,801.65 including tax: QA-7293 is Rs 983,444.69 and QA-7643 is Rs 897,356.96. Both invoices are still in review, so no one has checked them yet. On QA-7643, the stored value excluding tax is identical to its sales tax, which looks like an extraction error. I used the invoice total, not that field.",
+  "numbers": [
+   {
+    "text": "Rs 1,880,801.65",
+    "value": 1880801.65,
+    "kind": "sum",
+    "field_ids": [
+     2165,
+     2464
+    ]
+   },
+   {
+    "text": "Rs 983,444.69",
+    "value": 983444.69,
+    "kind": "value",
+    "field_ids": [
+     2165
+    ]
+   },
+   {
+    "text": "Rs 897,356.96",
+    "value": 897356.96,
+    "kind": "value",
+    "field_ids": [
+     2464
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.035018,
+ "latency_ms": 14234,
+ "queries": [
+  "SELECT s.supplier_id, s.name, (select string_agg(alias,' | ') from core.supplier_aliases a where a.supplier_id=s.supplier_id) aliases FROM core.suppliers s WHERE name ILIKE '%qadri%' OR supplier_id IN (select supplier_id from core.supplier_aliases where alias ILIKE '%qadri%')",
+  "SELECT invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status FROM core.invoices WHERE supplier_name_text ILIKE '%qadri%' OR supplier_id IN (select supplier_id from core.suppliers where name ILIKE '%qadri%') ORDER BY invoice_id",
+  "SELECT i.invoice_number, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.total, p.field_id, SUM(i.total) OVER () AS grand FROM core.invoices i JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=30 ORDER BY i.invoice_id"
+ ]
+}

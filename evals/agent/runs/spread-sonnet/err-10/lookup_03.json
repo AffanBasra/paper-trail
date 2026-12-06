@@ -1,0 +1,50 @@
+{
+ "answer": {
+  "answer": "The total payable, including tax, across Qadri Traders' 2 invoices is Rs 1,880,801.65. That is QA-7293 at Rs 983,444.69 and QA-7643 at Rs 897,356.96. Both invoices are still in review, so a person hasn't checked them yet.",
+  "numbers": [
+   {
+    "text": "Rs 1,880,801.65",
+    "value": 1880801.65,
+    "kind": "sum",
+    "field_ids": [
+     2165,
+     2464
+    ]
+   },
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     2165,
+     2464
+    ]
+   },
+   {
+    "text": "Rs 983,444.69",
+    "value": 983444.69,
+    "kind": "value",
+    "field_ids": [
+     2165
+    ]
+   },
+   {
+    "text": "Rs 897,356.96",
+    "value": 897356.96,
+    "kind": "value",
+    "field_ids": [
+     2464
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0300539,
+ "latency_ms": 11344,
+ "queries": [
+  "SELECT s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_name_text, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%qadri%' OR i.supplier_name_text ILIKE '%qadri%' ORDER BY i.invoice_id",
+  "SELECT * FROM core.suppliers WHERE name ILIKE '%qadri%'",
+  "SELECT sum(total) FROM core.invoices WHERE supplier_id=30"
+ ]
+}

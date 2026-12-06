@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Zaitoon Edible Oils charged sales tax of Rs 1,126,310 on invoice ZA-6781, and no seller STRN is recorded for it. That invoice is still in review, so no one has checked it yet. The other Zaitoon invoice, ZA-7499, also has no STRN. It shows Rs 0 sales tax, so it doesn't fit your question.",
+  "numbers": [
+   {
+    "text": "Rs 1,126,310",
+    "value": 1126310.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2950
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025766800000000003,
+ "latency_ms": 10687,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, p.field_id, p.target_column from invoices i left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('sales_tax') where (i.supplier_name_text ilike '%zaitoon%' or i.supplier_id in (select supplier_id from suppliers where name ilike '%zaitoon%')) order by i.invoice_number"
+ ]
+}

@@ -108,3 +108,8 @@ def test_a_wrong_answer_is_scored_by_how_it_was_noticed(loaded, tmp_path):
     (tmp_path / "c1.json").write_text(json.dumps({"answer": answer.model_dump()}))
     scored = es.score_rate(loaded, [case], tmp_path)
     assert scored["counts"]["right"] == 1 and scored["cases"] == {"c1": "right"}
+
+
+def test_shifted_values_are_written_as_plain_numbers(loaded):
+    done = es.inject(loaded, 0.1, seed=1)
+    assert all("E" not in d.new_value for d in done if d.kind == "row_shift")

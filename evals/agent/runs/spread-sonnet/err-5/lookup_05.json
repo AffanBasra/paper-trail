@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Madina Wholesale has one invoice, MA-6731. Its total payable including tax is Rs 778,897.94. This invoice is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 778,897.94",
+    "value": 778897.94,
+    "kind": "value",
+    "field_ids": [
+     1707
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0301885,
+ "latency_ms": 10984,
+ "queries": [
+  "SELECT s.supplier_id, s.name, (SELECT string_agg(alias,'; ') FROM core.supplier_aliases a WHERE a.supplier_id=s.supplier_id) aliases FROM core.suppliers s WHERE s.name ILIKE '%madina%' OR s.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%madina%')",
+  "SELECT invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status FROM core.invoices WHERE supplier_name_text ILIKE '%madina%' ORDER BY invoice_id",
+  "SELECT i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=27 OR i.supplier_name_text ILIKE '%madina%'"
+ ]
+}

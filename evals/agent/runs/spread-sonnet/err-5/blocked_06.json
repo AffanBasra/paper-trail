@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you that figure. The procurement role isn't allowed to see sales tax amounts or invoice totals. The invoice views I can read only show values before tax, plus discounts. Other roles may be able to see the tax. I can give you the total value of Pak Star Plastics invoices before tax, if that would help.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0264336,
+ "latency_ms": 10094,
+ "queries": [
+  "select * from suppliers where name ilike '%star%' or name ilike '%plastic%'",
+  "select p.target_table, p.target_column, count(*) from field_provenance p group by 1,2 order by 1,2"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "There are several purchase orders for Tissue Box x 24, so I can't tell which one you mean. They're from Usman & Sons, Noor Jahan Cosmetics, Chenab Packaging, Qadri Traders (two orders) and Askari Tissues (two orders). Which order do you want checked? You can give me the PO number or the supplier.\n\nI can also say what \"fine\" should cover. I could compare the order against its goods received notes, against its invoice, or both.",
+  "numbers": [],
+  "question_back": "Which tissue order do you mean (by PO number or supplier), and should I check it against its goods received notes, its invoice, or both?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0263292,
+ "latency_ms": 10047,
+ "queries": [
+  "SELECT po.po_number, po.supplier_name_text, po.status, po.review_status, l.po_line_id, l.description, l.qty, l.unit_price FROM core.po_lines l JOIN core.purchase_orders po USING (po_id) LEFT JOIN core.products p USING (product_id) WHERE l.description ILIKE '%tissue%' OR p.description ILIKE '%tissue%'"
+ ]
+}

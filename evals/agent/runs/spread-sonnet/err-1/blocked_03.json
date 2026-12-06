@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see sales tax or invoice total, so I can't tell you what IQ-5728 charged for either. The invoice view available to this role doesn't include those columns.\n\nTwo records exist for IQ-5728. One is auto-approved and the other is still in review, so a person hasn't checked it yet. Someone with finance access to the full invoice record would need to look up the tax and total.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0202224,
+ "latency_ms": 9250,
+ "queries": [
+  "select invoice_id, invoice_number, value_excl_tax, discount, review_status from invoices where invoice_number='IQ-5728'"
+ ]
+}

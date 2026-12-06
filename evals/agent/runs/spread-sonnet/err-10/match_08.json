@@ -1,0 +1,95 @@
+{
+ "answer": {
+  "answer": "Yes. Two Karakoram Rice Mills invoices bill more than we received, and both are still in review, so nobody has checked them yet.\n\n- KA-2868: Cooking Oil 5L Tin was billed at 60 against 43 received on GRN-2026-0006. That is 17 over.\n- KA-8790: Cooking Oil 5L Tin was billed at 94 against 26 received on GRN-2026-0055, which is 68 over. Plastic Bags 1kg was billed at 86 against 70 received on the same GRN, which is 16 over.\n\nEvery other Karakoram invoice line is at or below the quantity received.\n\nInvoice number KA-2758 appears on two invoices for the same PO. One is auto-approved and the other is in review. Each line matches or is under the GRN when checked alone, but added together they bill more than we received. I didn't total those lines, so I have no figures for it.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "94",
+    "value": 94.0,
+    "kind": "value",
+    "field_ids": [
+     2908
+    ]
+   },
+   {
+    "text": "26",
+    "value": 26.0,
+    "kind": "value",
+    "field_ids": [
+     1355
+    ]
+   },
+   {
+    "text": "68",
+    "value": 68.0,
+    "kind": "other",
+    "field_ids": [
+     2908,
+     1355
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.07882600000000001,
+ "latency_ms": 25703,
+ "queries": [
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,il.qty from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id where s.name ilike '%Karakoram%'),\ng as (select gr.po_id,gl.product_id,sum(gl.qty_received) q, string_agg(distinct gr.grn_number,', ') grns, string_agg(distinct gr.review_status,',') gs from core.grns gr join core.grn_lines gl on gl.grn_id=gr.grn_id group by 1,2)\nselect inv.invoice_id,inv.invoice_number,inv.review_status,inv.description,inv.qty,g.q,g.grns,g.gs, inv.qty-coalesce(g.q,0) diff from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1",
+  "select s.supplier_id,s.name,(select count(*) from core.invoices i where i.supplier_id=s.supplier_id) inv,(select count(*) from core.invoices i where i.supplier_id=s.supplier_id and po_id is not null) invpo,(select count(*) from core.grns g where g.supplier_id=s.supplier_id) grns,(select count(*) from core.grns g where g.supplier_id=s.supplier_id and po_id is not null) grnpo from core.suppliers s where name ilike '%karakoram%' or name ilike '%rice%'",
+  "select invoice_id,invoice_number,supplier_name_text,supplier_id,po_number_text,po_id,review_status from core.invoices where supplier_name_text ilike '%karakoram%' or supplier_id in (select supplier_id from core.suppliers where name ilike '%karakoram%') order by 1",
+  "select g.grn_number,g.po_id,g.po_number_text,g.review_status,gl.product_id,gl.description,gl.qty_received from core.grns g join core.grn_lines gl using(grn_id) where g.supplier_id=6 order by 1,gl.line_no",
+  "select il.invoice_id,il.product_id,il.description,il.qty from core.invoice_lines il where invoice_id in (6,18,38,40,55,70) order by 1,line_no",
+  "select i.invoice_number,i.review_status,il.description,il.qty,pi.field_id inv_fid,gl.qty_received,pg.field_id grn_fid,g.grn_number,il.qty-gl.qty_received diff\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\njoin core.grns g on g.po_id=i.po_id\njoin core.grn_lines gl on gl.grn_id=g.grn_id and gl.description=il.description\nleft join trail.field_provenance pi on pi.target_table='core.invoice_lines' and pi.target_row_id=il.invoice_line_id and pi.target_column='qty'\nleft join trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received'\nwhere i.supplier_id=6 and il.qty>gl.qty_received order by 1",
+  "select i.invoice_number,i.invoice_id,p.field_id from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number' where i.invoice_id in (6,55)"
+ ]
+}
