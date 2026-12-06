@@ -24,3 +24,18 @@ uv run paper-trail eval-agent --run my-run   # 3 hand-picked questions; --sample
 uv run pytest
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Use it from Claude Code (plugin)
+
+The plugin makes Claude the analyst. It reads the warehouse through
+[safe-warehouse-mcp](https://github.com/AffanBasra/safe-warehouse-mcp) as the read-only
+finance role, checks every answer with paper-trail before showing it, and writes the page
+where each number opens its PDF box. Set up the database first (Run locally, up to
+`load-truth`), then in Claude Code:
+
+```
+/plugin install paper-trail --marketplace AffanBasra/paper-trail
+```
+
+It asks for the finance role's database URL and the paper-trail folder the PDFs were made
+in. Then ask, for example: "Which invoices charged sales tax without an STRN?"
