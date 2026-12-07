@@ -1,0 +1,58 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice: IQ-2196. Its printed total is Rs 323,541.54. The value excluding tax (Rs 274,103.00) plus sales tax (Rs 49,338.54) comes to Rs 323,441.54, so the total is Rs 100 too high. This invoice is still in review, so no one has checked it yet. The other Iqbal Distribution Services invoices (IQ-1794 and IQ-5728) add up. IQ-5728 appears twice in the data, and both copies add up.",
+  "numbers": [
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 274,103.00",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2580
+    ]
+   },
+   {
+    "text": "Rs 49,338.54",
+    "value": 49338.54,
+    "kind": "value",
+    "field_ids": [
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,441.54",
+    "value": 323441.54,
+    "kind": "sum",
+    "field_ids": [
+     2580,
+     2581
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0354795,
+ "latency_ms": 12827,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.st_withheld, i.total,\n coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc,\n (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total') as total_fid\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id\nwhere s.name ilike '%Iqbal Distribution%' order by 1",
+  "select p.target_column, p.field_id, p.extracted_value, (select i.total-(i.value_excl_tax+i.sales_tax) from core.invoices i where invoice_id=43) as diff from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=43 and p.target_column in ('total','value_excl_tax','sales_tax')"
+ ]
+}

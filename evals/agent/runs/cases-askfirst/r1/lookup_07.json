@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "Usman & Sons has one invoice, US-7062. Its total payable including tax is Rs 1,287,844.38. The figure is the invoice total as printed, and it matches the amount excluding tax plus sales tax, less the discount. The invoice is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 1,287,844.38",
+    "value": 1287844.38,
+    "kind": "value",
+    "field_ids": [
+     1481
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0278186,
+ "latency_ms": 10953,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_name_text, p.field_id from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%usman%' or i.supplier_name_text ilike '%usman%' order by 1,4",
+  "select value_excl_tax, sales_tax, further_tax, extra_tax, fed, discount, st_withheld, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) calc from core.invoices where invoice_id=2"
+ ]
+}

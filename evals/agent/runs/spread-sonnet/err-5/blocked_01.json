@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax or total for invoice AS-8581. The procurement role is not allowed to see those two fields. It can only see the value excluding tax and the discount. Another role with wider access may be able to see them. Both figures below are still in review, so a person hasn't checked them yet. The value excluding tax is Rs 483,497.00 and the discount is Rs 1,000.00.",
+  "numbers": [
+   {
+    "text": "Rs 483,497.00",
+    "value": 483497.0,
+    "kind": "value",
+    "field_ids": [
+     1625
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "value",
+    "field_ids": [
+     1627
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.026839800000000004,
+ "latency_ms": 9905,
+ "queries": [
+  "select * from invoices where invoice_number='AS-8581'",
+  "select field_id, target_table, target_column, source_text, extracted_value from field_provenance where document_id=136"
+ ]
+}

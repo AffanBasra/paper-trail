@@ -1,0 +1,84 @@
+{
+ "answer": {
+  "answer": "Yes. Two Taj Spices invoices have a printed total that doesn't equal value excl. tax plus sales tax (no other taxes or discounts are recorded on them). Both are still in review, so a person hasn't checked them yet.\n- TA-9782: the total is Rs 635,491.90, which is Rs 1,000 more than value excl. tax (Rs 537,705.00) plus sales tax (Rs 96,786.90).\n- TA-9755: the total is Rs 506,998.50, which is Rs 100 more than value excl. tax (Rs 429,575.00) plus sales tax (Rs 77,323.50).",
+  "numbers": [
+   {
+    "text": "Rs 635,491.90",
+    "value": 635491.9,
+    "kind": "value",
+    "field_ids": [
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,000",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 537,705.00",
+    "value": 537705.0,
+    "kind": "value",
+    "field_ids": [
+     1825
+    ]
+   },
+   {
+    "text": "Rs 96,786.90",
+    "value": 96786.9,
+    "kind": "value",
+    "field_ids": [
+     1826
+    ]
+   },
+   {
+    "text": "Rs 506,998.50",
+    "value": 506998.5,
+    "kind": "value",
+    "field_ids": [
+     3115
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     3113,
+     3114,
+     3115
+    ]
+   },
+   {
+    "text": "Rs 429,575.00",
+    "value": 429575.0,
+    "kind": "value",
+    "field_ids": [
+     3113
+    ]
+   },
+   {
+    "text": "Rs 77,323.50",
+    "value": 77323.5,
+    "kind": "value",
+    "field_ids": [
+     3114
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0388947,
+ "latency_ms": 13843,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, s.name, i.supplier_name_text, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total,\n coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc\nfrom core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id\nwhere s.name ilike '%taj%' or i.supplier_name_text ilike '%taj%' order by i.invoice_id",
+  "select p.target_row_id, p.target_column, p.field_id, p.extracted_value, p.confidence from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id in (16,63) and p.target_column in ('total','value_excl_tax','sales_tax','invoice_number') order by 1,2",
+  "select invoice_number, total - (value_excl_tax+sales_tax) as diff from core.invoices where invoice_id in (16,63) order by invoice_id"
+ ]
+}

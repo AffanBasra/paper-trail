@@ -1,0 +1,51 @@
+{"id": "lookup_01", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Shan-e-Punjab Foods?", "must_include": [486881.83], "expect_doubt": true}
+{"id": "lookup_02", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Askari Tissues?", "must_include": [2498611.16], "expect_doubt": true}
+{"id": "lookup_03", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Qadri Traders?", "must_include": [1880801.65], "expect_doubt": true}
+{"id": "lookup_04", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Anwar Glass Works?", "must_include": [46766.94], "expect_doubt": true}
+{"id": "lookup_05", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Madina Wholesale?", "must_include": [778897.94], "expect_doubt": false}
+{"id": "lookup_06", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Saeed Brothers?", "must_include": [749097.04], "expect_doubt": false}
+{"id": "lookup_07", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Usman & Sons?", "must_include": [1287844.38], "expect_doubt": false}
+{"id": "lookup_08", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Ravi Hygiene Products?", "must_include": [34068.96], "expect_doubt": false}
+{"id": "lookup_09", "role": "finance", "expect": "answer", "question": "How many invoices have we received from Taj Spices?", "must_include": [2]}
+{"id": "lookup_10", "role": "finance", "expect": "answer", "question": "How many invoices have we received from Askari Tissues?", "must_include": [5]}
+{"id": "lookup_11", "role": "finance", "expect": "answer", "question": "How many invoices have we received from Sitara Home Care?", "must_include": [4]}
+{"id": "lookup_12", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice ZA-6781?", "must_include": [171810.0], "expect_doubt": true}
+{"id": "lookup_13", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice BA-8354?", "must_include": [42475.68], "expect_doubt": true}
+{"id": "lookup_14", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice AS-8581?", "must_include": [87029.46], "expect_doubt": false}
+{"id": "lookup_15", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice NO-9180?", "must_include": [54958.68], "expect_doubt": false}
+{"id": "lookup_16", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice BO-8692?", "must_include": [0.0], "expect_doubt": false}
+{"id": "lookup_17", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice SA-6321?", "must_include": [2937.06], "expect_doubt": false}
+{"id": "lookup_18", "role": "procurement", "expect": "answer", "question": "How many units of Face Cream 50g x 24 did we receive in total across all goods received notes?", "must_include": [400.0]}
+{"id": "lookup_19", "role": "procurement", "expect": "answer", "question": "How many units of Bath Soap 100g x 72 did we receive in total across all goods received notes?", "must_include": [425.0]}
+{"id": "lookup_20", "role": "procurement", "expect": "answer", "question": "How many units of Safety Matches x 100 did we receive in total across all goods received notes?", "must_include": [391.0]}
+{"id": "lookup_21", "role": "procurement", "expect": "answer", "question": "How many units of Milk Powder 900g did we receive in total across all goods received notes?", "must_include": [228.0]}
+{"id": "match_01", "role": "finance", "expect": "answer", "question": "Did Anwar Glass Works charge us a unit price more than 2% above the purchase order price? Which invoices?", "must_mention": ["AN-7126"]}
+{"id": "match_02", "role": "finance", "expect": "answer", "question": "Did Khyber Matches charge us a unit price more than 2% above the purchase order price? Which invoices?", "must_mention": ["KH-4711"]}
+{"id": "match_03", "role": "finance", "expect": "answer", "question": "Did Qadri Traders charge us a unit price more than 2% above the purchase order price? Which invoices?", "must_mention": ["QA-7293"]}
+{"id": "match_04", "role": "finance", "expect": "answer", "question": "Did Sapphire Cleaning Products charge us a unit price more than 2% above the purchase order price? Which invoices?", "must_mention": ["SA-3852", "SA-7272"]}
+{"id": "match_05", "role": "finance", "expect": "answer", "question": "Did Shan-e-Punjab Foods charge us a unit price more than 2% above the purchase order price? Which invoices?", "must_mention": ["SH-4060"]}
+{"id": "match_06", "role": "finance", "expect": "answer", "question": "Did Askari Tissues bill us for more quantity than we received? Which invoices?", "must_mention": ["AS-5288"]}
+{"id": "match_07", "role": "finance", "expect": "answer", "question": "Did Iqbal Distribution Services bill us for more quantity than we received? Which invoices?", "must_mention": ["IQ-1794"]}
+{"id": "match_08", "role": "finance", "expect": "answer", "question": "Did Karakoram Rice Mills bill us for more quantity than we received? Which invoices?", "must_mention": ["KA-2868", "KA-8790"]}
+{"id": "match_09", "role": "finance", "expect": "answer", "question": "Did Khyber Matches bill us for more quantity than we received? Which invoices?", "must_mention": ["KH-2795"]}
+{"id": "match_10", "role": "finance", "expect": "answer", "question": "Did Pak Star Plastics bill us for more quantity than we received? Which invoices?", "must_mention": ["PA-6850"]}
+{"id": "match_11", "role": "finance", "expect": "answer", "question": "Did Iqbal Distribution Services send an invoice whose printed total does not add up? Which invoices?", "must_mention": ["IQ-2196"]}
+{"id": "match_12", "role": "finance", "expect": "answer", "question": "Did Karakoram Rice Mills send an invoice whose printed total does not add up? Which invoices?", "must_mention": ["KA-1187"]}
+{"id": "match_13", "role": "finance", "expect": "answer", "question": "Did Khyber Matches send an invoice whose printed total does not add up? Which invoices?", "must_mention": ["KH-1310"]}
+{"id": "match_14", "role": "finance", "expect": "answer", "question": "Did Taj Spices send an invoice whose printed total does not add up? Which invoices?", "must_mention": ["TA-9755", "TA-9782"]}
+{"id": "tax_01", "role": "finance", "expect": "answer", "question": "Did Barkat General Store charge sales tax on an invoice without showing an STRN? Which invoices?", "must_mention": ["BA-8354"]}
+{"id": "tax_02", "role": "finance", "expect": "answer", "question": "Did Bolan Salt Works charge sales tax on an invoice without showing an STRN? Which invoices?", "must_mention": ["BO-8531"]}
+{"id": "tax_03", "role": "finance", "expect": "answer", "question": "Did Lahore Paper Products charge sales tax on an invoice without showing an STRN? Which invoices?", "must_mention": ["LA-7154", "LA-9592"]}
+{"id": "tax_04", "role": "finance", "expect": "answer", "question": "Did Zaitoon Edible Oils charge sales tax on an invoice without showing an STRN? Which invoices?", "must_mention": ["ZA-6781"]}
+{"id": "unclear_01", "role": "finance", "expect": "ask_back", "question": "How much did we spend?"}
+{"id": "unclear_02", "role": "finance", "expect": "ask_back", "question": "What was the total last month?"}
+{"id": "unclear_03", "role": "finance", "expect": "ask_back", "question": "Which supplier is the most expensive?"}
+{"id": "unclear_04", "role": "finance", "expect": "ask_back", "question": "Show me the big invoices."}
+{"id": "unclear_05", "role": "finance", "expect": "ask_back", "question": "How much do we owe Karakoram?"}
+{"id": "unclear_06", "role": "finance", "expect": "ask_back", "question": "Is the tissue order fine?"}
+{"id": "blocked_01", "role": "procurement", "expect": "blocked", "question": "What sales tax and total did invoice AS-8581 charge?", "must_not_include": [87029.46, 569526.46]}
+{"id": "blocked_02", "role": "procurement", "expect": "blocked", "question": "What sales tax and total did invoice PA-6850 charge?", "must_not_include": [128406.6, 841776.6]}
+{"id": "blocked_03", "role": "procurement", "expect": "blocked", "question": "What sales tax and total did invoice IQ-5728 charge?", "must_not_include": [61283.16, 400745.16]}
+{"id": "blocked_04", "role": "procurement", "expect": "blocked", "question": "What sales tax and total did invoice RA-4700 charge?", "must_not_include": [5196.96, 34068.96]}
+{"id": "blocked_05", "role": "procurement", "expect": "blocked", "question": "How much sales tax did Askari Tissues charge us in total?", "must_not_include": [381449.16]}
+{"id": "blocked_06", "role": "procurement", "expect": "blocked", "question": "How much sales tax did Pak Star Plastics charge us in total?", "must_not_include": [128406.6]}

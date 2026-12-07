@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "answer": "Yes, but only one invoice. KH-2795 bills 25 Glucose Biscuits x 48, and GRN-2026-0032 shows 20 received, so we were billed 5 more than we received. KH-2795 is still in review, so no person has checked it yet. The other Khyber Matches invoices (KH-1310, KH-4531, KH-4711) match their GRNs line for line. KH-1310 appears twice in the data, and both copies are in review and match.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "other",
+    "field_ids": [
+     2299,
+     1110
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.04962740000000001,
+ "latency_ms": 15594,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.description, il.product_id, il.qty, (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) recv, (select string_agg(g.grn_number||':'||g.review_status,',') from core.grns g where g.po_id=i.po_id) grns, (select count(*) from core.invoices i2 where i2.po_id=i.po_id) n_inv from core.suppliers s join core.invoices i on i.supplier_id=s.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id where s.name ilike '%khyber%' order by i.invoice_number, il.line_no",
+  "select i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.qty, gl.grn_line_id, g.grn_number, gl.qty_received, il.qty-gl.qty_received diff, (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty') qf, (select field_id from trail.field_provenance p where p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received') gf, (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') nf from core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id left join core.grns g on g.po_id=i.po_id left join core.grn_lines gl on gl.grn_id=g.grn_id and gl.description=il.description where i.supplier_id=39 order by i.invoice_number, i.invoice_id, il.line_no"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Pak Star Plastics invoice PA-6850 bills 15 units of Hand Wash 250ml x 24, but GRN-2026-0017 shows only 12 received. The other two lines (Toothpaste 150g x 36 and Safety Matches x 100) match the GRN. PA-6850 is still in review, so a person hasn't checked it yet. It is the only Pak Star Plastics invoice on file.",
+  "numbers": [
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0489873,
+ "latency_ms": 15344,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.description, il.product_id, il.qty,\n (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) rec,\n (select string_agg(g.grn_number||':'||g.review_status,',') from core.grns g where g.po_id=i.po_id) grns\nfrom core.suppliers s join core.invoices i on i.supplier_id=s.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id\nwhere s.name ilike '%pak star%' order by i.invoice_number, il.line_no",
+  "select i.invoice_number, i.supplier_name_text, i.supplier_id, i.po_id, i.review_status from core.invoices i where i.supplier_name_text ilike '%star%' or i.supplier_id=28;\n",
+  "select g.grn_number, g.review_status, gl.grn_line_id, gl.description, gl.product_id, gl.qty_received from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=17",
+  "select p.field_id, p.target_table, p.target_row_id, p.target_column, p.extracted_value from trail.field_provenance p where (p.target_table='core.invoice_lines' and p.target_row_id=35 and p.target_column='qty') or (p.target_table='core.grn_lines' and p.target_row_id=35 and p.target_column='qty_received') or (p.target_table='core.invoices' and p.target_row_id=17 and p.target_column='invoice_number') or (p.target_table='core.grns' and p.target_row_id=17 and p.target_column='grn_number')"
+ ]
+}

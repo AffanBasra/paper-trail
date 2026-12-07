@@ -1,0 +1,86 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. A second invoice looks like a possible double entry. All the invoices involved are still in_review, so nobody has checked them yet.\n\n- KH-2795: Khyber billed 25 of Glucose Biscuits x 48, but GRN-2026-0032 shows only 20 received.\n- KH-1310: this invoice number appears twice in the data. Each copy matches GRN-2026-0033 on its own. Together they bill more than was received:\n  - Sugar 50kg: 145 billed against 79 received.\n  - Wheat Flour 20kg: 132 billed against 66 received.\n  - Juice 1L x 12: 52 billed against 26 received.\n\nThe second KH-1310 may be a duplicate capture of the same invoice rather than a real second bill. Someone should check this.\n\nI matched lines by item description, because the product ids on these lines are empty.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "145",
+    "value": 145.0,
+    "kind": "sum",
+    "field_ids": [
+     2317,
+     3363
+    ]
+   },
+   {
+    "text": "79",
+    "value": 79.0,
+    "kind": "value",
+    "field_ids": [
+     1117
+    ]
+   },
+   {
+    "text": "132",
+    "value": 132.0,
+    "kind": "sum",
+    "field_ids": [
+     2323,
+     3369
+    ]
+   },
+   {
+    "text": "66",
+    "value": 66.0,
+    "kind": "value",
+    "field_ids": [
+     1120
+    ]
+   },
+   {
+    "text": "52",
+    "value": 52.0,
+    "kind": "sum",
+    "field_ids": [
+     2329,
+     3375
+    ]
+   },
+   {
+    "text": "26",
+    "value": 26.0,
+    "kind": "value",
+    "field_ids": [
+     1123
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0850719,
+ "latency_ms": 30875,
+ "queries": [
+  "select s.supplier_id, s.name, (select string_agg(alias_text,'|') from core.supplier_aliases a where a.supplier_id=s.supplier_id) al from core.suppliers s where s.name ilike '%khyber%'",
+  "select s.supplier_id, s.name, (select string_agg(alias,'|') from core.supplier_aliases a where a.supplier_id=s.supplier_id) al from core.suppliers s where s.name ilike '%khyber%' or s.supplier_id in (select supplier_id from core.supplier_aliases where alias ilike '%khyber%')",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,l.product_id,l.description,l.invoice_line_id,l.qty from core.invoices i join core.invoice_lines l using(invoice_id) where i.supplier_id=39),\ng as (select gr.po_id,gl.product_id,sum(gl.qty_received) q,string_agg(distinct gr.grn_number,', ') grns, string_agg(distinct gr.review_status,',') grs from core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number,inv.review_status,inv.description,inv.qty,g.q,g.grns,g.grs,inv.invoice_line_id,inv.invoice_id, inv.po_id from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id where g.q is null or inv.qty>g.q order by 1",
+  "select i.invoice_number,i.invoice_id,i.po_id,i.po_number_text,l.product_id,l.description,l.qty, (select count(*) from core.grns g where g.po_id=i.po_id) ngrn, (select string_agg(g.grn_number||':'||coalesce(gl.product_id::text,'null')||':'||gl.description||':'||gl.qty_received||':'||g.review_status,'; ') from core.grns g join core.grn_lines gl using(grn_id) where g.po_id=i.po_id) gl from core.invoices i join core.invoice_lines l using(invoice_id) where i.supplier_id=39 and i.invoice_id in (33,72,32,3,11) order by 2,l.line_no",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,l.description,l.qty,l.invoice_line_id from core.invoices i join core.invoice_lines l using(invoice_id) where i.supplier_id=39),\ng as (select gr.po_id,gl.description,sum(gl.qty_received) q from core.grns gr join core.grn_lines gl using(grn_id) group by 1,2),\nt as (select po_id,description,sum(qty) billed from inv group by 1,2)\nselect inv.invoice_number,inv.invoice_id,inv.review_status,inv.description,inv.qty,g.q received,t.billed total_billed,pq.field_id qty_fid,pn.field_id num_fid from inv left join g using(po_id,description) join t using(po_id,description)\nleft join trail.field_provenance pq on pq.target_table='core.invoice_lines' and pq.target_row_id=inv.invoice_line_id and pq.target_column='qty'\nleft join trail.field_provenance pn on pn.target_table='core.invoices' and pn.target_row_id=inv.invoice_id and pn.target_column='invoice_number'\nwhere g.q is null or t.billed>g.q order by 1,4",
+  "select gl.description,g.grn_number,gl.qty_received,p.field_id from core.grns g join core.grn_lines gl using(grn_id) left join trail.field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received' where g.po_id in (32,33) order by 2,1"
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice: KA-1187. Its printed total is Rs 79,901.04. The value excluding tax (Rs 67,628) plus sales tax (Rs 12,173.04) comes to Rs 79,801.04, so the total is Rs 100 too high. The invoice has no other taxes or discounts. It is still in review, so a person hasn't checked it yet. The other Karakoram Rice Mills invoices add up correctly: KA-2758, KA-2868, KA-4268 and KA-8790. KA-2758 appears twice with identical figures.",
+  "numbers": [
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 67,628",
+    "value": 67628.0,
+    "kind": "value",
+    "field_ids": [
+     2506
+    ]
+   },
+   {
+    "text": "Rs 12,173.04",
+    "value": 12173.04,
+    "kind": "value",
+    "field_ids": [
+     2507
+    ]
+   },
+   {
+    "text": "Rs 79,801.04",
+    "value": 79801.04,
+    "kind": "sum",
+    "field_ids": [
+     2506,
+     2507
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2508,
+     2506,
+     2507
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0358761,
+ "latency_ms": 12062,
+ "queries": [
+  "select i.invoice_id,i.invoice_number,i.invoice_kind,i.review_status,i.value_excl_tax,i.sales_tax,i.further_tax,i.extra_tax,i.st_withheld,i.fed,i.discount,i.total, coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%karakoram%' or i.supplier_name_text ilike '%karakoram%' order by 2",
+  "select target_column, field_id from trail.field_provenance where target_table='core.invoices' and target_row_id=40 and target_column in ('total','value_excl_tax','sales_tax','invoice_number')"
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Qadri Traders has two invoices, with a combined total (including tax) of Rs 1,880,801.65. QA-7293 is Rs 983,444.69 and QA-7643 is Rs 897,356.96. QA-7293 is still in review, so a person has not checked it yet. That means the combined total includes an unchecked figure.",
+  "numbers": [
+   {
+    "text": "Rs 1,880,801.65",
+    "value": 1880801.65,
+    "kind": "sum",
+    "field_ids": [
+     2165,
+     2464
+    ]
+   },
+   {
+    "text": "Rs 983,444.69",
+    "value": 983444.69,
+    "kind": "value",
+    "field_ids": [
+     2165
+    ]
+   },
+   {
+    "text": "Rs 897,356.96",
+    "value": 897356.96,
+    "kind": "value",
+    "field_ids": [
+     2464
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.032694299999999996,
+ "latency_ms": 84108,
+ "queries": [
+  "SELECT s.supplier_id, s.name, (SELECT string_agg(alias,' | ') FROM core.supplier_aliases a WHERE a.supplier_id=s.supplier_id) aliases FROM core.suppliers s WHERE s.name ILIKE '%qadri%' OR s.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%qadri%')",
+  "SELECT invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status FROM core.invoices WHERE supplier_name_text ILIKE '%qadri%' OR supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%qadri%') ORDER BY invoice_id",
+  "SELECT i.invoice_number, i.total, p.field_id, SUM(i.total) OVER () s FROM core.invoices i JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=30 ORDER BY i.invoice_id"
+ ]
+}

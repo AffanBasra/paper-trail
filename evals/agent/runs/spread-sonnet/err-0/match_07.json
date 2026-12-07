@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. IQ-1794 bills 98 units of Safety Matches x 100, but GRN-2026-0052 shows only 87 received. That is 11 units more than we received. IQ-1794 is still in review, so no one has checked it yet. The other Iqbal Distribution Services invoices, IQ-2196 and IQ-5728, match their GRNs on every line. Black Tea 950g and Juice 1L x 12 also match on IQ-1794. IQ-5728 appears twice, once auto-approved and once in review, with the same quantities.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0611316,
+ "latency_ms": 19625,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where name ilike '%iqbal%'",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,il.invoice_line_id,il.qty from core.invoices i join core.invoice_lines il using(invoice_id) where i.supplier_id=32),\ng as (select gr.po_id,gl.product_id,sum(gl.qty_received) rec, count(*) n from core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number,inv.review_status,inv.description,inv.qty,g.rec,inv.qty-g.rec diff, inv.po_id, inv.invoice_line_id,\n(select p.field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=inv.invoice_id and p.target_column='invoice_number') f_inv,\n(select p.field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=inv.invoice_line_id and p.target_column='qty') f_qty\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1",
+  "select gr.grn_number,gr.po_id,gr.po_number_text,gr.supplier_id,gr.review_status,gl.product_id,gl.description,gl.qty_received,gl.grn_line_id,(select p.field_id from trail.field_provenance p where p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received') f from core.grns gr join core.grn_lines gl using(grn_id) where gr.supplier_id=32 or gr.po_id in (52,43,30) or gr.supplier_name_text ilike '%iqbal%' order by 1",
+  "select invoice_id,invoice_number,po_number_text,po_id,document_id,review_status from core.invoices where supplier_id=32 order by 1",
+  "select il.qty, gl.qty_received, il.qty-gl.qty_received as diff,\n(select field_id from trail.field_provenance where target_table='core.invoices' and target_row_id=52 and target_column='invoice_number') f_inv,\n(select field_id from trail.field_provenance where target_table='core.invoice_lines' and target_row_id=117 and target_column='qty') f_q,\n(select field_id from trail.field_provenance where target_table='core.grn_lines' and target_row_id=117 and target_column='qty_received') f_g\nfrom core.invoice_lines il, core.grn_lines gl where il.invoice_line_id=117 and gl.grn_line_id=117"
+ ]
+}

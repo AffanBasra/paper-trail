@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Usman & Sons has one invoice, US-7062. Its total including tax is Rs 1,287,844.38. The invoice is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 1,287,844.38",
+    "value": 1287844.38,
+    "kind": "value",
+    "field_ids": [
+     1481
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0233998,
+ "latency_ms": 9843,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_name_text, p.field_id from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%usman%' or i.supplier_name_text ilike '%usman%' order by i.invoice_id"
+ ]
+}

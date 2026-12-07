@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "The procurement role isn't allowed to see the sales tax or the total on invoice AS-8581. Those columns aren't exposed to this role, though other roles may be able to see them. I can see the value excluding tax and the discount for this invoice. It is still in review, so no one has checked it yet. I can give you those two figures if that helps.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0193757,
+ "latency_ms": 8828,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, p.field_id, p.target_column, p.extracted_value, p.source_text from invoices i left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='AS-8581'"
+ ]
+}

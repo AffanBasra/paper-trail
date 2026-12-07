@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Yes. One Khyber Matches invoice, KH-1310, has a total that doesn't add up. Its printed total is Rs 1,011,684.78, but its parts (Rs 857,021.00 before tax + Rs 154,263.78 sales tax \u2212 Rs 500.00 discount) come to Rs 1,010,784.78. The total is Rs 900 higher than its parts. KH-1310 is stored twice with identical figures (likely a duplicate entry), and both copies are still in review, so no one has checked them yet. The other Khyber Matches invoices (KH-4531, KH-4711, KH-2795) add up; KH-4711 and KH-2795 are also still in review. I checked each total as value before tax + sales tax + further/extra tax + FED \u2212 discount; withheld sales tax was not part of the check.",
+  "numbers": [
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314
+    ]
+   },
+   {
+    "text": "Rs 857,021.00",
+    "value": 857021.0,
+    "kind": "value",
+    "field_ids": [
+     2311
+    ]
+   },
+   {
+    "text": "Rs 154,263.78",
+    "value": 154263.78,
+    "kind": "value",
+    "field_ids": [
+     2312
+    ]
+   },
+   {
+    "text": "Rs 500.00",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     2313
+    ]
+   },
+   {
+    "text": "Rs 1,010,784.78",
+    "value": 1010784.78,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313
+    ]
+   },
+   {
+    "text": "Rs 900",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     2314
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.05120620000000001,
+ "latency_ms": 16780,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.fed, i.discount, i.st_withheld, i.total, i.value_excl_tax+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc, i.supplier_name_text from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%khyber%' or i.supplier_name_text ilike '%khyber%' order by 1",
+  "select p.target_row_id, p.target_column, p.field_id, p.extracted_value, p.source_text, (select i.total-(i.value_excl_tax+i.sales_tax-i.discount) from core.invoices i where i.invoice_id=33) diff from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id in (33,72) and p.target_column in ('total','value_excl_tax','sales_tax','discount','invoice_number') order by 1,2"
+ ]
+}

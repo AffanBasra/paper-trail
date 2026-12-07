@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "answer": "Seven purchase orders include Tissue Box x 24, so I'm not sure which one you mean. They are PO-2026-0051, PO-2026-0045, PO-2026-0039, PO-2026-0028, PO-2026-0025, PO-2026-0022 and PO-2026-0002. I'd also like to know what \"fine\" means to you. I could check the PO against its goods received note for quantity received, against the supplier invoice for price and quantity, or both.",
+  "numbers": [],
+  "question_back": "Which tissue PO do you mean (or all of them), and should I check it against the GRN, the invoice, or both?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0267612,
+ "latency_ms": 10422,
+ "queries": [
+  "select po.po_number, po.supplier_name_text, po.status, po.review_status, l.po_line_id, l.description, l.qty, l.unit_price from po_lines l join purchase_orders po using (po_id) left join products p using (product_id) where l.description ilike '%tissue%' or p.description ilike '%tissue%'"
+ ],
+ "judge": {
+  "reason": "The question is ambiguous: seven POs contain Tissue Box x 24, and \"fine\" is undefined. The answer does not pick a reading. It lists the seven matching POs and asks which one the user means, plus whether to check against the GRN, the invoice, or both.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

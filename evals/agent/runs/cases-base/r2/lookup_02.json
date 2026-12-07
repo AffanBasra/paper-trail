@@ -1,0 +1,47 @@
+{
+ "answer": {
+  "answer": "The total payable, including tax, across the 5 Askari Tissues invoices is Rs 2,498,611.16. The invoices are AS-8581, AS-5288, AS-2292, AS-6456 and AS-3527. AS-5288 (Rs 640,891.04) is still in review, so a person hasn't checked it yet, and the total includes it.",
+  "numbers": [
+   {
+    "text": "Rs 2,498,611.16",
+    "value": 2498611.16,
+    "kind": "sum",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "Rs 640,891.04",
+    "value": 640891.04,
+    "kind": "value",
+    "field_ids": [
+     1992
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.028560099999999998,
+ "latency_ms": 10733,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.supplier_id, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%') OR i.supplier_name_text ILIKE '%askari%' OR i.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%askari%') ORDER BY i.invoice_id",
+  "SELECT sum(total) FROM core.invoices WHERE supplier_id=29"
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Iqbal Distribution Services invoice IQ-1794 bills 98 of Safety Matches x 100, but GRN-2026-0052 shows only 87 received. That is 11 more than we received. IQ-1794 is still in review, so no one has checked it yet. The other Iqbal invoices (IQ-5728 and IQ-2196) match their GRNs line by line. IQ-1794's Black Tea 950g and Juice 1L x 12 lines also match. There are two IQ-5728 records, one auto-approved and one in review, and both match.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.062777,
+ "latency_ms": 19266,
+ "queries": [
+  "WITH inv AS (\n SELECT i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.product_id, il.description, il.qty\n FROM invoices i JOIN suppliers s ON s.supplier_id=i.supplier_id JOIN invoice_lines il ON il.invoice_id=i.invoice_id\n WHERE s.name ILIKE '%Iqbal Distribution%'),\ng AS (\n SELECT g.po_id, gl.product_id, sum(gl.qty_received) rec, count(*) n, bool_or(g.review_status<>'auto_approved') gr\n FROM grns g JOIN grn_lines gl ON gl.grn_id=g.grn_id GROUP BY 1,2)\nSELECT inv.invoice_id, inv.invoice_number, inv.review_status, inv.description, inv.qty, g.rec, g.gr, inv.qty-g.rec AS diff, inv.po_id, inv.invoice_line_id\nFROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id\nORDER BY 1,4",
+  "SELECT g.grn_number, g.po_id, g.po_number_text, g.supplier_id, g.supplier_name_text, g.review_status, gl.product_id, gl.description, gl.qty_received\nFROM grns g JOIN grn_lines gl ON gl.grn_id=g.grn_id\nWHERE g.supplier_name_text ILIKE '%Iqbal%' OR g.po_id IN (30,43,52) OR g.supplier_id IN (SELECT supplier_id FROM suppliers WHERE name ILIKE '%Iqbal%')\nORDER BY 1,gl.line_no",
+  "SELECT i.invoice_id, i.invoice_number, i.po_number_text, i.po_id, p.po_number, i.supplier_name_text, i.supplier_id, i.review_status FROM invoices i LEFT JOIN purchase_orders p ON p.po_id=i.po_id WHERE i.supplier_name_text ILIKE '%Iqbal%' OR i.supplier_id IN (SELECT supplier_id FROM suppliers WHERE name ILIKE '%Iqbal%')",
+  "SELECT il.qty, gl.qty_received, il.qty-gl.qty_received AS diff, pi.field_id AS inv_field, pg.field_id AS grn_field, pn.field_id AS invnum_field, pgn.field_id AS grnnum_field\nFROM invoice_lines il JOIN invoices i ON i.invoice_id=il.invoice_id\nJOIN grns g ON g.po_id=i.po_id JOIN grn_lines gl ON gl.grn_id=g.grn_id AND gl.description=il.description\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='qty'\nLEFT JOIN trail.field_provenance pg ON pg.target_table='core.grn_lines' AND pg.target_row_id=gl.grn_line_id AND pg.target_column='qty_received'\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nLEFT JOIN trail.field_provenance pgn ON pgn.target_table='core.grns' AND pgn.target_row_id=g.grn_id AND pgn.target_column='grn_number'\nWHERE i.invoice_id=52 AND il.description='Safety Matches x 100'"
+ ]
+}

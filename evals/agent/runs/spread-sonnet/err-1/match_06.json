@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Askari Tissues invoice AS-5288 bills 51 of Cooking Oil 5L Tin, but GRN-2026-0022 shows only 42 received, so 9 more were billed than received. The other lines on AS-5288 match their GRN. All lines on Askari's other invoices (AS-2292, AS-3527, AS-6456, AS-8581) match the received quantities. AS-5288 is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.048619800000000005,
+ "latency_ms": 14078,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.line_no, il.description, il.product_id, il.qty, (select sum(gl.qty_received) from core.grn_lines gl join core.grns g on g.grn_id=gl.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) rec, (select string_agg(g.grn_number||':'||g.review_status, ', ') from core.grns g where g.po_id=i.po_id) grns from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id where s.name ilike '%askari%' order by 2,5",
+  "select i.invoice_number, i.review_status, il.description, il.qty inv_qty, gl.qty_received, g.grn_number, pi.field_id inv_f, pg.field_id grn_f, il.qty-gl.qty_received diff from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id join core.grns g on g.po_id=i.po_id join core.grn_lines gl on gl.grn_id=g.grn_id and lower(trim(gl.description))=lower(trim(il.description)) left join trail.field_provenance pi on pi.target_table='core.invoice_lines' and pi.target_row_id=il.invoice_line_id and pi.target_column='qty' left join trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received' where s.name ilike '%askari%' order by 1,3"
+ ]
+}

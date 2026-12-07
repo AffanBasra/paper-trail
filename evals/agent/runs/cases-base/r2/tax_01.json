@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Barkat General Store charged sales tax of Rs 42,475.68 on invoice BA-8354, and no seller STRN is shown on it. This invoice is still in review, so a person hasn't checked it yet. Barkat's other two records, both numbered BA-2295, show no sales tax and no STRN, so they don't fit.",
+  "numbers": [
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "one invoice",
+    "value": 1.0,
+    "kind": "count",
+    "field_ids": [
+     1589
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0283203,
+ "latency_ms": 11516,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, s.strn, (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') inv_f, (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='sales_tax') tax_f, (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='seller_strn') strn_f from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where i.supplier_name_text ilike '%barkat%' or s.name ilike '%barkat%' order by i.invoice_id"
+ ]
+}

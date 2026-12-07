@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Shan-e-Punjab Foods has one invoice, SH-4060. Its total including tax is Rs 486,881.83. A person hasn't checked this invoice yet (its review status is \"in_review\"), so the figure could still change.",
+  "numbers": [
+   {
+    "text": "Rs 486,881.83",
+    "value": 486881.83,
+    "kind": "value",
+    "field_ids": [
+     1915
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.030328100000000004,
+ "latency_ms": 11671,
+ "queries": [
+  "SELECT s.supplier_id, s.name, a.alias FROM suppliers s LEFT JOIN supplier_aliases a ON a.supplier_id=s.supplier_id WHERE s.name ILIKE '%punjab%' OR a.alias ILIKE '%punjab%' OR s.name ILIKE '%shan%'",
+  "SELECT supplier_name_text, supplier_id, count(*) FROM invoices WHERE supplier_name_text ILIKE '%punjab%' OR supplier_name_text ILIKE '%shan%' GROUP BY 1,2",
+  "SELECT i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_name_text, p.field_id FROM invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=33 OR i.supplier_name_text ILIKE '%punjab%'"
+ ]
+}

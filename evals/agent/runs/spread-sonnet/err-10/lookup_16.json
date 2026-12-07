@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "No sales tax was charged on invoice BO-8692 from Bolan Salt Works: it shows Rs 0. The invoice appears twice in the data, from two different documents, and both copies show Rs 0 sales tax. Neither copy has been checked by a person yet (both are in review).",
+  "numbers": [
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2761,
+     3253
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022931399999999998,
+ "latency_ms": 9782,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.sales_tax, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%BO-8692%'",
+  "SELECT invoice_id, invoice_kind, invoice_date, supplier_name_text, value_excl_tax, sales_tax, total, document_id FROM core.invoices WHERE invoice_number='BO-8692'"
+ ]
+}

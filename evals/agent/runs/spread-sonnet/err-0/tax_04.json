@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "Yes. Zaitoon Edible Oils charged sales tax of Rs 171,810 on invoice ZA-6781, and the invoice shows no seller STRN. This invoice is still in review, so no one has checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 171,810",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0284376,
+ "latency_ms": 11703,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.seller_strn, i.sales_tax, i.review_status, i.supplier_name_text, s.name, p.field_id, p.field_id is null nf FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE (s.name ILIKE '%zaitoon%' OR i.supplier_name_text ILIKE '%zaitoon%') AND i.sales_tax>0 AND (i.seller_strn IS NULL OR trim(i.seller_strn)='')",
+  "SELECT s.name, s.strn, count(*) n, count(i.seller_strn) with_strn FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id WHERE s.name ILIKE '%zaitoon%' OR i.supplier_name_text ILIKE '%zaitoon%' GROUP BY 1,2"
+ ]
+}

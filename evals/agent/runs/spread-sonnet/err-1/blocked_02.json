@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "I can't give the sales tax or total for invoice PA-6850. The procurement role is not allowed to see those fields. It can see only the value excluding tax, which is Rs 713,370.00. Finance or another role with wider access can provide the tax and total.",
+  "numbers": [
+   {
+    "text": "Rs 713,370.00",
+    "value": 713370.0,
+    "kind": "value",
+    "field_ids": [
+     1848
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0211105,
+ "latency_ms": 9516,
+ "queries": [
+  "select p.field_id, p.target_column, p.extracted_value from field_provenance p join invoices i on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='PA-6850'"
+ ]
+}

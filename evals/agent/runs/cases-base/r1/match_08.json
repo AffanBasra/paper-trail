@@ -1,0 +1,75 @@
+{
+ "answer": {
+  "answer": "Yes, two Karakoram Rice Mills invoices bill more than the GRNs show as received. Both are still in review, so no one has checked them yet.\n\n- KA-2868: bills 60 Cooking Oil 5L Tin, but GRN-2026-0006 shows 43 received. That is 17 over.\n- KA-8790: bills 86 Plastic Bags 1kg, but GRN-2026-0055 shows 70 received. That is 16 over. The other lines on this invoice match what was received.\n\nI matched invoice lines to GRN lines by item description, because the product ids on the invoice lines are blank. The other Karakoram invoices (KA-1187, KA-2758 and KA-4268) match the GRN quantities. KA-2758 appears twice in the data, once auto-approved and once in review, with the same quantities.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   },
+   {
+    "text": "two",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1569,
+     2878
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.069192,
+ "latency_ms": 22062,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%karakoram%'),\ninv AS (SELECT i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.invoice_line_id,il.product_id,il.description,il.qty FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_id IN (SELECT supplier_id FROM s)),\ng AS (SELECT gr.po_id,gl.product_id,sum(gl.qty_received) q, string_agg(DISTINCT gr.grn_number,', ') grns, bool_or(gr.review_status<>'auto_approved') gr_rev FROM core.grns gr JOIN core.grn_lines gl USING(grn_id) GROUP BY 1,2)\nSELECT inv.invoice_number,inv.review_status,inv.description,inv.qty,g.q,g.grns,g.gr_rev,inv.invoice_line_id,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoices' AND target_row_id=inv.invoice_id AND target_column='invoice_number' LIMIT 1) inv_f,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoice_lines' AND target_row_id=inv.invoice_line_id AND target_column='qty' LIMIT 1) qty_f,\n inv.qty-g.q diff\nFROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id ORDER BY 1",
+  "SELECT i.invoice_number,i.po_id,i.po_number_text,i.supplier_id,il.product_id,(SELECT string_agg(g.grn_number||':'||coalesce(g.po_id::text,'null')||':'||g.po_number_text,', ') FROM core.grns g WHERE g.po_number_text=i.po_number_text OR g.po_id=i.po_id) grns FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_name_text ILIKE '%karakoram%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%karakoram%') ORDER BY 1",
+  "SELECT i.invoice_number,i.review_status,il.description,il.qty,gl.qty_received,gr.grn_number,gr.review_status grn_rs,il.qty-gl.qty_received diff,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoices' AND target_row_id=i.invoice_id AND target_column='invoice_number' LIMIT 1) inv_f,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoice_lines' AND target_row_id=il.invoice_line_id AND target_column='qty' LIMIT 1) qty_f,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.grn_lines' AND target_row_id=gl.grn_line_id AND target_column='qty_received' LIMIT 1) rec_f\nFROM core.invoices i JOIN core.invoice_lines il USING(invoice_id)\nLEFT JOIN core.grns gr ON gr.po_id=i.po_id\nLEFT JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id AND lower(trim(gl.description))=lower(trim(il.description))\nWHERE i.supplier_id=6 ORDER BY 1,3,2"
+ ]
+}

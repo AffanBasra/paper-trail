@@ -179,20 +179,100 @@ def cmd_eval_agent(args: argparse.Namespace) -> None:
     import json
 
     from paper_trail import eval_agent as ev
+    from paper_trail.judge import judge
 
     cases = ev.load_cases(Path(args.cases))
     cases = cases[: args.sample] if args.sample else cases
-    out = Path("evals/agent/runs") / args.run
-    todo = [c for c in cases if not ev.answered(out, c)]
-    print(f"{len(todo)} of {len(cases)} questions to ask the agent: roughly $0.01-0.12 each at "
-          "API prices on Sonnet (no charge on the claude-cli login)")  # fmt: skip
+    base = Path("evals/agent/runs") / args.run
+    # One folder per repeat: the same questions asked again show how much answers vary.
+    outs = [base] if args.repeat == 1 else [base / f"r{k}" for k in range(1, args.repeat + 1)]
+    todo = sum(not ev.answered(out, c) for out in outs for c in cases)
+    print(
+        f"{todo} of {len(cases) * len(outs)} answers to get from the agent: roughly "
+        "$0.01-0.12 each at API prices on Sonnet (no charge on the claude-cli login)"
+    )
     if todo and not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
         return
-    ev.run(todo, out, model=args.model)
-    with db.connect() as conn:
-        rows = ev.score(conn, cases, out)
-    (out / "summary.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    print(ev.report(rows))
+    runs = []
+    for out in outs:
+        ev.run([c for c in cases if not ev.answered(out, c)], out, model=args.model)
+        with db.connect() as conn:
+            rows = ev.score(conn, cases, out, judge if args.judge else None)
+        (out / "summary.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+        print(ev.report(rows))
+        runs.append(rows)
+    if len(runs) > 1:
+        print(ev.report_repeats(runs))
+
+
+def cmd_eval_spread(args: argparse.Namespace) -> None:
+    import json
+
+    from paper_trail import error_spread as es
+    from paper_trail import eval_agent as ev
+    from paper_trail.warehouse import ROLES
+
+    cases = ev.load_cases(Path(args.cases))
+    cases = cases[: args.sample] if args.sample else cases
+    rates = [float(r) for r in args.rates.split(",")]
+    base = Path("evals/agent/runs") / args.run
+    print(f"{len(cases)} questions x {len(rates)} error rates = {len(cases) * len(rates)} agent "
+          "answers: roughly $0.01-0.12 each at API prices on Sonnet (no charge on the "
+          "claude-cli login). Each rate gets its own copy of the dev database.")  # fmt: skip
+    if not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
+        return
+    url, saved_env = db.database_url(), {var: os.environ[var] for _, var, _ in ROLES.values()}
+    results = {}
+    try:
+        for rate in rates:
+            label = f"{rate:g}%"
+            name = f"{Path(url).name}_err{label[:-1].replace('.', '_')}"
+            out = base / f"err-{label[:-1]}"
+            es.make_copy(url, name)
+            with db.connect(es.copy_url(url, name)) as conn:
+                done = es.inject(conn, rate / 100, args.seed)
+            es.save(done, out / "injected.json")
+            for var, role_url in saved_env.items():  # the agent reads the copy
+                os.environ[var] = es.copy_url(role_url, name)
+            ev.run([c for c in cases if not ev.answered(out, c)], out, model=args.model)
+            with db.connect(es.copy_url(url, name)) as conn:
+                results[label] = {**es.score_rate(conn, cases, out), "injected": len(done)}
+            print(f"{label}: {results[label]['counts']}", flush=True)
+    finally:
+        os.environ.update(saved_env)
+    (base / "summary.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+    es.chart(results, base / "error_spread.png")
+    print(es.report(results))
+    print(f"Saved to {base}")
+
+
+def cmd_judge_check(args: argparse.Namespace) -> None:
+    import json
+
+    from paper_trail import eval_agent as ev
+    from paper_trail.agent import Answer
+    from paper_trail.judge import agreement, judge
+
+    cases = {c["id"]: c for c in ev.load_cases(Path(args.cases))}
+    graded = ev.load_cases(Path(args.graded))
+    print(f"Judging {len(graded)} hand-graded answers again (one cheap call each)")
+    verdicts = []
+    for g in graded:
+        saved = Path("evals/agent/runs") / g["run"] / f"{g['id']}.json"
+        answer = Answer.model_validate(json.loads(saved.read_text(encoding="utf-8"))["answer"])
+        v = judge(cases[g["id"]], answer)
+        verdicts.append(v.passed)
+        mark = "agree" if v.passed == g["passed"] else "DISAGREE"
+        print(f"  {g['id']}: person {g['passed']}, judge {v.passed} ({mark}): {v.reason}")
+    print(f"Agreement: {agreement(graded, verdicts):.0%} on {len(graded)} cases")
+
+
+def cmd_make_cases(args: argparse.Namespace) -> None:
+    from paper_trail.make_cases import make, write
+
+    cases = make(Path(args.folder))
+    write(cases, Path(args.out))
+    print(f"Wrote {len(cases)} cases to {args.out}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -245,8 +325,32 @@ def main(argv: list[str] | None = None) -> None:
     eva.add_argument("--run", required=True, help="run name, e.g. handpicked-sonnet")
     eva.add_argument("--sample", type=int, default=3, help="how many questions; 0 = all")
     eva.add_argument("--model", help="default: settings.AGENT_MODEL")
+    eva.add_argument("--repeat", type=int, default=1, help="ask every question this many times")
+    eva.add_argument(
+        "--judge", action="store_true", help="LLM judge for question-backs and refusals"
+    )
     eva.add_argument("--yes", action="store_true", help="do not ask before running")
     eva.set_defaults(func=cmd_eval_agent)
+
+    spr = commands.add_parser("eval-spread", help="inject extraction errors, re-run the agent eval")
+    spr.add_argument("--cases", default="evals/agent/cases.jsonl")
+    spr.add_argument("--run", required=True, help="run name, e.g. spread-sonnet")
+    spr.add_argument("--rates", default="0,1,5,10", help="percent of numeric fields to corrupt")
+    spr.add_argument("--sample", type=int, default=5, help="how many questions; 0 = all")
+    spr.add_argument("--seed", type=int, default=1)
+    spr.add_argument("--model", help="default: settings.AGENT_MODEL")
+    spr.add_argument("--yes", action="store_true", help="do not ask before running")
+    spr.set_defaults(func=cmd_eval_spread)
+
+    jc = commands.add_parser("judge-check", help="how often the judge agrees with hand grades")
+    jc.add_argument("--cases", default="evals/agent/cases.jsonl")
+    jc.add_argument("--graded", default="evals/agent/judge_graded.jsonl")
+    jc.set_defaults(func=cmd_judge_check)
+
+    mk = commands.add_parser("make-cases", help="write agent eval questions from ground truth")
+    mk.add_argument("--folder", default="data/generated/seed_42")
+    mk.add_argument("--out", default="evals/agent/cases.jsonl")
+    mk.set_defaults(func=cmd_make_cases)
 
     args = parser.parse_args(argv)
     args.func(args)

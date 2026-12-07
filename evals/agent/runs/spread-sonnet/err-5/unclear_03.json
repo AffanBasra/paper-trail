@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" could mean a few things. Which do you want: the highest total invoiced spend, the highest prices for the same items, or the largest single invoice? If you mean a particular period, tell me that too.",
+  "numbers": [],
+  "question_back": "Do you mean highest total invoiced spend, highest prices for the same items, or the largest single invoice (and for which period)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.008460100000000002,
+ "latency_ms": 5625,
+ "queries": []
+}

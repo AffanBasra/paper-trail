@@ -1,0 +1,71 @@
+{
+ "answer": {
+  "answer": "Yes, on two invoices. Both are still in review, so no one has checked them yet.\n- KA-2868: Cooking Oil 5L Tin billed 60, received 43 on GRN-2026-0006. That is 17 more than received.\n- KA-8790: Plastic Bags 1kg billed 86, received 70 on GRN-2026-0055. That is 16 more than received.\nThe other Karakoram invoices (KA-1187, KA-2758, KA-4268) match their GRN quantities. I matched lines by item description because product ids are blank.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.07431360000000001,
+ "latency_ms": 22827,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n_inv, (select count(*) from core.supplier_aliases a where a.supplier_id=s.supplier_id) n_alias from core.suppliers s where s.name ilike '%karakoram%'",
+  "select distinct supplier_name_text, supplier_id from core.invoices where supplier_name_text ilike '%karak%' or supplier_id is null",
+  "with inv as (\n select i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.product_id, il.description, il.qty, il.invoice_line_id\n from core.invoices i join core.invoice_lines il using(invoice_id) where i.supplier_id=6),\ng as (\n select gr.po_id, gl.product_id, sum(gl.qty_received) rec, bool_or(gr.review_status<>'auto_approved') g_rev, string_agg(distinct gr.grn_number, ', ') grns\n from core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number, inv.review_status, inv.po_id, inv.description, inv.qty, g.rec, inv.qty-coalesce(g.rec,0) diff, g.grns, g.g_rev, p.field_id\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id\nleft join trail.field_provenance p on p.target_table='core.invoice_lines' and p.target_row_id=inv.invoice_line_id and p.target_column='qty'\norder by 1",
+  "select i.invoice_id, i.invoice_number, i.po_id, i.po_number_text, i.review_status, i.document_id, (select string_agg(g.grn_number||':'||g.review_status||':'||coalesce(g.po_id::text,'null'),', ') from core.grns g where g.po_id=i.po_id or g.po_number_text=i.po_number_text) grns from core.invoices i where supplier_id=6 order by 2",
+  "select p.field_id, p.target_row_id, p.target_column, p.extracted_value, p.document_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id in (select invoice_line_id from core.invoice_lines il join core.invoices i using(invoice_id) where i.invoice_number='KA-2758') and p.target_column='qty' order by 2",
+  "select g.grn_number, gl.grn_line_id, gl.product_id, gl.description, gl.qty_received, p.field_id from core.grns g join core.grn_lines gl using(grn_id) left join trail.field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received' where g.po_id in (6,18,38,40,55) order by 1, gl.line_no",
+  "select il.invoice_line_id, i.invoice_number, il.product_id, il.description from core.invoice_lines il join core.invoices i using(invoice_id) where i.supplier_id=6 order by 2,1",
+  "select i.invoice_number, i.review_status, il.description, il.qty, gl.qty_received, il.qty-gl.qty_received diff, g.grn_number, pi.field_id inv_f, pg.field_id grn_f\nfrom core.invoices i join core.invoice_lines il using(invoice_id) join core.grns g on g.po_id=i.po_id join core.grn_lines gl on gl.grn_id=g.grn_id and gl.description=il.description\njoin trail.field_provenance pi on pi.target_table='core.invoice_lines' and pi.target_row_id=il.invoice_line_id and pi.target_column='qty'\njoin trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received'\nwhere i.supplier_id=6 and il.qty>gl.qty_received order by 1"
+ ]
+}

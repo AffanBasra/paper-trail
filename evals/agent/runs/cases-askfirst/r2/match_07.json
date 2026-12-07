@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. IQ-1794 billed 98 of Safety Matches x 100, but GRN-2026-0052 shows only 87 received, so we were billed for 11 more than we received. IQ-1794 is still in review, so no one has checked it yet. The GRN is auto-approved. The Black Tea 950g and Juice 1L x 12 lines on IQ-1794 match what we received. IQ-2196 and IQ-5728 match their GRNs on every line. IQ-5728 appears twice, once auto-approved and once in review, with the same quantities.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.056366700000000006,
+ "latency_ms": 17250,
+ "queries": [
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,il.qty,il.invoice_line_id from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id where s.name ilike '%Iqbal Distribution%'),\ng as (select gr.po_id,gl.product_id,sum(gl.qty_received) q, string_agg(distinct gr.grn_number,', ') grns, string_agg(distinct gr.review_status,',') grs from core.grns gr join core.grn_lines gl on gl.grn_id=gr.grn_id group by 1,2)\nselect inv.invoice_number,inv.review_status,inv.description,inv.qty,g.q,g.grns,g.grs,inv.invoice_line_id from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1",
+  "select i.invoice_id,i.invoice_number,i.po_id,i.po_number_text,i.review_status,i.supplier_name_text,(select string_agg(g.grn_number||':'||coalesce(g.po_id::text,'null')||':'||g.po_number_text||':'||g.review_status,'; ') from core.grns g where g.po_number_text=i.po_number_text or g.po_id=i.po_id) grns from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%Iqbal Distribution%'",
+  "select i.invoice_id,i.invoice_number,i.review_status,il.description,il.qty,gl.description gd,gl.qty_received,g.grn_number,il.qty-gl.qty_received diff, pi.field_id qty_fid, pg.field_id grn_fid from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id join core.grns g on g.po_id=i.po_id left join core.grn_lines gl on gl.grn_id=g.grn_id and lower(trim(gl.description))=lower(trim(il.description)) left join trail.field_provenance pi on pi.target_table='core.invoice_lines' and pi.target_row_id=il.invoice_line_id and pi.target_column='qty' left join trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received' where s.name ilike '%Iqbal Distribution%' order by 2,4"
+ ]
+}

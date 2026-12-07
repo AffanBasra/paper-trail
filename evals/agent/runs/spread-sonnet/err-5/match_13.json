@@ -1,0 +1,61 @@
+{
+ "answer": {
+  "answer": "Yes, one Khyber Matches invoice: KH-1310. Its printed total is Rs 1,011,684.78. The value excluding tax, plus sales tax, minus the discount, comes to Rs 1,010,784.78. That leaves Rs 900.00 unexplained. KH-1310 is in the system twice, and both records show the same figures. Neither has been checked by a person yet (both are in_review).\n\nKH-4531 looked off by a few paisas at first. The extracted discount was 500.06, but the printed discount reads Rs 500.00, so that was an extraction error. With the printed discount, its total adds up.\n\nKH-4711 and KH-2795 add up.",
+  "numbers": [
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314,
+     3360
+    ]
+   },
+   {
+    "text": "Rs 1,010,784.78",
+    "value": 1010784.78,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     3357,
+     3358,
+     3359
+    ]
+   },
+   {
+    "text": "Rs 900.00",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2314,
+     2311,
+     2312,
+     2313,
+     3360,
+     3357,
+     3358,
+     3359
+    ]
+   },
+   {
+    "text": "Rs 500.00",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     1510
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0466758,
+ "latency_ms": 17796,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax v, i.sales_tax st, i.further_tax ft, i.extra_tax et, i.st_withheld w, i.fed, i.discount d, i.total, i.value_excl_tax+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) calc from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%khyber%' or i.supplier_name_text ilike '%khyber%' order by 1",
+  "select target_row_id, target_column, field_id, extracted_value, source_text from trail.field_provenance where target_table='core.invoices' and target_row_id in (3,33,72) and target_column in ('total','invoice_number','discount') order by 1,2",
+  "select target_row_id, target_column, field_id, source_text from trail.field_provenance where target_table='core.invoices' and target_row_id in (33,72) and target_column in ('value_excl_tax','sales_tax') order by 1,2"
+ ]
+}

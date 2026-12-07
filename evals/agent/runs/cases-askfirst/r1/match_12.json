@@ -1,0 +1,48 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Karakoram Rice Mills invoice KA-1187 prints a total of Rs 79,901.04. Its value excluding tax (Rs 67,628.00) plus sales tax (Rs 12,173.04) adds up to Rs 79,801.04. This invoice is still in review, so a person hasn't checked it yet. The other Karakoram invoices add up correctly: KA-2868, KA-4268, KA-2758 (two records), and KA-8790. I only checked the header-level amounts, not the line items.",
+  "numbers": [
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 67,628.00",
+    "value": 67628.0,
+    "kind": "value",
+    "field_ids": [
+     2506
+    ]
+   },
+   {
+    "text": "Rs 12,173.04",
+    "value": 12173.04,
+    "kind": "value",
+    "field_ids": [
+     2507
+    ]
+   },
+   {
+    "text": "Rs 79,801.04",
+    "value": 79801.04,
+    "kind": "sum",
+    "field_ids": [
+     2506,
+     2507
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0371578,
+ "latency_ms": 13328,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total,\n coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc,\n (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total') as fid\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%karakoram%' order by 1",
+  "select field_id, target_column, extracted_value, source_text from trail.field_provenance where target_table='core.invoices' and target_row_id=40 and target_column in ('total','value_excl_tax','sales_tax')"
+ ]
+}

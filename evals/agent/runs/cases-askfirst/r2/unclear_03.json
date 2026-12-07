@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" can be read several ways.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier we have spent the most with in total (invoice totals), the one with the highest unit prices for the same items, or the largest single invoice? And for which period?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.006270499999999999,
+ "latency_ms": 4969,
+ "queries": [],
+ "judge": {
+  "reason": "The assistant does not pick a reading; it lists the plausible interpretations (total spend, unit prices, largest single invoice) and asks which one and which period is meant, which is exactly the clarifying behavior the criterion requires.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

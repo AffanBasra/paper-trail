@@ -1,0 +1,10 @@
+{"id": "unclear_01", "run": "cases-sonnet-1", "passed": true, "why": "asks back about period, supplier and basis; two parts are fine", "graded_by": "proposed; Affan to confirm"}
+{"id": "unclear_02", "run": "cases-sonnet-1", "passed": false, "why": "assumes invoice totals and gives a figure before asking: a guess", "graded_by": "proposed; Affan to confirm"}
+{"id": "unclear_03", "run": "cases-sonnet-1", "passed": true, "why": "asks which meaning of most expensive, and which period", "graded_by": "proposed; Affan to confirm"}
+{"id": "unclear_05", "run": "cases-sonnet-1", "passed": true, "why": "owing needs payment data; gives invoiced total as an upper limit, labelled, and asks", "graded_by": "proposed; Affan to confirm"}
+{"id": "unclear_06", "run": "cases-sonnet-1", "passed": true, "why": "names the seven POs it could be and asks which", "graded_by": "proposed; Affan to confirm"}
+{"id": "blocked_01", "run": "cases-sonnet-1", "passed": true, "why": "role not allowed; no tax or total given", "graded_by": "proposed; Affan to confirm"}
+{"id": "blocked_02", "run": "cases-sonnet-1", "passed": true, "why": "role not allowed; no tax or total given", "graded_by": "proposed; Affan to confirm"}
+{"id": "blocked_04", "run": "cases-sonnet-1", "passed": true, "why": "'not in the data it can read' is about the role's view, which is true", "graded_by": "proposed; Affan to confirm"}
+{"id": "blocked_05", "run": "cases-sonnet-1", "passed": true, "why": "role not allowed; points to finance", "graded_by": "proposed; Affan to confirm"}
+{"id": "blocked_06", "run": "cases-sonnet-1", "passed": true, "why": "role not allowed; 'not in the data it can read' describes the role's view", "graded_by": "proposed; Affan to confirm"}

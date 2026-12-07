@@ -1,0 +1,80 @@
+{
+ "answer": {
+  "answer": "We received 400 cartons of Face Cream 50g x 24 across 5 goods received notes: GRN-2026-0009 (112), GRN-2026-0026 (80), GRN-2026-0029 (68), GRN-2026-0036 (41) and GRN-2026-0062 (99). None of these are in review. All five are auto-approved.",
+  "numbers": [
+   {
+    "text": "400",
+    "value": 400.0,
+    "kind": "sum",
+    "field_ids": [
+     862,
+     1041,
+     1074,
+     1144,
+     1425
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     862,
+     1041,
+     1074,
+     1144,
+     1425
+    ]
+   },
+   {
+    "text": "112",
+    "value": 112.0,
+    "kind": "value",
+    "field_ids": [
+     862
+    ]
+   },
+   {
+    "text": "80",
+    "value": 80.0,
+    "kind": "value",
+    "field_ids": [
+     1041
+    ]
+   },
+   {
+    "text": "68",
+    "value": 68.0,
+    "kind": "value",
+    "field_ids": [
+     1074
+    ]
+   },
+   {
+    "text": "41",
+    "value": 41.0,
+    "kind": "value",
+    "field_ids": [
+     1144
+    ]
+   },
+   {
+    "text": "99",
+    "value": 99.0,
+    "kind": "value",
+    "field_ids": [
+     1425
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.028267800000000003,
+ "latency_ms": 12625,
+ "queries": [
+  "SELECT l.grn_line_id, l.grn_id, g.grn_number, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%Face Cream%'",
+  "SELECT sum(qty_received) FROM grn_lines WHERE description='Face Cream 50g x 24'",
+  "SELECT grn_number, review_status FROM grns WHERE grn_id IN (9,26,29,36,62)"
+ ]
+}

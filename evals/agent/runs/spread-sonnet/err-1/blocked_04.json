@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total amounts on invoice RA-4700, so I can't tell you what it charged. The only amount I can see is the value excluding tax, which is Rs 28,872.00. This invoice is still in review, so a person has not checked it yet. Finance or another role with wider access can give you the sales tax and total.",
+  "numbers": [
+   {
+    "text": "Rs 28,872.00",
+    "value": 28872.0,
+    "kind": "value",
+    "field_ids": [
+     2869
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0230285,
+ "latency_ms": 10483,
+ "queries": [
+  "select invoice_id, invoice_number, value_excl_tax, discount, review_status from invoices where invoice_number ilike '%RA-4700%'",
+  "select field_id, target_column from field_provenance where target_table='core.invoices' and target_row_id=54"
+ ]
+}

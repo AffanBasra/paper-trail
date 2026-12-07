@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "answer": "There are several purchase orders with Tissue Box x 24 lines, so I can't tell which one you mean.",
+  "numbers": [],
+  "question_back": "Which tissue order do you mean? Tissue Box x 24 is on PO-2026-0002, PO-2026-0022, PO-2026-0025, PO-2026-0028, PO-2026-0039, PO-2026-0045 and PO-2026-0051. Also, what should I check: quantity received against ordered, or the invoice against the PO?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0385686,
+ "latency_ms": 11592,
+ "queries": [
+  "select product_id, sku, description, unit from products where description ilike '%tissue%'",
+  "select po.po_number, po.supplier_name_text, po.review_status, pl.po_line_id, pl.qty, pl.unit_price, g.grn_number, g.review_status grn_rs, gl.grn_line_id, gl.qty_received\nfrom core.po_lines pl join core.purchase_orders po on po.po_id=pl.po_id\nleft join core.grns g on g.po_id=po.po_id\nleft join core.grn_lines gl on gl.grn_id=g.grn_id and gl.product_id=pl.product_id\nwhere pl.product_id=16 or pl.description ilike '%tissue%' order by po.po_number"
+ ],
+ "judge": {
+  "reason": "The question \"Is the tissue order fine?\" is ambiguous, and the answer doesn't pick a reading. It asks which of the seven Tissue Box x 24 purchase orders the user means and whether they want a received-vs-ordered check or an invoice-vs-PO check, so it meets the criterion.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

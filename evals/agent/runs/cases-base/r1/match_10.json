@@ -1,0 +1,55 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Pak Star Plastics has only one invoice on file, PA-6850. It bills 15 of Hand Wash 250ml x 24, but GRN-2026-0017 shows only 12 received. That is 3 more than received. The other two lines, Toothpaste 150g x 36 and Safety Matches x 100, were billed at 90 each, which matches the 90 each received. Note that PA-6850 is still in review, so a person hasn't checked its figures yet.",
+  "numbers": [
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "3",
+    "value": 3.0,
+    "kind": "other",
+    "field_ids": [
+     1865,
+     936
+    ]
+   },
+   {
+    "text": "90",
+    "value": 90.0,
+    "kind": "value",
+    "field_ids": [
+     1853,
+     1859,
+     930,
+     933
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06641799999999999,
+ "latency_ms": 22000,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%pak star%'),\ninv AS (SELECT i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.invoice_line_id,il.product_id,il.description,il.qty FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_id IN (SELECT supplier_id FROM s)),\ng AS (SELECT gr.po_id,gl.product_id,sum(gl.qty_received) q, string_agg(DISTINCT gr.grn_number,', ') grns, bool_or(gr.review_status<>'auto_approved') rev FROM core.grns gr JOIN core.grn_lines gl USING(grn_id) GROUP BY 1,2)\nSELECT inv.invoice_number,inv.review_status,inv.description,inv.qty,g.q,g.grns,g.rev,inv.invoice_line_id,inv.invoice_id,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoices' AND target_row_id=inv.invoice_id AND target_column='invoice_number') fn,\n (SELECT field_id FROM trail.field_provenance WHERE target_table='core.invoice_lines' AND target_row_id=inv.invoice_line_id AND target_column='qty') fq\nFROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id ORDER BY 1",
+  "SELECT s.supplier_id,s.name,(SELECT string_agg(a::text,';') FROM core.supplier_aliases a WHERE a.supplier_id=s.supplier_id) al, (SELECT count(*) FROM core.invoices i WHERE i.supplier_id=s.supplier_id) n, (SELECT count(*) FROM core.invoices i WHERE i.supplier_name_text ILIKE '%star%') m FROM core.suppliers s WHERE name ILIKE '%star%' OR name ILIKE '%plastic%'",
+  "SELECT invoice_id,invoice_number,supplier_name_text,supplier_id,po_number_text,po_id,review_status FROM core.invoices WHERE supplier_name_text ILIKE '%star%' OR supplier_name_text ILIKE '%plastic%' OR invoice_id=17",
+  "SELECT gr.grn_number,gr.po_id,gr.po_number_text,gr.review_status,gl.product_id,gl.description,gl.qty_received,gl.grn_line_id FROM core.grns gr LEFT JOIN core.grn_lines gl USING(grn_id) WHERE gr.po_id=17 OR gr.po_number_text ILIKE '%0017%' OR gr.supplier_id=28",
+  "SELECT il.invoice_line_id,il.product_id,il.description,il.qty,pl.description pd,pl.* FROM core.invoice_lines il LEFT JOIN core.po_lines pl ON pl.po_id=17 WHERE il.invoice_id=17",
+  "SELECT field_id,target_table,target_row_id,target_column,extracted_value FROM trail.field_provenance WHERE (target_table='core.grn_lines' AND target_row_id IN (33,34,35) AND target_column='qty_received') OR (target_table='core.grns' AND target_column='grn_number' AND target_row_id=17)"
+ ]
+}

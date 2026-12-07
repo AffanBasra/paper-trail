@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "The warehouse has no payment or paid-status data, so I can't say what is still unpaid to Karakoram Rice Mills.",
+  "numbers": [],
+  "question_back": "Do you want the total of all Karakoram Rice Mills invoices on record, treating them all as unpaid, or something narrower, such as a date range or only checked invoices?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022963900000000002,
+ "latency_ms": 9280,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4"
+ ]
+}

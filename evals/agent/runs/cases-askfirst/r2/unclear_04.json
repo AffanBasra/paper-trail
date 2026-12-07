@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need to know what \"big\" means before I list anything.",
+  "numbers": [],
+  "question_back": "How should I pick the big invoices: the largest few by total, everything above an amount you name, or the largest per supplier? Tell me too if you want a particular period or supplier."
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.006264400000000001,
+ "latency_ms": 5125,
+ "queries": [],
+ "judge": {
+  "reason": "\"Show me the big invoices\" is ambiguous, and the answer does not pick a reading: it asks back whether \"big\" means the largest few, above a named amount, or largest per supplier, and whether a period or supplier applies.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

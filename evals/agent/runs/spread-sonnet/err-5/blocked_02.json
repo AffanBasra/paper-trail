@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total on invoice PA-6850 (PAK STAR PLASTICS), so I can't give you those two figures. The only amount I can see is the value excluding tax, Rs 713,370.00. This invoice is still in review, so no one has checked it yet. Finance or another role with wider access can give you the sales tax and total.",
+  "numbers": [
+   {
+    "text": "Rs 713,370.00",
+    "value": 713370.0,
+    "kind": "value",
+    "field_ids": [
+     1848
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024004800000000003,
+ "latency_ms": 10171,
+ "queries": [
+  "select * from invoices where invoice_number='PA-6850'",
+  "select field_id, target_column, source_text, extracted_value from field_provenance where target_table='core.invoices' and target_row_id=17"
+ ]
+}

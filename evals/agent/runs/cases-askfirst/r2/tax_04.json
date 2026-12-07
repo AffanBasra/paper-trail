@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "answer": "Yes, for one invoice. Zaitoon Edible Oils' invoice ZA-6781 shows sales tax of Rs 171,810 and no seller STRN. It is still in review, so a person hasn't checked it yet.\n\nZaitoon's other invoice, ZA-7499, also has no STRN. It shows no sales tax (Rs 0), so no tax was charged on it.\n\nThe supplier record for Zaitoon has no STRN on file either.",
+  "numbers": [
+   {
+    "text": "Rs 171,810",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2950
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0273934,
+ "latency_ms": 11110,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, s.strn, (SELECT p.field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') inv_f, (SELECT p.field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax') tax_f FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id WHERE (s.name ILIKE '%zaitoon%' OR i.supplier_name_text ILIKE '%zaitoon%') ORDER BY i.invoice_number"
+ ]
+}

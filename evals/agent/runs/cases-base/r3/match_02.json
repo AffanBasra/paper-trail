@@ -1,0 +1,39 @@
+{
+ "answer": {
+  "answer": "Yes, but only one invoice. Khyber Matches invoice KH-4711 charged Rs 2,546.93 for Wheat Flour 20kg. The purchase order price was Rs 2,331, so the invoice is 9.26% higher. The other Khyber Matches invoices (KH-1310, KH-2795 and KH-4531) match their PO prices exactly. KH-4711 is still in review, so nobody has checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 2,546.93",
+    "value": 2546.93,
+    "kind": "value",
+    "field_ids": [
+     1737
+    ]
+   },
+   {
+    "text": "Rs 2,331",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     133
+    ]
+   },
+   {
+    "text": "9.26%",
+    "value": 9.26,
+    "kind": "other",
+    "field_ids": [
+     1737,
+     133
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0399847,
+ "latency_ms": 13016,
+ "queries": [
+  "SELECT s.name, i.invoice_number, i.review_status, il.description, il.unit_price AS inv_price, pl.unit_price AS po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) AS pct, p1.field_id AS inv_fid, p2.field_id AS po_fid, p3.field_id AS num_fid\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND (pl.product_id=il.product_id AND il.product_id IS NOT NULL OR pl.description=il.description)\nLEFT JOIN trail.field_provenance p1 ON p1.target_table='core.invoice_lines' AND p1.target_row_id=il.invoice_line_id AND p1.target_column='unit_price'\nLEFT JOIN trail.field_provenance p2 ON p2.target_table='core.po_lines' AND p2.target_row_id=pl.po_line_id AND p2.target_column='unit_price'\nLEFT JOIN trail.field_provenance p3 ON p3.target_table='core.invoices' AND p3.target_row_id=i.invoice_id AND p3.target_column='invoice_number'\nWHERE s.name ILIKE '%khyber%'\nORDER BY i.invoice_number"
+ ]
+}

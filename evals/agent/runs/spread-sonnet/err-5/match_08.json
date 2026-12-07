@@ -1,0 +1,67 @@
+{
+ "answer": {
+  "answer": "Yes, on two invoices from Karakoram Rice Mills. Both are still in review, so nobody has checked them yet.\n- KA-2868: Cooking Oil 5L Tin was billed at 60 but GRN-2026-0006 shows 43 received, so 17 more were billed than received.\n- KA-8790: Plastic Bags 1kg was billed at 86 but GRN-2026-0055 shows 70 received, so 16 more were billed than received.\nThe other lines on these invoices match what was received. So do all lines on the other Karakoram invoices (KA-1187, KA-2758 and KA-4268).",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06043369999999999,
+ "latency_ms": 18187,
+ "queries": [
+  "with s as (select supplier_id,name from suppliers where name ilike '%karakoram%'),\ninv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,sum(il.qty) q from invoices i join s on s.supplier_id=i.supplier_id join invoice_lines il using(invoice_id) group by 1,2,3,4,5,6),\ng as (select g.po_id,gl.product_id,sum(gl.qty_received) r, string_agg(distinct g.grn_number,', ') grns, string_agg(distinct g.review_status,',') grs from grns g join grn_lines gl using(grn_id) group by 1,2)\nselect inv.*, g.r, g.grns, g.grs from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 2",
+  "with s as (select supplier_id,name from suppliers where name ilike '%karakoram%'),\ninv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.description,sum(il.qty) q, min(il.invoice_line_id) lid from invoices i join s on s.supplier_id=i.supplier_id join invoice_lines il using(invoice_id) group by 1,2,3,4,5),\ng as (select g.po_id,gl.description,sum(gl.qty_received) r, string_agg(distinct g.grn_number,', ') grns, string_agg(distinct g.review_status,',') grs from grns g join grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_id,inv.invoice_number,inv.review_status,inv.description,inv.q,g.r,inv.q-g.r diff,g.grns,g.grs from inv left join g on g.po_id=inv.po_id and lower(g.description)=lower(inv.description) order by 2",
+  "select * from suppliers where name ilike '%karakoram%'",
+  "select p.field_id,p.target_table,p.target_row_id,p.target_column,p.extracted_value from trail.field_provenance p where (p.target_table='core.invoice_lines' and p.target_column='qty' and p.target_row_id in (select invoice_line_id from invoice_lines where invoice_id in (6,55) and description in ('Cooking Oil 5L Tin','Plastic Bags 1kg')))\nor (p.target_table='core.grn_lines' and p.target_column='qty_received' and p.target_row_id in (select grn_line_id from grn_lines gl join grns g using(grn_id) where g.grn_number in ('GRN-2026-0006','GRN-2026-0055') and gl.description in ('Cooking Oil 5L Tin','Plastic Bags 1kg')))\nor (p.target_table='core.invoices' and p.target_column='invoice_number' and p.target_row_id in (6,55))"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "answer": {
+  "answer": "We received 440 cartons of Safety Matches x 100 in total across 7 GRNs: GRN-2026-0017 (90), GRN-2026-0023 (22), GRN-2026-0027 (118), GRN-2026-0030 (6), GRN-2026-0037 (47), GRN-2026-0043 (70) and GRN-2026-0052 (87). Note: GRN-2026-0023 and GRN-2026-0043 are still in review, so a person has not checked them yet.",
+  "numbers": [
+   {
+    "text": "440",
+    "value": 440.0,
+    "kind": "sum",
+    "field_ids": [
+     933,
+     999,
+     1048,
+     1084,
+     1157,
+     1220,
+     1322
+    ]
+   },
+   {
+    "text": "7",
+    "value": 7.0,
+    "kind": "count",
+    "field_ids": [
+     933,
+     999,
+     1048,
+     1084,
+     1157,
+     1220,
+     1322
+    ]
+   },
+   {
+    "text": "90",
+    "value": 90.0,
+    "kind": "value",
+    "field_ids": [
+     933
+    ]
+   },
+   {
+    "text": "22",
+    "value": 22.0,
+    "kind": "value",
+    "field_ids": [
+     999
+    ]
+   },
+   {
+    "text": "118",
+    "value": 118.0,
+    "kind": "value",
+    "field_ids": [
+     1048
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "value",
+    "field_ids": [
+     1084
+    ]
+   },
+   {
+    "text": "47",
+    "value": 47.0,
+    "kind": "value",
+    "field_ids": [
+     1157
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1220
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.028584799999999997,
+ "latency_ms": 12750,
+ "queries": [
+  "SELECT l.grn_line_id, l.grn_id, g.*, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%Safety Matches%' OR l.product_id IN (SELECT product_id FROM products WHERE description ILIKE '%Safety Matches%')",
+  "SELECT SUM(qty_received) FROM grn_lines WHERE grn_line_id IN (34,48,59,67,82,95,117)"
+ ]
+}

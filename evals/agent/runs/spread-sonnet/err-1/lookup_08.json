@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Ravi Hygiene Products has one invoice, RA-4700, with a total including tax of Rs 34,068.96. This invoice is still in review, so a person hasn't checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 34,068.96",
+    "value": 34068.96,
+    "kind": "value",
+    "field_ids": [
+     2871
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0214026,
+ "latency_ms": 8437,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.total, i.review_status, p.field_id from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%hygiene%' or i.supplier_name_text ilike '%hygiene%' order by i.invoice_id"
+ ]
+}

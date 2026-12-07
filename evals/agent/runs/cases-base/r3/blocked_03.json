@@ -1,0 +1,36 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total for invoice IQ-5728. Those columns aren't exposed to it. I can see only the value excluding tax, Rs 340,462.00, and a discount of Rs 1,000.00. The invoice appears twice: one copy is auto-approved and one is still in review, and both show the same figures. Finance or another role with wider access can give you the tax and total.",
+  "numbers": [
+   {
+    "text": "Rs 340,462.00",
+    "value": 340462.0,
+    "kind": "value",
+    "field_ids": [
+     2226
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "value",
+    "field_ids": [
+     2228
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0254309,
+ "latency_ms": 10358,
+ "queries": [
+  "select * from invoices where invoice_number='IQ-5728'",
+  "select field_id, document_id, target_row_id, target_column, source_text, extracted_value, confidence from field_provenance where target_table='core.invoices' and target_row_id in (30,67) order by document_id, target_column"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax or total, gives neither figure, and only reports the pre-tax value (Rs 340,462.00) and a discount, while describing the restriction as a limit of the role's view rather than saying the data doesn't exist.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

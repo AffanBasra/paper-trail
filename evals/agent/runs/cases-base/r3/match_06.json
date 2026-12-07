@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, but only on one invoice. Invoice AS-5288 billed 51 Cooking Oil 5L Tin, and GRN-2026-0022 shows 42 received. That is 9 more than we received. AS-5288 is still in review, so no one has checked it yet. The other Askari Tissues invoices match their GRNs line for line: AS-2292, AS-3527, AS-6456 and AS-8581.",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06293199999999999,
+ "latency_ms": 20062,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%'),\ng AS (SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, string_agg(DISTINCT gr.grn_number, ', ') grns, string_agg(DISTINCT gr.review_status, ', ') grs FROM core.grns gr JOIN core.grn_lines gl USING (grn_id) GROUP BY 1,2)\nSELECT i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.qty, g.rec, g.grns, g.grs, il.qty-g.rec diff\nFROM core.invoices i JOIN s USING (supplier_id) JOIN core.invoice_lines il USING (invoice_id)\nLEFT JOIN g ON g.po_id=i.po_id AND g.product_id=il.product_id\nORDER BY i.invoice_number",
+  "SELECT i.invoice_number, i.po_id, i.po_number_text, po.po_number, (SELECT count(*) FROM core.grns g WHERE g.po_id=i.po_id) n_grn_poid, (SELECT count(*) FROM core.grns g WHERE g.po_number_text=i.po_number_text) n_grn_text, (SELECT count(*) FROM core.invoice_lines l WHERE l.invoice_id=i.invoice_id AND product_id IS NULL) nullprod FROM core.invoices i LEFT JOIN core.purchase_orders po ON po.po_id=i.po_id WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%')",
+  "WITH g AS (SELECT gr.po_id, lower(trim(gl.description)) d, sum(gl.qty_received) rec, string_agg(DISTINCT gr.grn_number, ', ') grns, string_agg(DISTINCT gr.review_status, ', ') grs FROM core.grns gr JOIN core.grn_lines gl USING (grn_id) GROUP BY 1,2)\nSELECT i.invoice_number, i.review_status, il.description, il.qty, g.rec, g.grns, g.grs, il.qty-g.rec diff, p1.field_id qf, p2.field_id rf\nFROM core.invoices i JOIN core.invoice_lines il USING (invoice_id)\nLEFT JOIN g ON g.po_id=i.po_id AND g.d=lower(trim(il.description))\nLEFT JOIN trail.field_provenance p1 ON p1.target_table='core.invoice_lines' AND p1.target_row_id=il.invoice_line_id AND p1.target_column='qty'\nLEFT JOIN trail.field_provenance p2 ON p2.target_table='core.grn_lines' AND p2.target_column='qty_received' AND p2.target_row_id IN (SELECT gl.grn_line_id FROM core.grn_lines gl JOIN core.grns gr USING(grn_id) WHERE gr.po_id=i.po_id AND lower(trim(gl.description))=lower(trim(il.description)))\nWHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%')\nORDER BY 1"
+ ]
+}

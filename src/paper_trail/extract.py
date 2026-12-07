@@ -48,13 +48,15 @@ class Reply:
     output_tokens: int
 
 
-def ask_anthropic(model: str, page_text: str, schema: type[BaseModel]) -> Reply:
+def ask_anthropic(
+    model: str, page_text: str, schema: type[BaseModel], system: str = SYSTEM
+) -> Reply:
     import anthropic
 
     response = anthropic.Anthropic().messages.parse(
         model=model,
         max_tokens=16000,
-        system=SYSTEM,
+        system=system,
         messages=[{"role": "user", "content": page_text}],
         output_format=schema,
     )
@@ -64,7 +66,9 @@ def ask_anthropic(model: str, page_text: str, schema: type[BaseModel]) -> Reply:
     return Reply(response.parsed_output, usage.input_tokens, usage.output_tokens)
 
 
-def ask_openai_compatible(model: str, page_text: str, schema: type[BaseModel]) -> Reply:
+def ask_openai_compatible(
+    model: str, page_text: str, schema: type[BaseModel], system: str = SYSTEM
+) -> Reply:
     """OpenAI, or any server with the same API (Ollama, vLLM, Gemini's compat endpoint).
 
     Set OPENAI_BASE_URL to point at a non-OpenAI server.
@@ -73,7 +77,7 @@ def ask_openai_compatible(model: str, page_text: str, schema: type[BaseModel]) -
 
     response = openai.OpenAI().chat.completions.create(
         model=model,
-        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": page_text}],
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": page_text}],
         response_format={
             "type": "json_schema",
             "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()},
@@ -105,7 +109,9 @@ def claude_executable() -> str:
     return found
 
 
-def ask_claude_cli(model: str, page_text: str, schema: type[BaseModel]) -> Reply:
+def ask_claude_cli(
+    model: str, page_text: str, schema: type[BaseModel], system: str = SYSTEM
+) -> Reply:
     """Claude through the Claude Code command line (`claude -p`), using its own login.
 
     For local testing on a Claude Pro/Max subscription without an API key: calls use
@@ -117,7 +123,7 @@ def ask_claude_cli(model: str, page_text: str, schema: type[BaseModel]) -> Reply
         claude, "-p", "--model", model, "--output-format", "json",
         "--tools", "", "--strict-mcp-config", "--setting-sources", "",
         "--disable-slash-commands", "--no-session-persistence",
-        "--system-prompt", SYSTEM, "--json-schema", json.dumps(schema.model_json_schema()),
+        "--system-prompt", system, "--json-schema", json.dumps(schema.model_json_schema()),
     ]  # fmt: skip
     with tempfile.TemporaryDirectory() as empty:  # an empty folder: no CLAUDE.md is read
         done = subprocess.run(

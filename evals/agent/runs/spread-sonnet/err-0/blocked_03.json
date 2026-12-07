@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax or the total for invoice IQ-5728. The procurement role isn't allowed to see those fields. Other roles may be able to. The invoice's value excluding tax is Rs 340,462.00, and its discount is Rs 1,000.00. IQ-5728 appears twice in the warehouse. One record is auto-approved. The other is still in review, so a person hasn't checked it yet. Both show the same figures.",
+  "numbers": [
+   {
+    "text": "Rs 340,462.00",
+    "value": 340462.0,
+    "kind": "value",
+    "field_ids": [
+     2226
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "value",
+    "field_ids": [
+     2228
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025607699999999997,
+ "latency_ms": 10922,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.value_excl_tax, i.review_status, p.field_id, p.target_column, p.source_text, p.extracted_value from invoices i left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='IQ-5728'"
+ ]
+}

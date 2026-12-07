@@ -1,0 +1,51 @@
+{
+ "answer": {
+  "answer": "Yes. Two Taj Spices invoices have a printed total that doesn't equal value excl. tax plus sales tax (no other taxes or discounts are recorded on them). Both are still \"in review\", so no person has checked them yet.\n- TA-9755: total is Rs 506,998.5, which is Rs 100 more than the parts add up to.\n- TA-9782: total is Rs 635,491.9, which is Rs 1,000 more than the parts add up to.",
+  "numbers": [
+   {
+    "text": "Rs 506,998.5",
+    "value": 506998.5,
+    "kind": "value",
+    "field_ids": [
+     3115
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     3113,
+     3114,
+     3115
+    ]
+   },
+   {
+    "text": "Rs 635,491.9",
+    "value": 635491.9,
+    "kind": "value",
+    "field_ids": [
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,000",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.035,
+ "latency_ms": 12890,
+ "queries": [
+  "select i.invoice_id,i.invoice_number,i.review_status,i.supplier_name_text,s.name,i.value_excl_tax,i.sales_tax,i.further_tax,i.extra_tax,i.st_withheld,i.fed,i.discount,i.total,\ncoalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc\nfrom core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id\nwhere s.name ilike '%taj%' or i.supplier_name_text ilike '%taj%' order by 2",
+  "select i.invoice_number, p.target_column, p.field_id, i.total - (i.value_excl_tax+i.sales_tax) as diff\nfrom core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('total','value_excl_tax','sales_tax','invoice_number')\nwhere i.invoice_id in (63,16) order by 1,2"
+ ]
+}

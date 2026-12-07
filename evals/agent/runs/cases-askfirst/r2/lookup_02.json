@@ -1,0 +1,47 @@
+{
+ "answer": {
+  "answer": "The five Askari Tissues invoices total Rs 2,498,611.16 including tax. The invoices are AS-8581, AS-5288, AS-2292, AS-6456 and AS-3527. AS-5288 is still in review, so a person hasn't checked it yet. That invoice accounts for Rs 640,891.04 of the total.",
+  "numbers": [
+   {
+    "text": "Rs 2,498,611.16",
+    "value": 2498611.16,
+    "kind": "sum",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "five",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "Rs 640,891.04",
+    "value": 640891.04,
+    "kind": "value",
+    "field_ids": [
+     1992
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.026166799999999997,
+ "latency_ms": 10312,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.total, i.review_status, p.field_id from invoices i left join suppliers s on s.supplier_id=i.supplier_id left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%askari%' or i.supplier_name_text ilike '%askari%' order by i.invoice_id",
+  "select sum(total) from invoices where supplier_id=29"
+ ]
+}

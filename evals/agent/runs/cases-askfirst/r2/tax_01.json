@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Barkat General Store invoice BA-8354 shows sales tax of Rs 42,475.68 and has no seller STRN. That invoice is still in review, so a person hasn't checked it yet. Barkat's two other invoices, both numbered BA-2295, also show no STRN, but their sales tax is Rs 0, so no tax was charged on them. One of those two is also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2711,
+     3162
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.026262099999999997,
+ "latency_ms": 10921,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, p.field_id AS tax_field, q.field_id AS num_field FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' LEFT JOIN trail.field_provenance q ON q.target_table='core.invoices' AND q.target_row_id=i.invoice_id AND q.target_column='invoice_number' WHERE (s.name ILIKE '%barkat%' OR i.supplier_name_text ILIKE '%barkat%') ORDER BY i.invoice_id"
+ ]
+}

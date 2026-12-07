@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice only. KH-2795 billed 25 units of Glucose Biscuits x 48, but GRN-2026-0032 shows 20 received, so we were billed 5 units too many. KH-2795 is still in review, so no one has checked it yet. The other Khyber Matches invoices (KH-1310, KH-4531, KH-4711) match what we received line by line, and so does the Wheat Flour 20kg line on KH-2795. KH-1310 appears twice in the data, and both records are still in review.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "other",
+    "field_ids": [
+     2299,
+     1110
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0627789,
+ "latency_ms": 20516,
+ "queries": [
+  "with inv as (\n select i.invoice_id,i.invoice_number,i.po_id,i.review_status, l.invoice_line_id,l.product_id,l.description,l.qty\n from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id and s.name ilike '%khyber%'\n join core.invoice_lines l on l.invoice_id=i.invoice_id),\ng as (select gr.po_id, gl.product_id, sum(gl.qty_received) rec, string_agg(distinct gr.grn_number,', ') grns, bool_or(gr.review_status<>'auto_approved') grn_rev\n from core.grns gr join core.grn_lines gl on gl.grn_id=gr.grn_id group by 1,2)\nselect inv.invoice_number,inv.review_status,inv.description,inv.qty,g.rec,g.grns,g.grn_rev,inv.qty-coalesce(g.rec,0) diff,\n (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=inv.invoice_line_id and p.target_column='qty') f_qty,\n (select string_agg(p.field_id::text,',') from trail.field_provenance p join core.grn_lines gl on p.target_row_id=gl.grn_line_id join core.grns gr on gr.grn_id=gl.grn_id where p.target_table='core.grn_lines' and p.target_column='qty_received' and gr.po_id=inv.po_id and gl.product_id=inv.product_id) f_rec\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id\norder by 1",
+  "select i.invoice_id,i.invoice_number,i.po_id,i.po_number_text,i.document_id,i.review_status,(select count(*) from core.grns g where g.po_id=i.po_id) g_by_id,(select string_agg(g.grn_number,',') from core.grns g where g.po_number_text=i.po_number_text) g_by_txt from core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id and s.name ilike '%khyber%' order by 2",
+  "select i.invoice_id,i.invoice_number,l.description,l.qty,l.product_id,l.invoice_line_id,g.grn_number,g.review_status grs,gl.description gdesc,gl.product_id gp,gl.qty_received,l.qty-gl.qty_received diff,\n(select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=l.invoice_line_id and p.target_column='qty') fq,\n(select field_id from trail.field_provenance p where p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received') fr,\n(select field_id from trail.field_provenance p where p.target_table='core.grns' and p.target_row_id=g.grn_id and p.target_column='grn_number') fg\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id and s.name ilike '%khyber%'\njoin core.invoice_lines l on l.invoice_id=i.invoice_id\njoin core.grns g on g.po_id=i.po_id\nleft join core.grn_lines gl on gl.grn_id=g.grn_id and lower(gl.description)=lower(l.description)\norder by 2,3"
+ ]
+}

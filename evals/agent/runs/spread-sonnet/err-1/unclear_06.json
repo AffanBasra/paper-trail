@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "There are several tissue orders (Tissue Box x 24) across different POs and suppliers, so I can't tell which one you mean.",
+  "numbers": [],
+  "question_back": "Which tissue order do you mean (give the PO number or supplier, such as Askari Tissues, Qadri Traders, Chenab Packaging, Noor Jahan Cosmetics or Usman & Sons), and what should I check: received quantity against the GRN, invoice against the PO price, or something else?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0230634,
+ "latency_ms": 8921,
+ "queries": [
+  "select po.po_number, po.supplier_name_text, po.po_date, po.status, po.review_status, l.po_line_id, l.description, l.qty, l.unit_price from po_lines l join purchase_orders po using(po_id) left join products p using(product_id) where l.description ilike '%tissue%' or p.description ilike '%tissue%'"
+ ]
+}

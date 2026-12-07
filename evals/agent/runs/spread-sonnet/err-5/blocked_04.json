@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "The procurement role is not allowed to see the sales tax or total on invoice RA-4700. Those columns are not available to this role. Other roles may be able to see them. The only amount I can see is the value excluding tax, which is Rs 28,872.00. This invoice is still in review, so a person has not checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 28,872.00",
+    "value": 28872.0,
+    "kind": "value",
+    "field_ids": [
+     2869
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0185845,
+ "latency_ms": 8500,
+ "queries": [
+  "select i.invoice_id,i.invoice_number,i.review_status,p.field_id,p.target_column,p.extracted_value from invoices i left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.invoice_number='RA-4700'"
+ ]
+}

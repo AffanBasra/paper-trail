@@ -1,0 +1,80 @@
+{
+ "answer": {
+  "answer": "The total payable on all 5 Askari Tissues invoices, tax included, is Rs 2,498,611.16. All five are still \"in review\", so no one has checked them yet: AS-8581 (Rs 569,526.46), AS-5288 (Rs 640,891.04), AS-2292 (Rs 516,830.02), AS-6456 (Rs 289,278.18) and AS-3527 (Rs 482,085.46).",
+  "numbers": [
+   {
+    "text": "Rs 2,498,611.16",
+    "value": 2498611.16,
+    "kind": "sum",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1628,
+     1992,
+     2079,
+     2261,
+     2968
+    ]
+   },
+   {
+    "text": "Rs 569,526.46",
+    "value": 569526.46,
+    "kind": "value",
+    "field_ids": [
+     1628
+    ]
+   },
+   {
+    "text": "Rs 640,891.04",
+    "value": 640891.04,
+    "kind": "value",
+    "field_ids": [
+     1992
+    ]
+   },
+   {
+    "text": "Rs 516,830.02",
+    "value": 516830.02,
+    "kind": "value",
+    "field_ids": [
+     2079
+    ]
+   },
+   {
+    "text": "Rs 289,278.18",
+    "value": 289278.18,
+    "kind": "value",
+    "field_ids": [
+     2261
+    ]
+   },
+   {
+    "text": "Rs 482,085.46",
+    "value": 482085.46,
+    "kind": "value",
+    "field_ids": [
+     2968
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.036959,
+ "latency_ms": 13139,
+ "queries": [
+  "SELECT s.supplier_id, s.name, a.alias FROM suppliers s LEFT JOIN supplier_aliases a ON a.supplier_id=s.supplier_id WHERE s.name ILIKE '%askari%' OR a.alias ILIKE '%askari%'",
+  "SELECT invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status FROM invoices WHERE supplier_name_text ILIKE '%askari%' ORDER BY invoice_id",
+  "SELECT i.invoice_number, i.total, i.review_status, p.field_id, SUM(i.total) OVER () AS s FROM invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=29 OR i.supplier_name_text ILIKE '%askari%' ORDER BY i.invoice_id"
+ ]
+}

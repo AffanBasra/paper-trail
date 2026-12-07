@@ -1,0 +1,58 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice: KA-1187. Its printed total is Rs 79,901.04. The value excluding tax (Rs 67,628.00) plus sales tax (Rs 12,173.04) comes to Rs 79,801.04, so the total is Rs 100.00 higher than the parts. This invoice is still in review, so a person has not checked it yet. The other Karakoram Rice Mills invoices (KA-2868, KA-4268, KA-2758, KA-8790) add up. KA-2758 appears twice, and both copies add up.",
+  "numbers": [
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 67,628.00",
+    "value": 67628.0,
+    "kind": "value",
+    "field_ids": [
+     2506
+    ]
+   },
+   {
+    "text": "Rs 12,173.04",
+    "value": 12173.04,
+    "kind": "value",
+    "field_ids": [
+     2507
+    ]
+   },
+   {
+    "text": "Rs 79,801.04",
+    "value": 79801.04,
+    "kind": "sum",
+    "field_ids": [
+     2506,
+     2507
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2508,
+     2506,
+     2507
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0373928,
+ "latency_ms": 13735,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total,\n COALESCE(i.value_excl_tax,0)+COALESCE(i.sales_tax,0)+COALESCE(i.further_tax,0)+COALESCE(i.extra_tax,0)+COALESCE(i.fed,0)-COALESCE(i.discount,0) AS calc,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total') AS total_fid,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') AS num_fid\nFROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nWHERE s.name ILIKE '%karakoram%' OR i.supplier_name_text ILIKE '%karakoram%' ORDER BY i.invoice_id",
+  "SELECT target_column, field_id FROM trail.field_provenance WHERE target_table='core.invoices' AND target_row_id=40 AND target_column IN ('value_excl_tax','sales_tax','total')"
+ ]
+}

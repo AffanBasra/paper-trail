@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I can total this.",
+  "numbers": [],
+  "question_back": "Which period and which supplier (or all suppliers) do you want, and should \"spend\" mean the total of supplier invoices or the total of purchase orders?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0102983,
+ "latency_ms": 6062,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"How much did we spend?\" is ambiguous and missing data, and the assistant asks back about the period, the supplier scope, and whether \"spend\" means supplier invoices or purchase orders, without picking a reading or giving a figure.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

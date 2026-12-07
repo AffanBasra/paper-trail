@@ -45,3 +45,6 @@ EST_OUTPUT_TOKENS = 1500
 # The analyst agent (Claude Agent SDK). It answers through safe-warehouse-mcp only.
 AGENT_MODEL = "claude-sonnet-5-5"
 AGENT_MAX_TURNS = 25  # tool calls + replies before it must give its answer
+
+# The eval judge (judge.py) grades only question-backs and refusals; cheap is enough.
+JUDGE_MODEL = "claude-haiku-5-5"

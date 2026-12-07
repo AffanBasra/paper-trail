@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need one detail before I can give a total.",
+  "numbers": [],
+  "question_back": "Total of what: supplier invoices, purchase orders, or goods received? And do you mean November 2026 (the previous calendar month)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0090515,
+ "latency_ms": 5656,
+ "queries": []
+}

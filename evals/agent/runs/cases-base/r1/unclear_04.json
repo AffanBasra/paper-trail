@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need a cut-off before I can list them.",
+  "numbers": [],
+  "question_back": "What counts as a big invoice: a minimum total in Rs (for example, over a set amount), or the top few by total (for example, the top 10)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.005910599999999999,
+ "latency_ms": 5672,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"Show me the big invoices\" is ambiguous (no threshold or count defined), and the assistant correctly asks back with two concrete clarifying options (a minimum Rs amount or top N by total) instead of picking one reading and answering.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

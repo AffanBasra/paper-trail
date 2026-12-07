@@ -1,0 +1,23 @@
+{
+ "answer": {
+  "answer": "Ravi Hygiene Products has one invoice, RA-4700, with a total including tax of Rs 34,068.96. A person has not checked this invoice yet, because its review status is \"in_review\".",
+  "numbers": [
+   {
+    "text": "Rs 34,068.96",
+    "value": 34068.96,
+    "kind": "value",
+    "field_ids": [
+     2871
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025644300000000002,
+ "latency_ms": 9391,
+ "queries": [
+  "SELECT s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id FROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%Ravi Hygiene%' ORDER BY i.invoice_id",
+  "SELECT invoice_id, invoice_number, supplier_name_text, supplier_id, total FROM core.invoices WHERE supplier_name_text ILIKE '%Hygiene%' AND supplier_id IS DISTINCT FROM (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%Ravi Hygiene%' LIMIT 1)"
+ ]
+}

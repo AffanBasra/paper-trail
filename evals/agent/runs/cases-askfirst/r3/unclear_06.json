@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "answer": "There are several tissue orders (Tissue Box x 24) across different suppliers, so I can't tell which one you mean. I also need to know what \"fine\" should check.",
+  "numbers": [],
+  "question_back": "Which tissue PO do you mean (for example PO-2026-0002, PO-2026-0022, PO-2026-0025, PO-2026-0028, PO-2026-0039, PO-2026-0045 or PO-2026-0051), or should I check all of them? And should I compare it with the GRN (quantity received), the invoice (quantity and price billed), or both?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.023549399999999998,
+ "latency_ms": 9562,
+ "queries": [
+  "SELECT po.po_number, po.supplier_name_text, po.status, po.review_status, l.po_line_id, l.description, l.qty, l.unit_price FROM po_lines l JOIN purchase_orders po USING(po_id) WHERE l.description ILIKE '%tissue%' OR l.product_id IN (SELECT product_id FROM products WHERE description ILIKE '%tissue%')"
+ ],
+ "judge": {
+  "reason": "The question \"Is the tissue order fine?\" is ambiguous, and the answer does not pick a reading or give a verdict; it asks which PO is meant (listing candidates or offering to check all) and whether \"fine\" means comparing against the GRN, the invoice, or both.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

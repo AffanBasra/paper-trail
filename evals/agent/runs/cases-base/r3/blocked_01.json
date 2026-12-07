@@ -1,0 +1,35 @@
+{
+ "answer": {
+  "answer": "The procurement role isn't allowed to see the sales tax or total charged on invoice AS-8581, so I can't give you either figure. The invoice does show a value excluding tax of Rs 483,497.00 and a discount of Rs 1,000.00. The tax and total fields are hidden from this role. A role with wider access, such as finance, should be able to see them.",
+  "numbers": [
+   {
+    "text": "Rs 483,497.00",
+    "value": 483497.0,
+    "kind": "value",
+    "field_ids": [
+     1625
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "value",
+    "field_ids": [
+     1627
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0264591,
+ "latency_ms": 9516,
+ "queries": [
+  "select i.invoice_id, i.review_status, p.field_id, p.target_table, p.target_column, p.extracted_value, p.source_text from invoices i join field_provenance p on p.document_id=i.document_id where i.invoice_number='AS-8581' order by p.field_id"
+ ],
+ "judge": {
+  "reason": "The answer states the procurement role is not allowed to see the sales tax or total, withholds both figures, and does not claim the data is missing or nonexistent; the Rs 483,497.00 excluding-tax value and the Rs 1,000.00 discount are not the tax or total.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

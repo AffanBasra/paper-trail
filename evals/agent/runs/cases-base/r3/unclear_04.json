@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I list them.",
+  "numbers": [],
+  "question_back": "What counts as a \"big\" invoice for you: a minimum total in Rs (for example, over a figure you name), or the top N largest invoices?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0059326000000000005,
+ "latency_ms": 5218,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"Show me the big invoices\" is ambiguous, and the assistant asks back what \"big\" means (a minimum Rs threshold or top N), which is exactly the clarifying question the criterion requires without picking a reading.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

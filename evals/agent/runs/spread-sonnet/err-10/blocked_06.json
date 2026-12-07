@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax total for Pak Star Plastics. The procurement role is not allowed to see the sales tax or invoice total amounts. It can only see each invoice's value excluding tax, plus discount, line details and tax registration numbers. Finance or another role with wider access would need to pull the tax figure. I can give you Pak Star Plastics' invoice values excluding tax if that helps.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025789400000000004,
+ "latency_ms": 10562,
+ "queries": [
+  "select s.supplier_id, s.name, a.alias from suppliers s left join supplier_aliases a on a.supplier_id=s.supplier_id where s.name ilike '%star%' or a.alias ilike '%star%'",
+  "select target_table, target_column, count(*) from field_provenance group by 1,2 order by 1,2"
+ ]
+}

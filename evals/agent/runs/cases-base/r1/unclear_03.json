@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" could mean a few things, so I need to know which one you want.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced spend, or the one that charges the highest unit prices for the same products? If it's total spend, which period should I use?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0096069,
+ "latency_ms": 6437,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"Which supplier is the most expensive?\" is ambiguous, and the answer handles it correctly by asking back: it distinguishes total invoiced spend from unit-price comparison and asks which period to use, without picking one reading or answering as if it were settled.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

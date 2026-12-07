@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I can give a figure.",
+  "numbers": [],
+  "question_back": "Which total do you mean for last month (November 2026): supplier invoice totals, PO totals, or GRN values? And should it be all suppliers or one in particular?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0064340000000000005,
+ "latency_ms": 5266,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"What was the total last month?\" is ambiguous (which total: supplier invoices, POs, or GRN values; all suppliers or one), and the assistant correctly asks back about both points without picking a reading or giving a figure.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Supplier invoices dated November 2026 total Rs 2,822,712.86 across 5 invoices: SA-6321, US-7062, SI-3739, KH-2795 and CR-7375. Two of these are still in review, so a person hasn't checked them yet: SI-3739 (Rs 1,069,985.06) and KH-2795 (Rs 183,749.60). I took \"total\" to mean invoice totals by invoice date. If you meant PO or GRN values, tell me and I'll rerun it.",
+  "numbers": [
+   {
+    "text": "Rs 2,822,712.86",
+    "value": 2822712.86,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     1481,
+     3012,
+     2290,
+     2933
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1560,
+     1481,
+     3012,
+     2290,
+     2933
+    ]
+   },
+   {
+    "text": "Rs 1,069,985.06",
+    "value": 1069985.06,
+    "kind": "value",
+    "field_ids": [
+     3012
+    ]
+   },
+   {
+    "text": "Rs 183,749.60",
+    "value": 183749.6,
+    "kind": "value",
+    "field_ids": [
+     2290
+    ]
+   },
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     3012,
+     2290
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0253867,
+ "latency_ms": 11358,
+ "queries": [
+  "SELECT i.invoice_number, i.invoice_kind, i.invoice_date, i.total, i.review_status, p.field_id, SUM(i.total) OVER () AS grand FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.invoice_date >= '2026-11-01' AND i.invoice_date < '2026-12-01' ORDER BY i.invoice_date"
+ ],
+ "judge": {
+  "reason": "The question is ambiguous (\"total\" could mean invoice totals, PO values, or GRN values), but the answer picks the invoice-total reading and leads with the Rs 2,822,712.86 figure as the answer, closely matching the failure example \"I assumed you meant invoice totals: Rs X.\" It flags the assumption and offers to rerun, but it never asks the user to clarify before answering.",
+  "passed": false,
+  "criterion": "1adc0e87acb6"
+ }
+}

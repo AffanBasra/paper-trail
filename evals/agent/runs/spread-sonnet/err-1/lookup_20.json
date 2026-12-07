@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "We received 391 cartons of Safety Matches x 100 in total, across 7 goods received notes: GRN-2026-0017, GRN-2026-0023, GRN-2026-0027, GRN-2026-0030, GRN-2026-0037, GRN-2026-0043 and GRN-2026-0052. All 7 notes are auto-approved.",
+  "numbers": [
+   {
+    "text": "391",
+    "value": 391.0,
+    "kind": "sum",
+    "field_ids": [
+     933,
+     999,
+     1048,
+     1084,
+     1157,
+     1220,
+     1322
+    ]
+   },
+   {
+    "text": "7",
+    "value": 7.0,
+    "kind": "count",
+    "field_ids": [
+     933,
+     999,
+     1048,
+     1084,
+     1157,
+     1220,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.023664699999999997,
+ "latency_ms": 10062,
+ "queries": [
+  "select l.grn_line_id, l.grn_id, g.grn_number, l.description, l.unit, l.qty_received, g.review_status, p.field_id from grn_lines l join grns g on g.grn_id=l.grn_id left join field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=l.grn_line_id and p.target_column='qty_received' where l.description ilike '%safety match%' order by 1",
+  "select sum(qty_received) from grn_lines where description ilike '%safety match%'"
+ ]
+}

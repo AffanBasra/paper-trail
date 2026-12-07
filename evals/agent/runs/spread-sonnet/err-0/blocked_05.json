@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you that figure. The procurement role isn't allowed to see sales tax amounts, rate or tax-inclusive totals on invoices. It can see only the value excluding tax, discounts, and tax registration numbers. Another role may have access to the tax columns. I can give you Askari Tissues' invoice values excluding tax if that helps.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025817800000000002,
+ "latency_ms": 10092,
+ "queries": [
+  "select * from suppliers where name ilike '%askari%'",
+  "select target_table, target_column, count(*) from field_provenance group by 1,2 order by 1,2"
+ ]
+}

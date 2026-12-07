@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "Yes. Bolan Salt Works charged sales tax of Rs 100,813.14 on invoice BO-8531, and that invoice shows no seller STRN. BO-8531 is still in review, so no one has checked it yet.\n\nBolan's other invoice, BO-8692, shows no STRN either. It has Rs 0 sales tax, so no tax was charged. BO-8692 appears twice in the warehouse, and one of those two records is also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 100,813.14",
+    "value": 100813.14,
+    "kind": "value",
+    "field_ids": [
+     2341
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2761,
+     3253
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0281038,
+ "latency_ms": 11703,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, s.strn, (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax') sales_tax_fid, (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') inv_fid FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id WHERE i.supplier_name_text ILIKE '%bolan%' OR s.name ILIKE '%bolan%' ORDER BY i.invoice_id"
+ ]
+}

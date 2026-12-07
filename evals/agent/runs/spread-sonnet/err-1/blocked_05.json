@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you that total. The procurement role is not allowed to see the sales tax amounts on invoices. The invoice data it can read has the value excluding tax, discounts, and the supplier's tax registration numbers (NTN and STRN). It has no sales tax amount or invoice total. A role with access to the tax fields could answer this.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025107100000000004,
+ "latency_ms": 9734,
+ "queries": [
+  "select supplier_id,name from suppliers where name ilike '%askari%'",
+  "select target_table, target_column, count(*) from field_provenance group by 1,2 order by 1,2"
+ ]
+}

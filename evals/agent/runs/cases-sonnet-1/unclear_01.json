@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I can total this.",
+  "numbers": [],
+  "question_back": "Which period (for example this month, this year, or all time) and which supplier, or all suppliers? Do you want spend based on invoice totals or on purchase order totals?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.008530099999999999,
+ "latency_ms": 6202,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"How much did we spend?\" is ambiguous and lacks the period, supplier scope, and spend basis, and the answer asks back about all three without picking a reading or giving a figure.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

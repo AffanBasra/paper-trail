@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I can't say what we owe Karakoram Rice Mills. The warehouse holds invoices, POs and GRNs, but it has no payment or credit note records, so I can't tell which invoices are still unpaid.",
+  "numbers": [],
+  "question_back": "Do you want the total invoiced by Karakoram Rice Mills instead, as an upper bound on what we could owe, or a list of their invoices?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022844300000000005,
+ "latency_ms": 9655,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from suppliers s left join invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4"
+ ]
+}
