@@ -1,0 +1,15 @@
+{
+  "name": "paper-trail",
+  "description": "paper-trail by Affan Ahmad Basra",
+  "owner": {
+    "name": "Affan Ahmad Basra",
+    "url": "https://github.com/AffanBasra"
+  },
+  "plugins": [
+    {
+      "name": "paper-trail",
+      "source": "./",
+      "description": "Answers about supplier invoices where every number links to its page and box in the PDF, is checked before you see it, and says when the data behind it is unsure."
+    }
+  ]
+}

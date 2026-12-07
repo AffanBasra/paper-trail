@@ -1,0 +1,47 @@
+{
+  "name": "paper-trail",
+  "displayName": "Paper Trail",
+  "version": "0.1.0",
+  "description": "Answers about supplier invoices where every number links to the page and box of the PDF it came from, is checked before you see it, and says when the data behind it is unsure.",
+  "author": {
+    "name": "Affan Ahmad Basra",
+    "url": "https://github.com/AffanBasra"
+  },
+  "homepage": "https://github.com/AffanBasra/paper-trail",
+  "repository": "https://github.com/AffanBasra/paper-trail",
+  "license": "Apache-2.0",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["invoices", "accounts-payable", "citations", "postgres", "audit"],
+  "mcpServers": {
+    "warehouse": {
+      "command": "uv",
+      "args": ["run", "--no-dev", "--frozen", "--directory", "${CLAUDE_PLUGIN_ROOT}", "safe-warehouse-mcp"],
+      "env": {
+        "WAREHOUSE_DSN": "${user_config.dsn}",
+        "WAREHOUSE_ALLOWED_SCHEMAS": "core,trail"
+      }
+    },
+    "paper-trail": {
+      "command": "uv",
+      "args": ["run", "--no-dev", "--frozen", "--directory", "${CLAUDE_PLUGIN_ROOT}", "paper-trail-mcp"],
+      "env": {
+        "PAPER_TRAIL_DSN": "${user_config.dsn}",
+        "PAPER_TRAIL_PROJECT_DIR": "${user_config.project_dir}"
+      }
+    }
+  },
+  "userConfig": {
+    "dsn": {
+      "type": "string",
+      "title": "Database URL",
+      "description": "Postgres URL for the read-only finance role (pt_finance). The default is the local demo database from docker compose.",
+      "sensitive": true,
+      "default": "postgresql://pt_finance:test-only@localhost:5434/paper_trail"
+    },
+    "project_dir": {
+      "type": "directory",
+      "title": "Documents folder",
+      "description": "The paper-trail folder the documents were loaded from. The PDF paths in the database start here."
+    }
+  }
+}

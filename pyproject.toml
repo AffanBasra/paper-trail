@@ -25,6 +25,7 @@ dependencies = [
 
 [project.scripts]
 paper-trail = "paper_trail.cli:main"
+paper-trail-mcp = "paper_trail.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
