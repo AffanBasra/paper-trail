@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block main %}
+<section class="hero">
+  <p class="eyebrow">Accounts payable, with receipts</p>
+  <h1>Every number links back to the box on the PDF it was read from.</h1>
+  <p class="lede">paper-trail reads supplier invoices, purchase orders and goods received notes,
+    checks them against Pakistani sales tax rules and each other, and sends anything unsure
+    to a person. Answers cite the exact page and box, and say when the data behind them is unsure.</p>
+  <a class="button" href="/review">Open the review queue</a>
+</section>
+
+<section class="stats" aria-label="Documents">
+  <div class="stat"><span class="stat-n">{{ total }}</span><span class="stat-l">documents read</span></div>
+  <div class="stat"><span class="stat-n">{{ auto_approved }}</span><span class="stat-l">passed every check</span></div>
+  <div class="stat warn"><span class="stat-n">{{ in_review }}</span><span class="stat-l">waiting for a person</span></div>
+</section>
+
+<section class="steps">
+  <div class="step"><span class="step-n">1</span><h2>Read</h2>
+    <p>A model reads each PDF, scanned or digital, and records the page and box of every value.</p></div>
+  <div class="step"><span class="step-n">2</span><h2>Check</h2>
+    <p>Totals must add up, sales tax needs a registered STRN, and invoices must match their PO and goods receipt.</p></div>
+  <div class="step"><span class="step-n">3</span><h2>Review</h2>
+    <p>Anything that fails a check, or was read with low confidence, waits here for a person.</p></div>
+</section>
+{% endblock %}

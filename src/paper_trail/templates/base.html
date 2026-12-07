@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}paper-trail{% endblock %} · paper-trail</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>paper-trail</a>
+    <nav>
+      <a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Overview</a>
+      <a href="/review" {% if request.url.path.startswith("/review") or request.url.path.startswith("/documents") %}aria-current="page"{% endif %}>Review queue</a>
+      <a href="https://github.com/AffanBasra/paper-trail">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  Demo for Ravi Distribution (Pvt) Ltd, Lahore, a fictional company. Every document is synthetic.
+  Your approvals stay in your browser.
+</footer>
+</body>
+</html>

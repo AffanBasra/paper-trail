@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.number or "Document" }}{% endblock %}
+{% block main %}
+<a class="back" href="/review">← Review queue</a>
+<div class="doc">
+  <div class="pages">
+    {% for p in pages %}
+    <div class="page" style="aspect-ratio: {{ p.w }} / {{ p.h }}">
+      <img src="/documents/{{ doc.document_id }}/pages/{{ p.n }}.jpg" alt="Page {{ p.n }} of {{ doc.number }}" loading="lazy">
+      {% for f in fields if f.page == p.n and f.x0 is not none %}
+      <span class="box {{ 'low' if f.low }}" id="box-{{ f.field_id }}" data-field="{{ f.field_id }}"
+            style="left:{{ f.x0 / p.w * 100 }}%; top:{{ f.y0 / p.h * 100 }}%;
+                   width:{{ (f.x1 - f.x0) / p.w * 100 }}%; height:{{ (f.y1 - f.y0) / p.h * 100 }}%"></span>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <aside class="panel">
+    <p class="eyebrow">{{ {"invoice": "Invoice", "po": "Purchase order", "grn": "Goods received note"}[doc.doc_type] }}{{ " · scanned" if doc.is_scanned }}</p>
+    <h1>{{ doc.number or "No number read" }}</h1>
+    <p class="muted">{{ doc.supplier or "Supplier not read" }} · {{ doc.date or "no date" }}</p>
+    {% set label = {"auto_approved": "Passed every check", "in_review": "Waiting for review", "approved": "Approved"} %}
+    <p><span class="badge {{ doc.status }}">{{ label[doc.status] }}{{ " by you" if doc.by_you }}</span></p>
+
+    {% if doc.reasons and doc.status != "auto_approved" %}
+    <div class="callout">
+      <strong>Why it is in review</strong>
+      <ul>{% for r in doc.reasons %}<li>{{ r.words|capitalize }}{% if r.detail %}: <span class="muted">{{ r.detail }}</span>{% endif %}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    {% if doc.status == "in_review" %}
+    <form method="post" action="/documents/{{ doc.document_id }}/approve">
+      <button class="button">Approve</button>
+      <span class="hint">Only you will see this.</span>
+    </form>
+    {% elif doc.by_you %}
+    <form method="post" action="/documents/{{ doc.document_id }}/undo"><button class="button ghost">Undo approval</button></form>
+    {% endif %}
+
+    <h2 class="section">What was read</h2>
+    <table class="table fields">
+      <thead><tr><th>Field</th><th>Value</th><th>Confidence</th></tr></thead>
+      <tbody>
+      {% for f in fields %}
+        <tr data-field="{{ f.field_id }}" tabindex="0">
+          <td>{% if f.line %}<span class="muted">{{ f.line }}</span><br>{% endif %}{{ f.label }}</td>
+          <td class="num">{{ f.extracted_value if f.extracted_value is not none else "-" }}</td>
+          <td class="num">{% if f.confidence is not none %}{{ "%.0f"|format(f.confidence * 100) }}%{% if f.low %} <span class="chip warn">low</span>{% endif %}{% else %}-{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </aside>
+</div>
+<script>
+// Pick a field in the table or on the page: both light up, and the page scrolls to the box.
+function pick(id, scroll) {
+  document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+  document.querySelectorAll(`[data-field="${id}"]`).forEach(e => e.classList.add("on"));
+  if (scroll) document.getElementById("box-" + id)?.scrollIntoView({block: "center", behavior: "smooth"});
+}
+document.querySelectorAll("tr[data-field]").forEach(row => {
+  row.addEventListener("click", () => pick(row.dataset.field, true));
+  row.addEventListener("keydown", e => { if (e.key === "Enter") pick(row.dataset.field, true); });
+});
+document.querySelectorAll(".box").forEach(box => box.addEventListener("click", () => {
+  pick(box.dataset.field, false);
+  document.querySelector(`tr[data-field="${box.dataset.field}"]`)?.scrollIntoView({block: "nearest"});
+}));
+</script>
+{% endblock %}

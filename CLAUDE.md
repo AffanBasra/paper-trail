@@ -103,6 +103,7 @@ uv run paper-trail make-cases                # writes evals/agent/cases.jsonl (5
 uv run paper-trail eval-agent --cases evals/agent/cases.jsonl --run my-run --sample 0 --repeat 3 --judge
 uv run paper-trail judge-check               # judge vs hand grades (EXTRACT_PROVIDER picks the model)
 uv run paper-trail eval-spread --run my-spread --sample 0   # errors at 0/1/5/10%, one DB copy each
+uv run uvicorn paper_trail.web:app --reload   # web app on :8000, reads WAREHOUSE_FINANCE_URL
 claude --plugin-dir .            # try the plugin in one Claude Code session
 claude plugin validate .         # check the plugin manifest
 uv run pytest
