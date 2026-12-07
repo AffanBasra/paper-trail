@@ -1,0 +1,93 @@
+{
+ "doc_name": "po_064",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0064",
+   "text": "PO-2026-0064",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-10-07",
+   "text": "07-Oct-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    525.02,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Sohni Detergents",
+   "text": "Sohni Detergents",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    109.53,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "2051834-7",
+   "text": "2051834-7",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Mineral Water 1.5L x 6 Pack",
+   "text": "Mineral Water 1.5L x 6 Pack",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    273.78,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "90",
+   "text": "90",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "438.00",
+   "text": "438.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.54,
+    178.0,
+    447.0,
+    186.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0007539000000000001,
+ "latency_ms": 8093,
+ "scanned_detected": false
+}

@@ -1,0 +1,51 @@
+{
+ "answer": {
+  "answer": "Karakoram Rice Mills has invoiced us Rs 1,879,297.20 across 5 invoices: KA-1187, KA-2758, KA-2868, KA-4268 and KA-8790. I can't tell you how much is still unpaid, because I found no payment records in the warehouse tables I can read. Treat this as the invoiced total, not a confirmed balance owed. KA-2758 appears twice with the same total, and I counted it once. Four of the invoices (KA-1187, KA-2868, KA-4268, KA-8790) are still in review, so a person hasn't checked them yet and the total could change.",
+  "numbers": [
+   {
+    "text": "Rs 1,879,297.20",
+    "value": 1879297.2,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     1580,
+     1880,
+     2889
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.041565399999999995,
+ "latency_ms": 19187,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from suppliers s left join invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4",
+  "select i.invoice_number, i.total, i.review_status, i.supplier_id, p.field_id from invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_name_text ilike '%karakoram%' or i.supplier_id=6 order by 1",
+  "select sum(total) from (select distinct on (invoice_number) invoice_number, total from invoices where supplier_id=6 order by invoice_number, review_status) t"
+ ]
+}

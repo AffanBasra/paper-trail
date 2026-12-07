@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, but only one invoice. Askari Tissues' invoice AS-5288 billed 51 Cooking Oil 5L Tin, and GRN-2026-0022 shows 42 received. That is 9 more than we received. AS-5288 is still in review, so no one has checked it yet. The other Askari Tissues invoices match their GRNs line for line: AS-2292, AS-3527, AS-6456 and AS-8581.",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0620479,
+ "latency_ms": 20046,
+ "queries": [
+  "WITH s AS (SELECT supplier_id,name FROM suppliers WHERE name ILIKE '%askari%'),\ng AS (SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, string_agg(DISTINCT gr.grn_number,', ') grns, bool_or(gr.review_status<>'auto_approved' AND gr.review_status<>'approved') g_rev FROM grns gr JOIN grn_lines gl ON gl.grn_id=gr.grn_id GROUP BY 1,2)\nSELECT i.invoice_id,i.invoice_number,i.review_status,il.invoice_line_id,il.description,il.qty,g.rec,g.grns,g.g_rev,i.po_number_text,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty' LIMIT 1) qty_fid,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number' LIMIT 1) inv_fid\nFROM invoices i JOIN s ON s.supplier_id=i.supplier_id JOIN invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN g ON g.po_id=i.po_id AND g.product_id=il.product_id ORDER BY 2,il.line_no",
+  "SELECT i.invoice_number,i.po_id,i.po_number_text,il.product_id,il.description,il.qty,gr.grn_number,gr.review_status,gl.product_id gp,gl.description gd,gl.qty_received,\n(SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.grn_lines' AND p.target_row_id=gl.grn_line_id AND p.target_column='qty_received' LIMIT 1) gfid,\n(SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.grns' AND p.target_row_id=gr.grn_id AND p.target_column='grn_number' LIMIT 1) grn_fid\nFROM invoices i JOIN suppliers s ON s.supplier_id=i.supplier_id AND s.name ILIKE '%askari%' JOIN invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN grns gr ON gr.po_id=i.po_id LEFT JOIN grn_lines gl ON gl.grn_id=gr.grn_id AND (gl.product_id=il.product_id OR gl.description=il.description) ORDER BY 1,il.line_no",
+  "SELECT 51-42 AS diff"
+ ]
+}

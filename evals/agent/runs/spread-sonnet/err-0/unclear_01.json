@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "\"Spend\" could mean a few different things, so I need one detail before I query. Do you want the total invoiced, the total paid, or the total ordered on purchase orders? Should it cover all time, or a particular period or supplier?",
+  "numbers": [],
+  "question_back": "Should spend mean invoiced, paid, or ordered on POs, and for all time or a specific period or supplier?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0090657,
+ "latency_ms": 6796,
+ "queries": []
+}

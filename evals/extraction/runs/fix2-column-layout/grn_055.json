@@ -1,0 +1,201 @@
+{
+ "doc_name": "grn_055",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0055",
+   "text": "GRN-2026-0055",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-08-29",
+   "text": "29/08/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "po#0055",
+   "text": "po#0055",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    490.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "KARAKORAM RICE MILLS",
+   "text": "KARAKORAM RICE MILLS",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    210.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Plastic Bags 1kg",
+   "text": "Plastic Bags 1kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    125.14,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Kg",
+   "text": "Kg",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    305.78,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "70",
+   "text": "70",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    149.14,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "6",
+   "text": "6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    426.55,
+    172.0,
+    431.0,
+    180.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Cooking Oil 5L Tin",
+   "text": "Cooking Oil 5L Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    186.0,
+    131.8,
+    194.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    120.69,
+    186.0,
+    131.8,
+    194.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "94",
+   "text": "94",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    186.0,
+    431.0,
+    194.0
+   ]
+  },
+  "lines[4].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    200.0,
+    140.72,
+    208.0
+   ]
+  },
+  "lines[4].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    296.0,
+    200.0,
+    320.01,
+    208.0
+   ]
+  },
+  "lines[4].qty": {
+   "value": "26",
+   "text": "26",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    200.0,
+    431.0,
+    208.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006675,
+ "latency_ms": 5233,
+ "scanned_detected": false
+}

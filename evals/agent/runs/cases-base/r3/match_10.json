@@ -1,0 +1,44 @@
+{
+ "answer": {
+  "answer": "Yes, but only on one invoice. Pak Star Plastics invoice PA-6850 bills 15 cartons of Hand Wash 250ml x 24. GRN-2026-0017 shows only 12 received, so we were billed 3 more than we received. The other two lines on PA-6850 match the GRN (Toothpaste 150g x 36 and Safety Matches x 100). PA-6850 is the only Pak Star Plastics invoice on file. It is still in review, so a person hasn't checked it yet. I matched its lines to the GRN by item description, because the product codes are blank on both documents.",
+  "numbers": [
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "3",
+    "value": 3.0,
+    "kind": "other",
+    "field_ids": [
+     1865,
+     936
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06507850000000001,
+ "latency_ms": 23296,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%pak star%'),\ng AS (SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec, count(*) n FROM core.grns gr JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id GROUP BY 1,2)\nSELECT i.invoice_id, i.invoice_number, i.po_number_text, i.review_status, il.invoice_line_id, il.description, il.qty, g.rec, il.qty-g.rec AS diff\nFROM core.invoices i JOIN s ON s.supplier_id=i.supplier_id JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN g ON g.po_id=i.po_id AND g.product_id=il.product_id\nORDER BY i.invoice_number, il.line_no",
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.supplier_id, i.po_number_text, i.po_id, i.review_status, (SELECT count(*) FROM core.grns g WHERE g.po_id=i.po_id) grns FROM core.invoices i WHERE i.supplier_name_text ILIKE '%star%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%star%') UNION ALL SELECT NULL,name,NULL,supplier_id,NULL,NULL,NULL,NULL FROM core.suppliers WHERE name ILIKE '%star%' UNION ALL SELECT NULL,alias,NULL,supplier_id,NULL,NULL,NULL,NULL FROM core.supplier_aliases WHERE alias ILIKE '%star%'",
+  "SELECT g.grn_number, g.review_status, gl.line_no, gl.product_id, gl.description, gl.qty_received, gl.grn_line_id FROM core.grns g JOIN core.grn_lines gl ON gl.grn_id=g.grn_id WHERE g.po_id=17 ORDER BY gl.line_no",
+  "SELECT il.invoice_line_id, il.line_no, il.product_id, il.description, il.qty FROM core.invoice_lines il WHERE invoice_id=17 ORDER BY line_no",
+  "SELECT field_id, target_table, target_row_id, target_column, extracted_value FROM trail.field_provenance WHERE (target_table='core.invoice_lines' AND target_row_id=35 AND target_column='qty') OR (target_table='core.grn_lines' AND target_row_id=35) OR (target_table='core.invoices' AND target_row_id=17 AND target_column='invoice_number') OR (target_table='core.grns' AND target_column='grn_number' AND target_row_id=(SELECT grn_id FROM core.grns WHERE grn_number='GRN-2026-0017'))",
+  "SELECT 15-12 AS diff"
+ ]
+}

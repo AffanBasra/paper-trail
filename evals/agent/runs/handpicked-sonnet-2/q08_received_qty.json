@@ -1,0 +1,208 @@
+{
+ "answer": {
+  "answer": "We received 732 cartons of Hand Wash 250ml x 24 across 10 goods received notes. All 10 are auto-approved, so none are still in review. By GRN: GRN-2026-0010: 106, GRN-2026-0017: 12, GRN-2026-0028: 49, GRN-2026-0029: 102, GRN-2026-0036: 96, GRN-2026-0039: 108, GRN-2026-0042: 72, GRN-2026-0046: 81, GRN-2026-0055: 6, GRN-2026-0057: 100.",
+  "numbers": [
+   {
+    "text": "732",
+    "value": 732.0,
+    "kind": "sum",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "10",
+    "value": 10.0,
+    "kind": "count",
+    "field_ids": [
+     872,
+     936,
+     1061,
+     1068,
+     1147,
+     1177,
+     1210,
+     1256,
+     1352,
+     1372
+    ]
+   },
+   {
+    "text": "106",
+    "value": 106.0,
+    "kind": "value",
+    "field_ids": [
+     872
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "49",
+    "value": 49.0,
+    "kind": "value",
+    "field_ids": [
+     1061
+    ]
+   },
+   {
+    "text": "102",
+    "value": 102.0,
+    "kind": "value",
+    "field_ids": [
+     1068
+    ]
+   },
+   {
+    "text": "96",
+    "value": 96.0,
+    "kind": "value",
+    "field_ids": [
+     1147
+    ]
+   },
+   {
+    "text": "108",
+    "value": 108.0,
+    "kind": "value",
+    "field_ids": [
+     1177
+    ]
+   },
+   {
+    "text": "72",
+    "value": 72.0,
+    "kind": "value",
+    "field_ids": [
+     1210
+    ]
+   },
+   {
+    "text": "81",
+    "value": 81.0,
+    "kind": "value",
+    "field_ids": [
+     1256
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "value",
+    "field_ids": [
+     1352
+    ]
+   },
+   {
+    "text": "100",
+    "value": 100.0,
+    "kind": "value",
+    "field_ids": [
+     1372
+    ]
+   },
+   {
+    "text": "GRN-2026-0010",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     872
+    ]
+   },
+   {
+    "text": "GRN-2026-0017",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "GRN-2026-0028",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1061
+    ]
+   },
+   {
+    "text": "GRN-2026-0029",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1068
+    ]
+   },
+   {
+    "text": "GRN-2026-0036",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1147
+    ]
+   },
+   {
+    "text": "GRN-2026-0039",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1177
+    ]
+   },
+   {
+    "text": "GRN-2026-0042",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1210
+    ]
+   },
+   {
+    "text": "GRN-2026-0046",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1256
+    ]
+   },
+   {
+    "text": "GRN-2026-0055",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1352
+    ]
+   },
+   {
+    "text": "GRN-2026-0057",
+    "value": 2026.0,
+    "kind": "value",
+    "field_ids": [
+     1372
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0359907,
+ "latency_ms": 17531,
+ "queries": [
+  "select g.grn_number, g.review_status, l.grn_line_id, l.description, l.unit, l.qty_received, p.field_id from grn_lines l join grns g on g.grn_id=l.grn_id left join products pr on pr.product_id=l.product_id left join field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=l.grn_line_id and p.target_column='qty_received' where l.description ilike '%hand wash%' or pr.description ilike '%hand wash%' order by 1"
+ ]
+}

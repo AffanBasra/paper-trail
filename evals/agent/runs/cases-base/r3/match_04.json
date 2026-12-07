@@ -1,0 +1,66 @@
+{
+ "answer": {
+  "answer": "Yes. Two Sapphire Cleaning Products invoices charged more than 2% above the PO price, and both are still in review (not yet checked by a person):\n- SA-3852: Wheat Flour 20kg invoiced at Rs 2,484.48 vs PO price Rs 2,331, which is 6.58% higher.\n- SA-7272: Floor Cleaner 1L x 12 invoiced at Rs 3,093.71 vs PO price Rs 2,910, which is 6.31% higher.\nTheir other lines match the PO price. The other three Sapphire invoices (SA-3589, SA-3730, SA-5480) match their POs exactly.",
+  "numbers": [
+   {
+    "text": "Rs 2,484.48",
+    "value": 2484.48,
+    "kind": "value",
+    "field_ids": [
+     2045
+    ]
+   },
+   {
+    "text": "Rs 2,331",
+    "value": 2331.0,
+    "kind": "value",
+    "field_ids": [
+     269
+    ]
+   },
+   {
+    "text": "6.58%",
+    "value": 6.58,
+    "kind": "other",
+    "field_ids": [
+     2045,
+     269
+    ]
+   },
+   {
+    "text": "Rs 3,093.71",
+    "value": 3093.71,
+    "kind": "value",
+    "field_ids": [
+     1980
+    ]
+   },
+   {
+    "text": "Rs 2,910",
+    "value": 2910.0,
+    "kind": "value",
+    "field_ids": [
+     239
+    ]
+   },
+   {
+    "text": "6.31%",
+    "value": 6.31,
+    "kind": "other",
+    "field_ids": [
+     1980,
+     239
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.05777020000000001,
+ "latency_ms": 20437,
+ "queries": [
+  "SELECT s.name, i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pi.field_id inv_fid, pp.field_id po_fid, pn.field_id num_fid\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nWHERE s.name ILIKE '%sapphire%' ORDER BY pct DESC",
+  "SELECT 'sup' k, supplier_id::text a, name b FROM core.suppliers WHERE name ILIKE '%sapph%' OR name ILIKE '%clean%'\nUNION ALL SELECT 'alias', supplier_id::text, alias FROM core.supplier_aliases WHERE alias ILIKE '%sapph%'\nUNION ALL SELECT 'inv', invoice_id::text, supplier_name_text||' sid='||coalesce(supplier_id::text,'null')||' po='||coalesce(po_id::text,'null') FROM core.invoices WHERE supplier_name_text ILIKE '%sapph%'",
+  "SELECT i.invoice_number, i.review_status, il.line_no, il.product_id ipid, il.description, il.unit_price inv_price, pl.product_id ppid, pl.description pdesc, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pi.field_id inv_fid, pp.field_id po_fid, pn.field_id num_fid\nFROM core.invoices i\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.line_no=il.line_no\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nWHERE i.supplier_id=40 ORDER BY i.invoice_number, il.line_no"
+ ]
+}

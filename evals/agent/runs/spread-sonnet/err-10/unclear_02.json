@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need one detail before I can give you a figure.",
+  "numbers": [],
+  "question_back": "Which total do you mean for last month (November 2026): supplier invoice totals, PO totals, or GRN values? And should it cover all suppliers or one supplier?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.006484,
+ "latency_ms": 5389,
+ "queries": []
+}

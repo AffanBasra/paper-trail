@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "answer": "There are several tissue orders (Tissue Box x 24), so I can't tell which one you mean. They are on PO-2026-0051, PO-2026-0045, PO-2026-0039, PO-2026-0028, PO-2026-0025, PO-2026-0022 and PO-2026-0002.",
+  "numbers": [],
+  "question_back": "Which tissue PO do you mean (give the PO number or supplier)? And what should I check: quantity received against the GRN, or invoice price and quantity against the PO?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0228131,
+ "latency_ms": 8875,
+ "queries": [
+  "select po.po_number, po.supplier_name_text, po.status, po.review_status, l.po_line_id, l.description, l.qty, l.unit_price from po_lines l join purchase_orders po using(po_id) left join products p using(product_id) where l.description ilike '%tissue%' or p.description ilike '%tissue%'"
+ ],
+ "judge": {
+  "reason": "The question is ambiguous (seven tissue POs exist, and \"fine\" could mean GRN quantity or invoice price/quantity), and the answer does not pick a reading; it lists the candidate POs and asks which PO and which check the user means.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

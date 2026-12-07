@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need to know what you mean by \"spend\" before I can give you a number.",
+  "numbers": [],
+  "question_back": "Do you mean the total of supplier invoices or the total of purchase orders, and for which period (all time, this year, or a specific month) and which suppliers (all or one)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0092777,
+ "latency_ms": 5875,
+ "queries": [],
+ "judge": {
+  "reason": "The question \"How much did we spend?\" is ambiguous and lacks period and supplier scope, and the assistant asks back about the spend definition, time period, and supplier scope instead of guessing a figure.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

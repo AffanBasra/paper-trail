@@ -1,0 +1,129 @@
+{
+ "doc_name": "grn_013",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0013",
+   "text": "GRN-2026-0013",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-09-13",
+   "text": "13/09/2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO2026-013",
+   "text": "PO2026-013",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    506.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Sitara Home Care",
+   "text": "Sitara Home Care",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    172.02,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    142.47,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    320.01,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "120",
+   "text": "120",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    417.66,
+    158.0,
+    431.0,
+    166.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Toothpaste 150g x 36",
+   "text": "Toothpaste 150g x 36",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    66.0,
+    172.0,
+    143.38,
+    180.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    296.0,
+    172.0,
+    320.01,
+    180.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "81",
+   "text": "81",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    422.1,
+    172.0,
+    431.0,
+    180.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0005342000000000001,
+ "latency_ms": 6436,
+ "scanned_detected": false
+}

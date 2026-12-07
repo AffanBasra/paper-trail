@@ -1,0 +1,287 @@
+{
+ "doc_name": "inv_013",
+ "fields": {
+  "supplier_name": {
+   "value": "Sitara Home Care",
+   "text": "Sitara Home Care",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    33.12,
+    62.88,
+    137.76,
+    77.28
+   ]
+  },
+  "seller_ntn": {
+   "value": "5019655-6",
+   "text": "5019655-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    126.72,
+    88.8,
+    176.16,
+    101.28
+   ]
+  },
+  "seller_strn": {
+   "value": "9169340608835",
+   "text": "9169340608835",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    127.68,
+    100.32,
+    198.72,
+    112.8
+   ]
+  },
+  "buyer_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    321.6,
+    67.68,
+    468.96,
+    81.6
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    417.12,
+    91.68,
+    467.52,
+    103.2
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    418.56,
+    103.2,
+    489.12,
+    115.2
+   ]
+  },
+  "invoice_number": {
+   "value": "SI-8873",
+   "text": "SI-8873",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    127.68,
+    125.76,
+    167.52,
+    138.24
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "695148-160926180855-0056",
+   "text": "695148-160926180855-0056",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    129.12,
+    160.32,
+    259.2,
+    173.76
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-09-16",
+   "text": "16 Sep 2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    128.16,
+    137.28,
+    190.56,
+    151.2
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0013",
+   "text": "PO-2026-0013",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    128.64,
+    149.28,
+    193.92,
+    161.76
+   ]
+  },
+  "value_excl_tax": {
+   "value": "735873.00",
+   "text": "Rs 735,873.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    488.64,
+    253.92,
+    561.6,
+    267.84
+   ]
+  },
+  "sales_tax": {
+   "value": "132457.14",
+   "text": "Rs 132,457.14",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    489.12,
+    268.32,
+    560.16,
+    282.24
+   ]
+  },
+  "total": {
+   "value": "868330.14",
+   "text": "Rs 868,330.14",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    489.6,
+    282.72,
+    560.64,
+    295.2
+   ]
+  },
+  "lines[1].description": {
+   "value": "To x sg s36",
+   "text": "To x sg s36",
+   "confidence": 0.2,
+   "page": 1,
+   "box": [
+    52.8,
+    233.28,
+    153.6,
+    246.24
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1905.3100",
+   "text": "1905.3100",
+   "confidence": 0.9
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    279.84,
+    230.4,
+    308.64,
+    240.96
+   ]
+  },
+  "lines[1].qty": {
+   "value": "120",
+   "text": "120",
+   "confidence": 0.95
+  },
+  "lines[1].unit_price": {
+   "value": "2033.00",
+   "text": "2,033.00",
+   "confidence": 0.95
+  },
+  "lines[1].value_excl_tax": {
+   "value": "243960.00",
+   "text": "243,960.00",
+   "confidence": 0.95
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    480.0,
+    225.6,
+    496.32,
+    236.64
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "43912.80",
+   "text": "43,912.80",
+   "confidence": 0.95
+  },
+  "lines[2].description": {
+   "value": "Glucose Biscuits x 48",
+   "text": "Glucose Biscuits x 48",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    55.68,
+    218.4,
+    156.0,
+    232.32
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "3306.1000",
+   "text": "3306.1000",
+   "confidence": 0.9
+  },
+  "lines[2].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    279.84,
+    216.0,
+    308.64,
+    226.56
+   ]
+  },
+  "lines[2].qty": {
+   "value": "81",
+   "text": "81",
+   "confidence": 0.95
+  },
+  "lines[2].unit_price": {
+   "value": "6073.00",
+   "text": "6,073.00",
+   "confidence": 0.95
+  },
+  "lines[2].value_excl_tax": {
+   "value": "491913.00",
+   "text": "491,913.00",
+   "confidence": 0.95
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    479.52,
+    212.16,
+    495.36,
+    222.72
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "88544.34",
+   "text": "88,544.34",
+   "confidence": 0.95
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0020794,
+ "latency_ms": 13360,
+ "scanned_detected": true
+}

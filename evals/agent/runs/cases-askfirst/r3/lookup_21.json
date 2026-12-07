@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "We received 228 tins of Milk Powder 900g in total across 6 goods received notes: GRN-2026-0008, GRN-2026-0025, GRN-2026-0031, GRN-2026-0036, GRN-2026-0046 and GRN-2026-0056. All six are auto-approved.",
+  "numbers": [
+   {
+    "text": "228",
+    "value": 228.0,
+    "kind": "sum",
+    "field_ids": [
+     849,
+     1028,
+     1097,
+     1150,
+     1259,
+     1365
+    ]
+   },
+   {
+    "text": "6",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     849,
+     1028,
+     1097,
+     1150,
+     1259,
+     1365
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.023946600000000002,
+ "latency_ms": 10344,
+ "queries": [
+  "SELECT l.grn_line_id, g.grn_number, l.description, l.unit, l.qty_received, p.field_id, g.review_status FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%milk powder%' OR l.product_id IN (SELECT product_id FROM products WHERE description ILIKE '%milk powder%')",
+  "SELECT SUM(qty_received) FROM grn_lines WHERE description ILIKE '%milk powder%'"
+ ]
+}

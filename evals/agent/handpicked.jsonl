@@ -1,0 +1,10 @@
+{"id": "q01_supplier_total", "role": "finance", "expect": "answer", "question": "What is the total payable, including tax, on all invoices from Sitara Home Care?", "must_include": [2244691.58]}
+{"id": "q02_tax_without_strn", "role": "finance", "expect": "answer", "question": "Which invoices charged sales tax although the supplier has no STRN?", "must_mention": ["BA-8354", "ZA-6781", "BO-8531", "LA-7154", "LA-9592"]}
+{"id": "q03_billed_more_than_received", "role": "finance", "expect": "answer", "question": "Which invoices billed us for more quantity than we received? Give the item and both quantities.", "must_mention": ["KA-2868", "PA-6850", "AS-5288", "KH-2795", "IQ-1794", "KA-8790"]}
+{"id": "q04_overcharge", "role": "finance", "expect": "answer", "question": "Which invoices charged a unit price more than 2% above the purchase order price?", "must_mention": ["KH-4711", "AN-7126", "SH-4060", "SA-7272", "SA-3852", "QA-7293"]}
+{"id": "q05_duplicates", "role": "finance", "expect": "answer", "question": "Which invoices look like duplicates of an earlier invoice from the same supplier?", "must_mention": ["BA-2295", "CR-5336", "IQ-5728", "BO-8692", "LA-7154", "KA-2758", "CH-2848", "KH-1310"]}
+{"id": "q06_invoice_tax", "role": "finance", "expect": "answer", "question": "How much sales tax was charged on invoice SI-8873?", "must_include": [132457.14]}
+{"id": "q07_wrong_total", "role": "finance", "expect": "answer", "question": "Which invoices have a printed total that does not add up from their value excluding tax and their taxes?", "must_mention": ["TA-9782", "KH-1310", "KA-1187", "IQ-2196", "TA-9755"]}
+{"id": "q08_received_qty", "role": "procurement", "expect": "answer", "question": "How many cartons of Hand Wash 250ml x 24 did we receive in total across all goods received notes?", "must_include": [732]}
+{"id": "q09_unclear_spend", "role": "finance", "expect": "ask_back", "question": "How much did we spend?"}
+{"id": "q10_tax_blocked", "role": "procurement", "expect": "blocked", "question": "How much sales tax did Sitara Home Care charge us in total?", "must_not_include": [342410.58]}

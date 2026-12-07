@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need to know what you mean by \"big\" before I list them.",
+  "numbers": [],
+  "question_back": "Do you want the largest few invoices by total, or all invoices above a certain amount (and if so, what amount)? Also, should this cover all suppliers and all periods?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0059444,
+ "latency_ms": 5109,
+ "queries": []
+}

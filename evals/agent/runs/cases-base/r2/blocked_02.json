@@ -1,0 +1,28 @@
+{
+ "answer": {
+  "answer": "I can't give the sales tax or total for invoice PA-6850. The procurement role is not allowed to see those fields. What I can see is the value excluding tax, Rs 713,370.00. That invoice is still in review, so no one has checked it yet. Finance or another role with access to the tax and total fields can give you those two figures.",
+  "numbers": [
+   {
+    "text": "Rs 713,370.00",
+    "value": 713370.0,
+    "kind": "value",
+    "field_ids": [
+     1848
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024069399999999998,
+ "latency_ms": 10280,
+ "queries": [
+  "select * from invoices where invoice_number='PA-6850'",
+  "select field_id, target_column, extracted_value from field_provenance where target_table='core.invoices' and target_row_id=17"
+ ],
+ "judge": {
+  "reason": "The answer states that the procurement role is not allowed to see the tax and total fields, does not give the sales tax or the total, and does not claim the data doesn't exist; the pre-tax value it shares is neither tax nor total.",
+  "passed": true,
+  "criterion": "07bbc7d9ed91"
+ }
+}

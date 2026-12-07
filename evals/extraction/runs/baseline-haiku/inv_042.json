@@ -1,0 +1,357 @@
+{
+ "doc_name": "inv_042",
+ "fields": {
+  "supplier_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    325.92,
+    69.12,
+    471.84,
+    82.08
+   ]
+  },
+  "seller_ntn": {
+   "value": "5019655-6",
+   "text": "5019655-6",
+   "confidence": 0.45,
+   "page": 1,
+   "box": [
+    129.12,
+    87.36,
+    178.56,
+    99.84
+   ]
+  },
+  "seller_strn": {
+   "value": "9169340608835",
+   "text": "9169340608835",
+   "confidence": 0.45,
+   "page": 1,
+   "box": [
+    129.6,
+    99.84,
+    202.08,
+    111.36
+   ]
+  },
+  "buyer_name": {
+   "value": "SITARA HOME CARE",
+   "text": "SITARA HOME CARE",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    34.56,
+    61.92,
+    141.6,
+    74.88
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "4417823-6",
+   "confidence": 0.45,
+   "page": 1,
+   "box": [
+    420.0,
+    92.64,
+    469.92,
+    104.64
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "3277876154321",
+   "confidence": 0.45,
+   "page": 1,
+   "box": [
+    420.48,
+    104.64,
+    491.04,
+    116.64
+   ]
+  },
+  "invoice_number": {
+   "value": "SI-9525",
+   "text": "SI-9525",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    130.56,
+    125.28,
+    168.48,
+    136.8
+   ]
+  },
+  "fbr_invoice_number": {
+   "value": "695148121026183409-0029",
+   "text": "695148121026183409-0029",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    131.04,
+    160.32,
+    255.36,
+    172.32
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-10-12",
+   "text": "12 Oct 2026",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    130.56,
+    137.76,
+    191.52,
+    149.28
+   ]
+  },
+  "po_number": {
+   "value": "PO 2026/42",
+   "text": "PO 2026/42",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    130.56,
+    148.8,
+    185.76,
+    160.8
+   ]
+  },
+  "value_excl_tax": {
+   "value": "510130.00",
+   "text": "Rs 510,130.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    491.52,
+    256.32,
+    560.64,
+    268.8
+   ]
+  },
+  "sales_tax": {
+   "value": "91823.40",
+   "text": "Rs 91,823.40",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    495.36,
+    270.72,
+    560.64,
+    282.72
+   ]
+  },
+  "total": {
+   "value": "601953.40",
+   "text": "Rs 601,953.40",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    491.52,
+    284.16,
+    563.04,
+    296.64
+   ]
+  },
+  "lines[1].description": {
+   "value": "Hand Wash 250ml x 24",
+   "text": "Hand Wash 250ml x 24",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    56.16,
+    217.92,
+    153.6,
+    230.88
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "3401.3000",
+   "text": "3401.3000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    187.2,
+    216.48,
+    230.4,
+    228.96
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    281.28,
+    216.0,
+    310.56,
+    227.04
+   ]
+  },
+  "lines[1].qty": {
+   "value": "72",
+   "text": "72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    266.88,
+    216.0,
+    277.44,
+    227.04
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "4358.00",
+   "text": "4,358.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    349.92,
+    215.52,
+    388.32,
+    225.6
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "313776.00",
+   "text": "313,776.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    414.24,
+    214.08,
+    463.2,
+    225.12
+   ]
+  },
+  "lines[1].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    480.96,
+    213.12,
+    497.28,
+    224.16
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "56479.68",
+   "text": "56,479.68",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    516.96,
+    211.68,
+    560.64,
+    224.16
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    57.12,
+    231.84,
+    158.4,
+    244.32
+   ]
+  },
+  "lines[2].hs_code": {
+   "value": "4819.1000",
+   "text": "4819.1000",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    187.68,
+    231.84,
+    231.36,
+    241.92
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    281.76,
+    230.4,
+    311.04,
+    241.44
+   ]
+  },
+  "lines[2].qty": {
+   "value": "62",
+   "text": "62",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    267.36,
+    230.4,
+    277.92,
+    241.44
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3167.00",
+   "text": "3,167.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    348.96,
+    228.0,
+    389.28,
+    240.48
+   ]
+  },
+  "lines[2].value_excl_tax": {
+   "value": "196354.00",
+   "text": "196,354.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    414.24,
+    228.0,
+    463.2,
+    239.04
+   ]
+  },
+  "lines[2].sales_tax_rate": {
+   "value": "18.00",
+   "text": "18%",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    482.88,
+    228.0,
+    496.32,
+    237.12
+   ]
+  },
+  "lines[2].sales_tax": {
+   "value": "35343.72",
+   "text": "35,343.72",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    517.44,
+    225.6,
+    561.12,
+    238.08
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.00209,
+ "latency_ms": 13766,
+ "scanned_detected": true
+}

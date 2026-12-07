@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Madina Wholesale has one invoice on file, MA-6731. Its total payable, including tax, is Rs 778,897.94. The invoice has been approved automatically.",
+  "numbers": [
+   {
+    "text": "Rs 778,897.94",
+    "value": 778897.94,
+    "kind": "value",
+    "field_ids": [
+     1707
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022872700000000003,
+ "latency_ms": 10046,
+ "queries": [
+  "SELECT s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_name_text, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE s.name ILIKE '%madina%' OR i.supplier_name_text ILIKE '%madina%' ORDER BY i.invoice_id"
+ ]
+}

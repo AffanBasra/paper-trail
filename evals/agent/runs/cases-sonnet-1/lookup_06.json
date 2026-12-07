@@ -1,0 +1,50 @@
+{
+ "answer": {
+  "answer": "The total payable including tax across Saeed Brothers' 2 invoices is Rs 749,097.04. That is SA-6321 at Rs 19,254.06 plus SA-4920 at Rs 729,842.98. Both have been auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 749,097.04",
+    "value": 749097.04,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "Rs 19,254.06",
+    "value": 19254.06,
+    "kind": "value",
+    "field_ids": [
+     1560
+    ]
+   },
+   {
+    "text": "Rs 729,842.98",
+    "value": 729842.98,
+    "kind": "value",
+    "field_ids": [
+     2380
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.032377,
+ "latency_ms": 59641,
+ "queries": [
+  "SELECT s.supplier_id, s.name, (SELECT string_agg(alias,' | ') FROM core.supplier_aliases a WHERE a.supplier_id=s.supplier_id) aliases FROM core.suppliers s WHERE s.name ILIKE '%saeed%' OR s.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%saeed%')",
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_id, i.supplier_name_text, i.total, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_name_text ILIKE '%saeed%' ORDER BY 1",
+  "SELECT sum(total) s, count(*) c FROM core.invoices WHERE supplier_id=26 OR supplier_name_text ILIKE '%saeed%'"
+ ]
+}

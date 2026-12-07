@@ -1,0 +1,237 @@
+{
+ "doc_name": "inv_003",
+ "fields": {
+  "supplier_name": {
+   "value": "Ravi Distribution (Pvt) Ltd",
+   "text": "Ravi Distribution (Pvt) Ltd",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    40.0,
+    73.33,
+    185.8,
+    82.33
+   ]
+  },
+  "seller_ntn": {
+   "value": "4515850-6",
+   "text": "NTN: 4515850-6",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    330.0,
+    88.33,
+    473.6,
+    97.47
+   ]
+  },
+  "seller_strn": {
+   "value": "5317139005329",
+   "text": "STRN: 5317139005329",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    330.0,
+    100.33,
+    495.2,
+    109.47
+   ]
+  },
+  "buyer_name": {
+   "value": "KHYBER MATCHES",
+   "text": "Buyer: KHYBER MATCHES",
+   "confidence": 0.8,
+   "page": 1,
+   "box": [
+    40.0,
+    60.47,
+    422.4,
+    71.57
+   ]
+  },
+  "buyer_ntn": {
+   "value": "4417823-6",
+   "text": "NTN: 4417823-6",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    40.0,
+    97.33,
+    183.6,
+    106.47
+   ]
+  },
+  "buyer_strn": {
+   "value": "3277876154321",
+   "text": "STRN: 3277876154321",
+   "confidence": 0.5,
+   "page": 1,
+   "box": [
+    40.0,
+    109.33,
+    205.2,
+    118.47
+   ]
+  },
+  "invoice_number": {
+   "value": "KH-4531",
+   "text": "Inv Serial # KH-4531",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    40.0,
+    135.33,
+    172.8,
+    144.47
+   ]
+  },
+  "invoice_date": {
+   "value": "2026-07-29",
+   "text": "Date 29/07/26",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    40.0,
+    147.33,
+    178.2,
+    156.47
+   ]
+  },
+  "po_number": {
+   "value": "po#0003",
+   "text": "Against PO po#0003",
+   "confidence": 0.85,
+   "page": 1,
+   "box": [
+    40.0,
+    159.33,
+    172.8,
+    168.47
+   ]
+  },
+  "value_excl_tax": {
+   "value": "202925.00",
+   "text": "Rs 202,925.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    253.33,
+    547.0,
+    262.33
+   ]
+  },
+  "sales_tax": {
+   "value": "36526.50",
+   "text": "Rs 36,526.50",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    482.2,
+    267.33,
+    547.0,
+    276.33
+   ]
+  },
+  "discount": {
+   "value": "500.00",
+   "text": "Rs 500.00",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    498.4,
+    281.33,
+    547.0,
+    290.33
+   ]
+  },
+  "total": {
+   "value": "238951.50",
+   "text": "Rs 238,951.50",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    476.8,
+    295.33,
+    547.0,
+    304.33
+   ]
+  },
+  "lines[1].description": {
+   "value": "Sugar 50kg",
+   "text": "Sugar 50kg",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    42.0,
+    223.3,
+    90.0,
+    231.3
+   ]
+  },
+  "lines[1].hs_code": {
+   "value": "1701.9900",
+   "text": "1701.9900",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    202.0,
+    223.3,
+    245.2,
+    231.3
+   ]
+  },
+  "lines[1].qty": {
+   "value": "25",
+   "text": "25",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    289.4,
+    223.3,
+    299.0,
+    231.3
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "8117.00",
+   "text": "8,117.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    334.6,
+    223.3,
+    373.0,
+    231.3
+   ]
+  },
+  "lines[1].value_excl_tax": {
+   "value": "202925.00",
+   "text": "202,925.00",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    415.0,
+    223.3,
+    463.0,
+    231.3
+   ]
+  },
+  "lines[1].sales_tax": {
+   "value": "36526.50",
+   "text": "36,526.50",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    503.8,
+    223.3,
+    547.0,
+    231.3
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0015930999999999999,
+ "latency_ms": 12172,
+ "scanned_detected": false
+}

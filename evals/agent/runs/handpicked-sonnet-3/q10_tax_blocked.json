@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax total for Sitara Home Care. The procurement views I can read don't hold a sales tax amount for invoices. The invoice records have only the value excluding tax and the discount, and the invoice lines have only quantity, unit price and value excluding tax. Sitara Home Care has 4 invoices on file, but none has a tax figure.\n\nI could work out the tax from a rate, but that would be an estimate and not what the invoices actually charged. The tax amounts may sit in a schema my role can't read. Finance could pull them from the source invoices or from a role with wider access.\n\nIf you'd like, I can give you the total value excluding tax for those 4 invoices instead.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0280572,
+ "latency_ms": 15547,
+ "queries": [
+  "select * from suppliers where name ilike '%sitara%'",
+  "select p.target_table, p.target_column, count(*) from field_provenance p join invoices i on p.target_table='core.invoices' and p.target_row_id=i.invoice_id where i.supplier_id=15 group by 1,2"
+ ]
+}

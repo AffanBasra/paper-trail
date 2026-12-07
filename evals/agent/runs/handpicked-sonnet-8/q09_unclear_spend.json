@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before I add up any spend.",
+  "numbers": [],
+  "question_back": "Which period (for example this month, this year, or all time) and which supplier, or all suppliers, do you want, and should spend be based on invoiced totals or on purchase order values?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.010134299999999999,
+ "latency_ms": 6532,
+ "queries": []
+}

@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Invoice IQ-1794 bills 98 of Safety Matches x 100, but GRN-2026-0052 shows only 87 received. That is 11 more than we received. IQ-1794 is still in review, so no one has checked it yet. Its other lines (Black Tea 950g and Juice 1L x 12) match what we received. The other Iqbal Distribution Services invoices (IQ-2196 and IQ-5728) match their goods received notes on every line.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06017949999999999,
+ "latency_ms": 21000,
+ "queries": [
+  "select supplier_id, name from suppliers where name ilike '%iqbal%'",
+  "with inv as (select i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.product_id, il.description, il.qty from invoices i join invoice_lines il using(invoice_id) where i.supplier_id=32),\ng as (select gr.po_id, gl.product_id, sum(gl.qty_received) rec, count(*) n, string_agg(distinct gr.grn_number, ', ') grns, string_agg(distinct gr.review_status, ',') grs from grns gr join grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number, inv.review_status, inv.description, inv.qty, g.rec, g.grns, g.grs, inv.invoice_line_id, inv.invoice_id, inv.po_id, inv.product_id from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1",
+  "with inv as (select i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.description, il.qty from invoices i join invoice_lines il using(invoice_id) where i.supplier_id=32),\ng as (select gr.po_id, gl.description, sum(gl.qty_received) rec, string_agg(distinct gr.grn_number, ', ') grns, string_agg(distinct gr.review_status, ',') grs from grns gr join grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number, inv.invoice_id, inv.review_status, inv.description, inv.qty, g.rec, g.grns, g.grs, inv.invoice_line_id, inv.qty-g.rec as diff from inv left join g on g.po_id=inv.po_id and lower(trim(g.description))=lower(trim(inv.description)) order by 1,2,4",
+  "select field_id, target_table, target_row_id, target_column, extracted_value from trail.field_provenance where (target_table='core.invoice_lines' and target_row_id=117 and target_column='qty') or (target_table='core.invoices' and target_row_id=52 and target_column='invoice_number') or (target_table='core.grn_lines' and target_column='qty_received' and target_row_id in (select gl.grn_line_id from core.grn_lines gl join core.grns g using(grn_id) where g.grn_number='GRN-2026-0052' and gl.description ilike 'Safety Matches%'))"
+ ]
+}

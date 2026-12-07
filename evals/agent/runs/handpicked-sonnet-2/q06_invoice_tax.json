@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Invoice SI-8873 (Sitara Home Care) was charged Rs 132,457.14 in sales tax. The figure is auto-approved. The invoice shows no further tax or extra tax.",
+  "numbers": [
+   {
+    "text": "Rs 132,457.14",
+    "value": 132457.14,
+    "kind": "value",
+    "field_ids": [
+     1766
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0197934,
+ "latency_ms": 10468,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.sales_tax, i.further_tax, i.extra_tax, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number ILIKE '%8873%'"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "answer": {
+  "answer": "Six invoice records have a printed total that doesn't equal value excl. tax + sales tax \u2212 discount. All printed totals are too high, and all six are auto_approved (not \"in_review\"). \n- TA-9782: printed total Rs 635,491.90, over by Rs 1,000.00.\n- KH-1310 (appears twice, so check for a duplicate): printed total Rs 1,011,684.78, over by Rs 900.00 after subtracting the Rs 500.00 discount. If the discount shouldn't be subtracted, it is over by Rs 400.00.\n- KA-1187: printed total Rs 79,901.04, over by Rs 100.00.\n- IQ-2196: printed total Rs 323,541.54, over by Rs 100.00.\n- TA-9755: printed total Rs 506,998.50, over by Rs 100.00.\nNone of these has further tax, extra tax or FED, so only sales tax was used.",
+  "numbers": [
+   {
+    "text": "Rs 635,491.90",
+    "value": 635491.9,
+    "kind": "value",
+    "field_ids": [
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314,
+     3360
+    ]
+   },
+   {
+    "text": "Rs 900.00",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     2314
+    ]
+   },
+   {
+    "text": "Rs 500.00",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     2313,
+     3359
+    ]
+   },
+   {
+    "text": "Rs 400.00",
+    "value": 400.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2314
+    ]
+   },
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2506,
+     2507,
+     2508
+    ]
+   },
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 506,998.50",
+    "value": 506998.5,
+    "kind": "value",
+    "field_ids": [
+     3115
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0419438,
+ "latency_ms": 22093,
+ "queries": [
+  "select invoice_id, invoice_kind, invoice_number, review_status, value_excl_tax v, sales_tax st, further_tax ft, extra_tax et, st_withheld sw, fed, discount d, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) calc from core.invoices where abs(total-(value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0)))>0.01 or total is null or value_excl_tax is null order by invoice_id",
+  "select target_row_id, target_column, field_id, extracted_value from trail.field_provenance where target_table='core.invoices' and target_row_id in (16,33,40,43,63,72) and target_column in ('total','value_excl_tax','sales_tax','discount','further_tax','extra_tax','fed') order by 1,2"
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "answer": "Yes. Two Lahore Paper Products invoices show sales tax but no seller STRN: LA-7154 (sales tax Rs 6,933.60; it appears twice in the data as a duplicate record) and LA-9592 (sales tax Rs 96,076.44). Both are still \"in review\", so no one has checked them yet.",
+  "numbers": [
+   {
+    "text": "Two",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     2612,
+     2682
+    ]
+   },
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     2612,
+     3281
+    ]
+   },
+   {
+    "text": "Rs 96,076.44",
+    "value": 96076.44,
+    "kind": "value",
+    "field_ids": [
+     2682
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0264263,
+ "latency_ms": 11312,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.supplier_id, i.seller_strn, i.sales_tax, i.review_status, p.field_id AS tax_fid FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE (i.supplier_name_text ILIKE '%lahore paper%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%lahore paper%')) ORDER BY i.invoice_number"
+ ]
+}

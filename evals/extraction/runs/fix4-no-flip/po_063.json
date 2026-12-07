@@ -1,0 +1,201 @@
+{
+ "doc_name": "po_063",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0063",
+   "text": "PO-2026-0063",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-08-26",
+   "text": "26-Aug-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    527.03,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Taj Spices",
+   "text": "Taj Spices",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    82.01,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "7342160-7",
+   "text": "7342160-7",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Iodised Salt 800g x 24",
+   "text": "Iodised Salt 800g x 24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    145.16,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    280.01,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "91",
+   "text": "91",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1131.00",
+   "text": "1,131.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  },
+  "lines[2].description": {
+   "value": "Corrugated Boxes x 50",
+   "text": "Corrugated Boxes x 50",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    192.0,
+    147.82,
+    200.0
+   ]
+  },
+  "lines[2].unit": {
+   "value": "Bundle",
+   "text": "Bundle",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    192.0,
+    280.9,
+    200.0
+   ]
+  },
+  "lines[2].qty": {
+   "value": "68",
+   "text": "68",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    192.0,
+    367.0,
+    200.0
+   ]
+  },
+  "lines[2].unit_price": {
+   "value": "3167.00",
+   "text": "3,167.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    192.0,
+    447.0,
+    200.0
+   ]
+  },
+  "lines[3].description": {
+   "value": "Bath Soap 100g x 72",
+   "text": "Bath Soap 100g x 72",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    206.0,
+    140.72,
+    214.0
+   ]
+  },
+  "lines[3].unit": {
+   "value": "Carton",
+   "text": "Carton",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    206.0,
+    280.01,
+    214.0
+   ]
+  },
+  "lines[3].qty": {
+   "value": "22",
+   "text": "22",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    206.0,
+    367.0,
+    214.0
+   ]
+  },
+  "lines[3].unit_price": {
+   "value": "5059.00",
+   "text": "5,059.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    206.0,
+    447.0,
+    214.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0009325,
+ "latency_ms": 6313,
+ "scanned_detected": false
+}

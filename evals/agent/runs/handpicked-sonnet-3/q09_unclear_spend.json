@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "Before I total anything, I need to know which spend you mean. The invoice data covers 4 July to 8 November 2026 and has 72 supplier invoices, and \"spend\" could be read several ways.",
+  "numbers": [],
+  "question_back": "What period (or supplier) should I total, and do you mean invoiced amounts (including tax), PO value, or goods actually received?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.019268399999999998,
+ "latency_ms": 11936,
+ "queries": [
+  "select invoice_kind, review_status, count(*), sum(total), min(invoice_date), max(invoice_date) from core.invoices group by 1,2"
+ ]
+}

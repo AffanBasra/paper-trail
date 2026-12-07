@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before I give you a total.",
+  "numbers": [],
+  "question_back": "Do you mean the total of supplier invoices or of purchase orders, and for which period (and all suppliers or one in particular)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.010119800000000002,
+ "latency_ms": 6280,
+ "queries": []
+}

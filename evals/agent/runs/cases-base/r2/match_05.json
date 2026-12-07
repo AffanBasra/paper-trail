@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Shan-e-Punjab Foods invoice SH-4060 charged Rs 3,481.56 per unit for Corrugated Boxes x 50. Purchase order PO-2026-0019 priced them at Rs 3,167, so the invoice is 9.93% higher. The other two lines on that invoice, Plastic Bags 1kg and Wheat Flour 20kg, match the PO price. SH-4060 is still \"in review\", so a person hasn't checked it yet. The warehouse has three Shan-e-Punjab Foods invoice lines in total, and this is the only one above the 2% threshold.",
+  "numbers": [
+   {
+    "text": "Rs 3,481.56",
+    "value": 3481.56,
+    "kind": "value",
+    "field_ids": [
+     1926
+    ]
+   },
+   {
+    "text": "Rs 3,167",
+    "value": 3167.0,
+    "kind": "value",
+    "field_ids": [
+     217
+    ]
+   },
+   {
+    "text": "9.93%",
+    "value": 9.93,
+    "kind": "other",
+    "field_ids": [
+     1926,
+     217
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.06339260000000001,
+ "latency_ms": 22312,
+ "queries": [
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pn.field_id f_inv, pi.field_id f_invp, pp.field_id f_pop, po.po_number\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nWHERE s.name ILIKE '%Shan-e-Punjab%' AND il.unit_price > pl.unit_price*1.02\nORDER BY i.invoice_number",
+  "SELECT s.name, count(*) n, max(round((il.unit_price-pl.unit_price)/pl.unit_price*100,2)) maxpct, count(i.po_id) withpo\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nWHERE s.name ILIKE '%Punjab%' OR s.name ILIKE '%Shan%' GROUP BY s.name",
+  "SELECT i.invoice_id, i.invoice_number, i.review_status, i.po_id, i.po_number_text, il.invoice_line_id, il.product_id, il.description, il.unit_price, pl.po_line_id, pl.product_id pl_prod, pl.description pl_desc, pl.unit_price po_price\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id\nWHERE s.name='Shan-e-Punjab Foods' ORDER BY 1,6",
+  "SELECT i.invoice_number, i.review_status, po.po_number, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct, pn.field_id f_inv, pi.field_id f_invp, pp.field_id f_pop, pq.field_id f_po\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.purchase_orders po ON po.po_id=i.po_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.description=il.description\nLEFT JOIN trail.field_provenance pn ON pn.target_table='core.invoices' AND pn.target_row_id=i.invoice_id AND pn.target_column='invoice_number'\nLEFT JOIN trail.field_provenance pi ON pi.target_table='core.invoice_lines' AND pi.target_row_id=il.invoice_line_id AND pi.target_column='unit_price'\nLEFT JOIN trail.field_provenance pp ON pp.target_table='core.po_lines' AND pp.target_row_id=pl.po_line_id AND pp.target_column='unit_price'\nLEFT JOIN trail.field_provenance pq ON pq.target_table='core.purchase_orders' AND pq.target_row_id=po.po_id AND pq.target_column='po_number'\nWHERE s.name='Shan-e-Punjab Foods' AND il.unit_price > pl.unit_price*1.02"
+ ]
+}

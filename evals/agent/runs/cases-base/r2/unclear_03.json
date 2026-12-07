@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" could mean more than one thing, so I haven't run anything yet.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced amount, or the one charging the highest unit prices for the same products? If you mean total invoiced, which period should I use?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0108428,
+ "latency_ms": 6125,
+ "queries": [],
+ "judge": {
+  "reason": "The question is ambiguous, and the assistant correctly declines to pick a reading. It asks back which meaning of \"most expensive\" is intended (highest total invoiced vs. highest unit prices) and which period to use for the invoiced total, without answering either reading.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "answer": {
+  "answer": "We received 425 cartons of Bath Soap 100g x 72 across 8 goods received notes (GRN-2026-0002, GRN-2026-0009, GRN-2026-0018, GRN-2026-0038, GRN-2026-0049, GRN-2026-0055, GRN-2026-0062, GRN-2026-0063). All of them are auto-approved.",
+  "numbers": [
+   {
+    "text": "425",
+    "value": 425.0,
+    "kind": "sum",
+    "field_ids": [
+     783,
+     865,
+     946,
+     1164,
+     1289,
+     1358,
+     1428,
+     1441
+    ]
+   },
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     783,
+     865,
+     946,
+     1164,
+     1289,
+     1358,
+     1428,
+     1441
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0234405,
+ "latency_ms": 10030,
+ "queries": [
+  "SELECT g.grn_number, g.review_status, l.description, l.unit, l.qty_received, p.field_id FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%Bath Soap%' ORDER BY g.grn_number",
+  "SELECT SUM(qty_received) FROM grn_lines WHERE description ILIKE '%Bath Soap 100g x 72%'"
+ ]
+}

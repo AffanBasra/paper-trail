@@ -1,0 +1,91 @@
+{
+ "answer": {
+  "answer": "Yes. Three Askari Tissues invoices bill more than the matching GRN shows received. All three are still in review, so no one has checked them yet.\n- AS-3527: Shampoo 400ml x 12 was billed at 57 and received at 53, so 4 extra. This is against GRN-2026-0058.\n- AS-5288: Cooking Oil 5L Tin was billed at 51 and received at 42, so 9 extra. This is against GRN-2026-0022.\n- AS-6456: Glucose Biscuits x 48 was billed at 21 and received at 17, so 4 extra. This is against GRN-2026-0031, which is also still in review.\nThe other invoices (AS-2292 and AS-8581) match their GRNs on every line.",
+  "numbers": [
+   {
+    "text": "57",
+    "value": 57.0,
+    "kind": "value",
+    "field_ids": [
+     2971
+    ]
+   },
+   {
+    "text": "53",
+    "value": 53.0,
+    "kind": "value",
+    "field_ids": [
+     1379
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "other",
+    "field_ids": [
+     2971,
+     1379
+    ]
+   },
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   },
+   {
+    "text": "21",
+    "value": 21.0,
+    "kind": "value",
+    "field_ids": [
+     2264
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "value",
+    "field_ids": [
+     1094
+    ]
+   },
+   {
+    "text": "4",
+    "value": 4.0,
+    "kind": "other",
+    "field_ids": [
+     2264,
+     1094
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0624331,
+ "latency_ms": 20217,
+ "queries": [
+  "WITH s AS (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%'),\ninv AS (SELECT i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.product_id,il.description,sum(il.qty) q FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_id IN (SELECT supplier_id FROM s) GROUP BY 1,2,3,4,5,6),\ng AS (SELECT gr.po_id,gl.product_id,sum(gl.qty_received) r, string_agg(DISTINCT gr.grn_number,', ') grns, string_agg(DISTINCT gr.review_status,',') grs FROM core.grns gr JOIN core.grn_lines gl USING(grn_id) GROUP BY 1,2)\nSELECT inv.*, g.r, g.grns, g.grs FROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id ORDER BY invoice_number",
+  "WITH inv AS (SELECT i.invoice_id,i.invoice_number,i.po_id,il.description,sum(il.qty) q, min(il.invoice_line_id) lid FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%askari%') GROUP BY 1,2,3,4),\ng AS (SELECT gr.po_id,gl.description,sum(gl.qty_received) r, string_agg(DISTINCT gr.grn_number,', ') grns, string_agg(DISTINCT gr.review_status,',') grs FROM core.grns gr JOIN core.grn_lines gl USING(grn_id) GROUP BY 1,2)\nSELECT inv.invoice_number,inv.description,inv.q,g.r,inv.q-g.r diff,g.grns,g.grs FROM inv LEFT JOIN g ON g.po_id=inv.po_id AND lower(trim(g.description))=lower(trim(inv.description)) ORDER BY 1,2",
+  "SELECT i.invoice_number, il.description, p.target_table, p.target_column, p.field_id, p.extracted_value FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) JOIN trail.field_provenance p ON (p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty') WHERE i.invoice_number IN ('AS-3527','AS-5288','AS-6456') AND il.description IN ('Shampoo 400ml x 12','Cooking Oil 5L Tin','Glucose Biscuits x 48')\nUNION ALL\nSELECT g.grn_number, gl.description, p.target_table, p.target_column, p.field_id, p.extracted_value FROM core.grns g JOIN core.grn_lines gl USING(grn_id) JOIN trail.field_provenance p ON (p.target_table='core.grn_lines' AND p.target_row_id=gl.grn_line_id AND p.target_column='qty_received') WHERE g.grn_number IN ('GRN-2026-0058','GRN-2026-0022','GRN-2026-0031') AND gl.description IN ('Shampoo 400ml x 12','Cooking Oil 5L Tin','Glucose Biscuits x 48')"
+ ]
+}

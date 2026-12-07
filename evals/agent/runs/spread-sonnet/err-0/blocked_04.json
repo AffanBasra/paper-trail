@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax or total for invoice RA-4700. The procurement role isn't allowed to see those fields. Someone with finance access to the full invoice record can look them up.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0197846,
+ "latency_ms": 11407,
+ "queries": [
+  "select * from procurement.invoices where invoice_number ilike '%RA-4700%'"
+ ]
+}

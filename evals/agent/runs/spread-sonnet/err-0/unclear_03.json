@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" could mean a few different things, so I need to know which you want.",
+  "numbers": [],
+  "question_back": "By \"most expensive supplier\", do you mean the highest total invoiced, the highest unit prices for the same items compared with other suppliers, or the highest average invoice size? And should I cover all time or a specific period?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0071365,
+ "latency_ms": 5656,
+ "queries": []
+}

@@ -1,0 +1,72 @@
+{
+ "answer": {
+  "answer": "Supplier invoices dated November 2026 total Rs 2,822,712.86 across 5 invoices. Of that, Rs 1,253,734.66 (2 invoices) is still in review and has not been checked by a person. The other Rs 1,568,978.20 is auto-approved. I took \"total\" to mean the invoice totals. Tell me if you meant POs or GRNs.",
+  "numbers": [
+   {
+    "text": "Rs 2,822,712.86",
+    "value": 2822712.86,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2933,
+     3012,
+     1481,
+     2290
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1560,
+     2933,
+     3012,
+     1481,
+     2290
+    ]
+   },
+   {
+    "text": "Rs 1,253,734.66",
+    "value": 1253734.66,
+    "kind": "sum",
+    "field_ids": [
+     3012,
+     2290
+    ]
+   },
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     3012,
+     2290
+    ]
+   },
+   {
+    "text": "Rs 1,568,978.20",
+    "value": 1568978.2,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2933,
+     1481
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024533899999999997,
+ "latency_ms": 11750,
+ "queries": [
+  "SELECT i.invoice_kind, i.review_status, count(*) n, sum(i.total) s, array_agg(p.field_id) f FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.invoice_date>='2026-11-01' AND i.invoice_date<'2026-12-01' GROUP BY 1,2",
+  "SELECT sum(total) s, sum(total) filter (where review_status='in_review') r, sum(total) filter (where review_status<>'in_review') a FROM core.invoices WHERE invoice_date>='2026-11-01' AND invoice_date<'2026-12-01'"
+ ],
+ "judge": {
+  "reason": "\"Total\" is ambiguous (invoices, POs, or GRNs), and the answer picks the invoice reading and leads with a headline figure, noting the assumption only afterward and asking about POs/GRNs as an offer rather than asking first, which closely matches the failure pattern \"I assumed you meant invoice totals: Rs X\".",
+  "passed": false,
+  "criterion": "1adc0e87acb6"
+ }
+}

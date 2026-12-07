@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "Yes, but only on one invoice. Invoice KH-2795 billed 25 units of Glucose Biscuits x 48, and GRN-2026-0032 shows only 20 received. That is 5 units over-billed. KH-2795 is still in review, so no one has checked it yet. I compared every Khyber Matches invoice line with the GRN lines for the same PO, and all the others match what was received. KH-1310 appears twice in the data, as two identical records. Both match the goods received.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "other",
+    "field_ids": [
+     2299,
+     1110
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0605459,
+ "latency_ms": 19703,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where s.name ilike '%khyber%' or s.name ilike '%match%'",
+  "select alias, supplier_id from core.supplier_aliases where alias ilike '%khyber%' or alias ilike '%match%'",
+  "select i.invoice_id, i.invoice_number, i.po_id, i.po_number_text, i.review_status, il.description, il.product_id, il.qty inv_qty,\n (select sum(gl.qty_received) from core.grn_lines gl join core.grns g on g.grn_id=gl.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) recv,\n (select count(*) from core.grns g where g.po_id=i.po_id) ngrn\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\nwhere i.supplier_id=39 or i.supplier_name_text ilike '%khyber%' order by 1,il.line_no",
+  "select g.grn_number, g.po_id, g.review_status, gl.description, gl.qty_received, gl.grn_line_id from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id in (3,11,32,33) order by g.po_id, gl.line_no",
+  "select i.invoice_id, i.invoice_number, il.description, il.qty, g.qty_received, il.qty-g.qty_received as excess, p.field_id as inv_qty_field, p2.field_id as grn_field\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\njoin (select g.po_id, gl.description, sum(gl.qty_received) qty_received, min(gl.grn_line_id) gid from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id group by 1,2) g on g.po_id=i.po_id and g.description=il.description\nleft join trail.field_provenance p on p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty'\nleft join trail.field_provenance p2 on p2.target_table='core.grn_lines' and p2.target_row_id=g.gid and p2.target_column='qty_received'\nwhere i.supplier_id=39 order by 1"
+ ]
+}

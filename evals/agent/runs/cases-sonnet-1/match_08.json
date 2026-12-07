@@ -1,0 +1,66 @@
+{
+ "answer": {
+  "answer": "Yes, on two invoices. Both are still in review, so nobody has checked them yet.\n- KA-2868: billed 60 Cooking Oil 5L Tin, but GRN-2026-0006 shows 43 received. That is 17 more than received.\n- KA-8790: billed 86 Plastic Bags 1kg, but GRN-2026-0055 shows 70 received. That is 16 more than received.\nThe other Karakoram Rice Mills invoices (KA-1187, KA-2758, KA-4268) match their GRNs. The other lines on KA-8790 also match.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.061884400000000006,
+ "latency_ms": 19342,
+ "queries": [
+  "with g as (select gr.po_id, gl.product_id, sum(gl.qty_received) q, count(*) n from core.grn_lines gl join core.grns gr using(grn_id) group by 1,2)\nselect i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.qty, g.q received, g.n, il.qty-g.q excess,\n (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') f_inv,\n (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty') f_qty\nfrom core.invoices i join core.suppliers s using(supplier_id) join core.invoice_lines il using(invoice_id)\nleft join g on g.po_id=i.po_id and g.product_id=il.product_id\nwhere s.name ilike '%Karakoram%' order by 2,4",
+  "select i.invoice_number, i.po_id, i.po_number_text, il.product_id, il.description, il.qty, gr.grn_number, gr.po_id grn_po, gr.review_status, gl.product_id gp, gl.description gd, gl.qty_received\nfrom core.invoices i join core.suppliers s using(supplier_id) join core.invoice_lines il using(invoice_id)\nleft join core.grns gr on gr.po_number_text=i.po_number_text or gr.po_id=i.po_id\nleft join core.grn_lines gl on gl.grn_id=gr.grn_id and (gl.product_id=il.product_id or gl.description=il.description)\nwhere s.name ilike '%Karakoram%' order by 1,5",
+  "select i.invoice_number, il.description, il.qty, gl.qty_received, il.qty-gl.qty_received diff, gr.grn_number, i.review_status,\n (select field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='invoice_number') f_inv,\n (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty') f_qty,\n (select field_id from trail.field_provenance p where p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received') f_rec\nfrom core.invoices i join core.invoice_lines il using(invoice_id) join core.grns gr on gr.po_id=i.po_id join core.grn_lines gl on gl.grn_id=gr.grn_id and gl.description=il.description\nwhere i.invoice_id in (6,55) and il.qty>gl.qty_received"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Usman & Sons has one invoice, US-7062. Its total payable including tax is Rs 1,287,844.38. It is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 1,287,844.38",
+    "value": 1287844.38,
+    "kind": "value",
+    "field_ids": [
+     1481
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.029976199999999998,
+ "latency_ms": 11016,
+ "queries": [
+  "select s.supplier_id, s.name, (select string_agg(alias, ' | ') from core.supplier_aliases a where a.supplier_id=s.supplier_id) aliases from core.suppliers s where s.name ilike '%usman%' or s.supplier_id in (select supplier_id from core.supplier_aliases where alias ilike '%usman%')",
+  "select invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status from core.invoices where supplier_name_text ilike '%usman%' order by invoice_id",
+  "select i.invoice_id, i.invoice_kind, i.invoice_number, i.supplier_name_text, i.total, i.review_status, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=20 order by 1"
+ ]
+}

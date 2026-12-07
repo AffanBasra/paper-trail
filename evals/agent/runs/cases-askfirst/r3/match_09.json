@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Invoice KH-2795 bills 25 of Glucose Biscuits x 48, but GRN-2026-0032 shows only 20 received. KH-2795 has not been checked by a person yet (in_review). Its other line, Wheat Flour 20kg, matches the GRN.\n\nI compared invoice quantities with GRN quantities line by line for all Khyber Matches invoices: KH-4531, KH-4711, KH-2795 and KH-1310. The rest match their GRNs. KH-1310 and KH-4711 are also still in_review. KH-1310 appears twice in the data with identical lines, so it may be a duplicate entry.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "one invoice",
+    "value": 1.0,
+    "kind": "count",
+    "field_ids": [
+     2280
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0617047,
+ "latency_ms": 20000,
+ "queries": [
+  "WITH inv AS (\n SELECT i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.product_id, il.description, il.invoice_line_id, il.qty\n FROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id AND s.name ILIKE '%khyber%'\n JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id),\ng AS (\n SELECT gr.po_id, gl.product_id, sum(gl.qty_received) q, string_agg(DISTINCT gr.grn_number, ', ') grns, string_agg(DISTINCT gr.review_status, ', ') rs\n FROM core.grns gr JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id GROUP BY 1,2)\nSELECT inv.invoice_id, inv.invoice_number, inv.review_status, inv.description, inv.invoice_line_id, inv.qty, g.q, g.grns, g.rs, inv.po_id\nFROM inv LEFT JOIN g ON g.po_id=inv.po_id AND g.product_id=inv.product_id\nORDER BY 2",
+  "SELECT gr.grn_number, gr.po_id, gr.po_number_text, gr.supplier_id, gr.supplier_name_text, gr.review_status, gl.product_id, gl.description, gl.qty_received, gl.grn_line_id\nFROM core.grns gr JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id\nWHERE gr.po_id IN (33,32,3,11) OR gr.supplier_name_text ILIKE '%khyber%' OR gr.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%khyber%')\nORDER BY 1",
+  "SELECT i.invoice_id, i.invoice_number, i.po_id, i.po_number_text, i.supplier_id, i.supplier_name_text, il.product_id FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.supplier_name_text ILIKE '%khyber%' OR i.supplier_id IN (SELECT supplier_id FROM core.suppliers WHERE name ILIKE '%khyber%') ORDER BY 1",
+  "SELECT field_id, target_table, target_row_id, target_column, extracted_value FROM trail.field_provenance\nWHERE (target_table='core.invoice_lines' AND target_row_id=73 AND target_column='qty')\nOR (target_table='core.grn_lines' AND target_row_id=73 AND target_column='qty_received')\nOR (target_table='core.invoices' AND target_row_id IN (32,33,72) AND target_column='invoice_number')"
+ ]
+}

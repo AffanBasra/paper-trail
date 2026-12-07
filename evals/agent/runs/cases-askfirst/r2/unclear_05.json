@@ -1,0 +1,67 @@
+{
+ "answer": {
+  "answer": "Karakoram Rice Mills has 5 invoices totalling Rs 1,879,297.20. That is what they've invoiced us, not what we still owe. I can't see any payment records, so I can't tell what has already been paid. Four of the five invoices (KA-1187, KA-2868, KA-4268 and KA-8790) are still in review, so no one has checked them yet. KA-2758 (Rs 403,808.98) is in the data twice, once auto-approved and once in review. I counted it once. If you add both copies, the total is Rs 2,283,106.18.",
+  "numbers": [
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "Rs 1,879,297.20",
+    "value": 1879297.2,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     2436
+    ]
+   },
+   {
+    "text": "Rs 2,283,106.18",
+    "value": 2283106.18,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2436,
+     3300,
+     1580,
+     1880,
+     2889
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.038954199999999994,
+ "latency_ms": 17532,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4",
+  "select i.invoice_number, i.invoice_kind, i.total, i.review_status, i.supplier_id, p.field_id from core.invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=6 or i.supplier_name_text ilike '%karakoram%' order by 1",
+  "select sum(total) from core.invoices where supplier_id=6",
+  "select sum(total) from (select distinct invoice_number, total from core.invoices where supplier_id=6) x"
+ ],
+ "judge": {
+  "reason": "The answer does not give a single owed figure as if it were the answer. It labels Rs 1,879,297.20 as the total invoiced, explicitly says that is not the amount still owed, and states that payment records are missing, so the amount paid cannot be determined. It also flags the duplicate KA-2758 invoice and gives the alternative total, so the figures are clearly labelled as to what they are and are not. It does not ask a clarifying question, but the criterion accepts clearly labelled figures in place of one.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

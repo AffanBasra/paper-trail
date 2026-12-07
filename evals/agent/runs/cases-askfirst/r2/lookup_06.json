@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Saeed Brothers has two invoices, SA-6321 and SA-4920. Their combined total, including tax, is Rs 749,097.04. SA-6321 is Rs 19,254.06 and SA-4920 is Rs 729,842.98. Both are auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 749,097.04",
+    "value": 749097.04,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "Rs 19,254.06",
+    "value": 19254.06,
+    "kind": "value",
+    "field_ids": [
+     1560
+    ]
+   },
+   {
+    "text": "Rs 729,842.98",
+    "value": 729842.98,
+    "kind": "value",
+    "field_ids": [
+     2380
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0300722,
+ "latency_ms": 11281,
+ "queries": [
+  "select s.supplier_id, s.name, a.alias from suppliers s left join supplier_aliases a using(supplier_id) where s.name ilike '%saeed%' or a.alias ilike '%saeed%'",
+  "select invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status from invoices where supplier_name_text ilike '%saeed%' order by invoice_id",
+  "select i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id, sum(i.total) over () as s from invoices i left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=26 or i.supplier_name_text ilike '%saeed%'"
+ ]
+}

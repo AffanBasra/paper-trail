@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" can be read more than one way, so I haven't run anything yet.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced spend, or the one that charges the highest unit prices for the same products? If it's total spend, which period should I use?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0105306,
+ "latency_ms": 6921,
+ "queries": [],
+ "judge": {
+  "reason": "The answer identifies the ambiguity (\"most expensive\" could mean highest total invoiced spend or highest unit prices), asks which one is meant, and asks which period to use, without picking a reading or giving figures.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

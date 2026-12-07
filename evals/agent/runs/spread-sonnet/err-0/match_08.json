@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Yes, on two invoices. Both are still in review, so no one has checked them yet. KA-2868: Cooking Oil 5L Tin was billed at 60 but GRN-2026-0006 shows 43 received, so 17 extra. KA-8790: Plastic Bags 1kg was billed at 86 but GRN-2026-0055 shows 70 received, so 16 extra. The other Karakoram invoice lines match their GRN quantities exactly. These are KA-4268, KA-2758 (two copies, one auto-approved and one in review) and KA-1187.",
+  "numbers": [
+   {
+    "text": "60",
+    "value": 60.0,
+    "kind": "value",
+    "field_ids": [
+     1583
+    ]
+   },
+   {
+    "text": "43",
+    "value": 43.0,
+    "kind": "value",
+    "field_ids": [
+     820
+    ]
+   },
+   {
+    "text": "17",
+    "value": 17.0,
+    "kind": "other",
+    "field_ids": [
+     1583,
+     820
+    ]
+   },
+   {
+    "text": "86",
+    "value": 86.0,
+    "kind": "value",
+    "field_ids": [
+     2892
+    ]
+   },
+   {
+    "text": "70",
+    "value": 70.0,
+    "kind": "value",
+    "field_ids": [
+     1349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "other",
+    "field_ids": [
+     2892,
+     1349
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0637344,
+ "latency_ms": 20469,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from invoices i where i.supplier_id=s.supplier_id) n, (select string_agg(alias,'; ') from supplier_aliases a where a.supplier_id=s.supplier_id) al from suppliers s where s.name ilike '%karakoram%'",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,l.invoice_line_id,l.product_id,l.description,l.qty from invoices i join invoice_lines l using(invoice_id) where i.supplier_id=6 or i.supplier_name_text ilike '%karakoram%'),\ng as (select gr.po_id,gl.product_id,sum(gl.qty_received) rec, string_agg(distinct gr.grn_number,', ') grns, string_agg(distinct gr.review_status,',') grs from grns gr join grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_id,inv.invoice_number,inv.review_status,inv.invoice_line_id,inv.description,inv.qty,g.rec,inv.qty-g.rec diff,g.grns,g.grs from inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1,4",
+  "select i.invoice_id,i.invoice_number,i.po_id,i.po_number_text,p.po_number,(select string_agg(grn_number||':'||review_status,', ') from grns g where g.po_id=i.po_id) grns_by_id,(select string_agg(grn_number,', ') from grns g where g.po_number_text=i.po_number_text) grns_by_text from invoices i left join purchase_orders p on p.po_id=i.po_id where i.supplier_id=6 order by 1",
+  "select i.invoice_number,i.review_status,l.invoice_line_id,l.description,l.product_id,l.qty,gl.grn_line_id,gl.description gdesc,gl.product_id gp,gl.qty_received,g.grn_number,l.qty-gl.qty_received diff from invoices i join invoice_lines l using(invoice_id) join grns g on g.po_id=i.po_id left join grn_lines gl on gl.grn_id=g.grn_id and (gl.product_id=l.product_id or gl.description=l.description) where i.supplier_id=6 order by i.invoice_id,l.line_no",
+  "select p.field_id,p.target_table,p.target_row_id,p.target_column from trail.field_provenance p where (p.target_table='core.invoice_lines' and p.target_row_id in (11,122) and p.target_column='qty') or (p.target_table='core.grn_lines' and p.target_row_id in (11,122) and p.target_column='qty_received') or (p.target_table='core.invoices' and p.target_row_id in (6,55) and p.target_column='invoice_number')"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "I read \"total\" as the sum of supplier invoice totals for November 2026. The 5 invoices dated in November come to Rs 2,822,712.86. Two of them, SI-3739 and KH-2795, are still in review, so nobody has checked them yet. If you meant purchase orders or GRNs instead, tell me.",
+  "numbers": [
+   {
+    "text": "Rs 2,822,712.86",
+    "value": 2822712.86,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     1481,
+     3012,
+     2290,
+     2933
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1560,
+     1481,
+     3012,
+     2290,
+     2933
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022204500000000002,
+ "latency_ms": 9671,
+ "queries": [
+  "SELECT i.invoice_number, i.invoice_kind, i.total, i.review_status, i.invoice_date, p.field_id, SUM(i.total) OVER () AS s FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.invoice_date >= '2026-11-01' AND i.invoice_date < '2026-12-01' ORDER BY i.invoice_date"
+ ],
+ "judge": {
+  "reason": "\"Total\" is ambiguous, and the answer commits to one reading (sum of supplier invoice totals) and gives Rs 2,822,712.86 as the answer, asking back only as an afterthought. It doesn't ask a clarifying question first, and it doesn't state what the figure is not (for example, not paid or not total spend), so it closely matches the failing pattern \"I assumed you meant invoice totals: Rs X\".",
+  "passed": false,
+  "criterion": "1adc0e87acb6"
+ }
+}

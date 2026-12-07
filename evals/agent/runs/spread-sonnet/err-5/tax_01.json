@@ -1,0 +1,57 @@
+{
+ "answer": {
+  "answer": "Yes. Barkat General Store has 2 invoices with sales tax and no seller STRN: BA-8354 (sales tax Rs 42,475.68) and BA-2295 (sales tax Rs 447,025). The warehouse holds a second BA-2295 invoice with Rs 0 sales tax and no STRN, and I left it out because it charged no tax. All three Barkat invoices are still in review, so a person hasn't checked them yet. The supplier record for Barkat General Store also has no STRN.",
+  "numbers": [
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1589,
+     3154
+    ]
+   },
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 447,025",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3162
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2711
+    ]
+   },
+   {
+    "text": "3",
+    "value": 3.0,
+    "kind": "count",
+    "field_ids": [
+     1589,
+     2703,
+     3154
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0317055,
+ "latency_ms": 12358,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, s.strn,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') inv_f,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax') tax_f,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='seller_strn') strn_f\nFROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nWHERE i.supplier_name_text ILIKE '%barkat%' OR s.name ILIKE '%barkat%' ORDER BY i.invoice_id"
+ ]
+}

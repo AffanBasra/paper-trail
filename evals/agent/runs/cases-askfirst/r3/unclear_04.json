@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "I need one detail before I list them.",
+  "numbers": [],
+  "question_back": "What counts as \"big\": the largest few invoices, or all invoices above an amount you choose (and for which supplier or period)?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0066144,
+ "latency_ms": 5734,
+ "queries": [],
+ "judge": {
+  "reason": "\"Show me the big invoices\" is ambiguous, and the assistant asks back what \"big\" means (largest few vs. above a chosen amount) and which supplier or period, without picking a reading or answering prematurely.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

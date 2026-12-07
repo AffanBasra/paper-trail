@@ -1,0 +1,93 @@
+{
+ "doc_name": "grn_011",
+ "fields": {
+  "grn_number": {
+   "value": "GRN-2026-0011",
+   "text": "GRN-2026-0011",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    80.0,
+    521.02,
+    89.0
+   ]
+  },
+  "received_date": {
+   "value": "2026-10-03",
+   "text": "03/10/2026",
+   "confidence": 0.6,
+   "page": 1,
+   "box": [
+    455.0,
+    92.0,
+    500.04,
+    101.0
+   ]
+  },
+  "po_number": {
+   "value": "PO-2026-0011",
+   "text": "PO-2026-0011",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    455.0,
+    104.0,
+    514.03,
+    113.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Khyber Matches",
+   "text": "Khyber Matches",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    100.0,
+    80.0,
+    165.03,
+    89.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Wheat Flour 20kg",
+   "text": "Wheat Flour 20kg",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    66.0,
+    158.0,
+    129.14,
+    166.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Bag",
+   "text": "Bag",
+   "confidence": 0.9,
+   "page": 1,
+   "box": [
+    296.0,
+    158.0,
+    310.23,
+    166.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "76",
+   "text": "76",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    422.1,
+    158.0,
+    431.0,
+    166.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006912999999999999,
+ "latency_ms": 7891,
+ "scanned_detected": false
+}

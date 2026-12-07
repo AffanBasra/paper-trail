@@ -14,3 +14,9 @@ __pycache__/
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Generated synthetic documents (rebuild with: uv run paper-trail generate)
+data/generated/
+data/real/
+evals/extraction/runs/selfcheck*/
+data/answers/

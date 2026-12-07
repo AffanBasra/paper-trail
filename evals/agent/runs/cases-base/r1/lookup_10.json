@@ -1,0 +1,26 @@
+{
+ "answer": {
+  "answer": "We have received 5 invoices from Askari Tissues: AS-8581, AS-5288, AS-2292, AS-6456 and AS-3527. AS-5288 is still in review, so a person hasn't checked it yet. The other four are auto-approved.",
+  "numbers": [
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1617,
+     1982,
+     2068,
+     2251,
+     2958
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0251875,
+ "latency_ms": 10016,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.supplier_id, s.name, i.review_status, p.field_id FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number' WHERE i.supplier_name_text ILIKE '%askari%' OR s.name ILIKE '%askari%' OR i.supplier_id IN (SELECT supplier_id FROM core.supplier_aliases WHERE alias ILIKE '%askari%') ORDER BY 1"
+ ]
+}

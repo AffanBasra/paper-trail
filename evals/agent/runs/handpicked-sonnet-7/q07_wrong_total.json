@@ -1,0 +1,86 @@
+{
+ "answer": {
+  "answer": "Five invoices have a printed total that doesn't equal value excl. tax + taxes (less discount). In every case the printed total is higher than the calculation gives:\n- IQ-2196: Rs 100 over.\n- KA-1187: Rs 100 over.\n- TA-9755: Rs 100 over.\n- TA-9782: Rs 1,000 over.\n- KH-1310: Rs 900 over, after taking off its Rs 500 discount. It appears twice in the data with identical values.\nI added sales tax, further tax, extra tax and FED, then subtracted the discount. I left out sales tax withheld. All of these are auto-approved, so none is still in review.",
+  "numbers": [
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2582,
+     2508,
+     2314,
+     3115,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2506,
+     2507,
+     2508
+    ]
+   },
+   {
+    "text": "Rs 100",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     3113,
+     3114,
+     3115
+    ]
+   },
+   {
+    "text": "Rs 1,000",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 900",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     2314
+    ]
+   },
+   {
+    "text": "Rs 500",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     2313
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0415706,
+ "latency_ms": 18562,
+ "queries": [
+  "select invoice_number, invoice_kind, review_status, value_excl_tax v, sales_tax st, further_tax ft, extra_tax et, fed, st_withheld sw, discount d, total, total-(v_ex) diff from (select *, coalesce(value_excl_tax,0)+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) v_ex from core.invoices) x where abs(total-v_ex)>0.01 order by invoice_number",
+  "select i.invoice_id, i.invoice_number, i.document_id, p.target_column, p.field_id, p.extracted_value from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('total','value_excl_tax','sales_tax','discount','invoice_number') where i.invoice_number in ('IQ-2196','KA-1187','KH-1310','TA-9755','TA-9782') order by 2,1,4"
+ ]
+}

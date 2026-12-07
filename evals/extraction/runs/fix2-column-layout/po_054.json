@@ -1,0 +1,105 @@
+{
+ "doc_name": "po_054",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0054",
+   "text": "PO-2026-0054",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-07-14",
+   "text": "14-Jul-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    522.52,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Ravi Hygiene Products",
+   "text": "Ravi Hygiene Products",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    131.53,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "9084124-1",
+   "text": "9084124-1",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Black Tea 950g",
+   "text": "Black Tea 950g",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    121.58,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Pack",
+   "text": "Pack",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    273.78,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "24",
+   "text": "24",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    358.1,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1604.00",
+   "text": "1,604.00",
+   "confidence": 0.96,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006585,
+ "latency_ms": 5639,
+ "scanned_detected": false
+}

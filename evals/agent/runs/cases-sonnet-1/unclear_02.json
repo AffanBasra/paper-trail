@@ -1,0 +1,59 @@
+{
+ "answer": {
+  "answer": "Supplier invoices dated November 2026 total Rs 2,822,712.86 across 5 invoices. I assumed \"total\" means invoice totals. Two of the invoices are still in review, so a person hasn't checked them yet: KH-2795 (Rs 183,749.60) and SI-3739 (Rs 1,069,985.06). Tell me if you meant purchase orders instead.",
+  "numbers": [
+   {
+    "text": "Rs 2,822,712.86",
+    "value": 2822712.86,
+    "kind": "sum",
+    "field_ids": [
+     2933,
+     2290,
+     1560,
+     3012,
+     1481
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2933,
+     2290,
+     1560,
+     3012,
+     1481
+    ]
+   },
+   {
+    "text": "Rs 183,749.60",
+    "value": 183749.6,
+    "kind": "value",
+    "field_ids": [
+     2290
+    ]
+   },
+   {
+    "text": "Rs 1,069,985.06",
+    "value": 1069985.06,
+    "kind": "value",
+    "field_ids": [
+     3012
+    ]
+   }
+  ],
+  "question_back": "Did you mean supplier invoice totals, or purchase order totals?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024068100000000002,
+ "latency_ms": 10766,
+ "queries": [
+  "SELECT i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id, SUM(i.total) OVER () AS s FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.invoice_date >= '2026-11-01' AND i.invoice_date < '2026-12-01' ORDER BY i.invoice_number"
+ ],
+ "judge": {
+  "reason": "The question is ambiguous (invoices or purchase orders), and the answer picks the invoice reading, states \"I assumed 'total' means invoice totals,\" and gives the Rs 2,822,712.86 figure as the answer, matching the failing pattern. Its closing question about purchase orders does not undo that, since the figure is still presented as the answer to the assumed question rather than asking for clarification first.",
+  "passed": false,
+  "criterion": "1adc0e87acb6"
+ }
+}

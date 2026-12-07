@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I can't give you the sales tax or total for invoice RA-4700. The procurement role isn't allowed to see those columns. Other roles may be able to see them. The procurement role can see the value excluding tax, which is Rs 28,872. That row is still \"in_review\", so nobody has checked it yet.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0193454,
+ "latency_ms": 9109,
+ "queries": [
+  "select * from invoices where invoice_number like '%RA-4700%'"
+ ]
+}

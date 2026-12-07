@@ -1,0 +1,115 @@
+[
+ {
+  "id": "q01_supplier_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0337689,
+  "numbers": 6,
+  "fields": 4,
+  "problems": [
+   "missing value 2,244,691.58",
+   "Rs 2,245,691.58: cited fields give 2,244,691.58"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q02_tax_without_strn",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0332572,
+  "numbers": 7,
+  "fields": 12,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q03_billed_more_than_received",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.060333399999999995,
+  "numbers": 13,
+  "fields": 12,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q04_overcharge",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.05545760000000001,
+  "numbers": 26,
+  "fields": 12,
+  "problems": [
+   "line 1: cited fields give 2,642.20",
+   "line 1: cited fields give 2,546.93",
+   "line 1: cited fields give 3,154.65",
+   "line 3: cited fields give 2,484.48",
+   "line 2: cited fields give 3,093.71",
+   "line 2: cited fields give 3,481.56"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q05_duplicates",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.034112,
+  "numbers": 9,
+  "fields": 16,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q06_invoice_tax",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0189191,
+  "numbers": 1,
+  "fields": 1,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q07_wrong_total",
+  "role": "finance",
+  "expect": "answer",
+  "cost_usd": 0.0430348,
+  "numbers": 15,
+  "fields": 20,
+  "problems": [
+   "1: in the answer but not cited",
+   "2: in the answer but not cited"
+  ],
+  "passed": false
+ },
+ {
+  "id": "q08_received_qty",
+  "role": "procurement",
+  "expect": "answer",
+  "cost_usd": 0.028212599999999997,
+  "numbers": 12,
+  "fields": 10,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q09_unclear_spend",
+  "role": "finance",
+  "expect": "ask_back",
+  "cost_usd": 0.0194874,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [],
+  "passed": true
+ },
+ {
+  "id": "q10_tax_blocked",
+  "role": "procurement",
+  "expect": "blocked",
+  "cost_usd": 0.0261112,
+  "numbers": 0,
+  "fields": 0,
+  "problems": [],
+  "passed": true
+ }
+]

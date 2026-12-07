@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Qadri Traders has two invoices with a combined total payable (tax included) of Rs 1,880,801.65. QA-7293 is Rs 983,444.69 and QA-7643 is Rs 897,356.96. QA-7293 is still in review, so a person hasn't checked it yet. QA-7643 is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 1,880,801.65",
+    "value": 1880801.65,
+    "kind": "sum",
+    "field_ids": [
+     2165,
+     2464
+    ]
+   },
+   {
+    "text": "Rs 983,444.69",
+    "value": 983444.69,
+    "kind": "value",
+    "field_ids": [
+     2165
+    ]
+   },
+   {
+    "text": "Rs 897,356.96",
+    "value": 897356.96,
+    "kind": "value",
+    "field_ids": [
+     2464
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0315728,
+ "latency_ms": 11703,
+ "queries": [
+  "SELECT s.supplier_id, s.name, a.alias FROM suppliers s LEFT JOIN supplier_aliases a USING (supplier_id) WHERE s.name ILIKE '%qadri%' OR a.alias ILIKE '%qadri%'",
+  "SELECT invoice_id, invoice_kind, invoice_number, supplier_name_text, supplier_id, total, review_status FROM invoices WHERE supplier_name_text ILIKE '%qadri%' ORDER BY invoice_id",
+  "SELECT i.invoice_id, i.invoice_number, i.total, i.review_status, p.field_id, SUM(i.total) OVER () AS grand FROM invoices i JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='total' WHERE i.supplier_id=30 OR i.supplier_name_text ILIKE '%qadri%' ORDER BY 1"
+ ]
+}

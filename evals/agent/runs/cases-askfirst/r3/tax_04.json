@@ -1,0 +1,31 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Zaitoon Edible Oils invoice ZA-6781 charges sales tax of Rs 171,810 and shows no seller STRN. That invoice is still in review, so a person hasn't checked it yet. The supplier's only other invoice, ZA-7499, also has no STRN, but it charges no sales tax (Rs 0).",
+  "numbers": [
+   {
+    "text": "Rs 171,810",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   },
+   {
+    "text": "Rs 0",
+    "value": 0.0,
+    "kind": "value",
+    "field_ids": [
+     2950
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0277865,
+ "latency_ms": 10983,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, i.invoice_kind, p.field_id as tax_field, (select count(*) from trail.field_provenance q where q.target_table='core.invoices' and q.target_row_id=i.invoice_id and q.target_column='invoice_number') n from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='sales_tax' where s.name ilike '%zaitoon%' or i.supplier_name_text ilike '%zaitoon%' order by i.invoice_id",
+  "select target_row_id, target_column, field_id from trail.field_provenance where target_table='core.invoices' and target_row_id in (29,57) and target_column in ('invoice_number','sales_tax','seller_strn')"
+ ]
+}

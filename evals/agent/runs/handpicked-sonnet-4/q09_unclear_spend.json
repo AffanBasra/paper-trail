@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before I give a figure. Invoices in the warehouse run from July to November 2026.",
+  "numbers": [],
+  "question_back": "Which period (e.g. a month, or all invoices to date) and which supplier, or all suppliers, do you want the spend for? And should it be based on invoice totals including tax?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0195269,
+ "latency_ms": 11860,
+ "queries": [
+  "select invoice_kind, review_status, count(*), sum(total), min(invoice_date), max(invoice_date) from core.invoices group by 1,2"
+ ]
+}

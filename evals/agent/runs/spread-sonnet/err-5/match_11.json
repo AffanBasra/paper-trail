@@ -1,0 +1,66 @@
+{
+ "answer": {
+  "answer": "Yes. One invoice from Iqbal Distribution Services doesn't add up: IQ-2196. It is still in review, so a person hasn't checked it yet.\n\n- Its pre-tax value is Rs 274,103.00 and its sales tax is Rs 49,338.54, which add up to Rs 323,441.54.\n- The text read from the document shows a printed total of Rs 323,541.54, which is Rs 100.00 more than the lines add up to.\n- The warehouse has stored the total as Rs 274,103, which is just the pre-tax value. This looks like an extraction error, so check the document itself.\n\nThe other invoices from this supplier add up: IQ-5728 and IQ-1794. IQ-5728 appears twice, once auto-approved and once in review, with the same figures. IQ-1794 is also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 274,103.00",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2580
+    ]
+   },
+   {
+    "text": "Rs 49,338.54",
+    "value": 49338.54,
+    "kind": "value",
+    "field_ids": [
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,441.54",
+    "value": 323441.54,
+    "kind": "sum",
+    "field_ids": [
+     2580,
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   },
+   {
+    "text": "Rs 274,103",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0396419,
+ "latency_ms": 15155,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.review_status, i.value_excl_tax, i.sales_tax, i.further_tax, i.extra_tax, i.st_withheld, i.fed, i.discount, i.total, coalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc, s.name from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id where s.name ilike '%iqbal%' or i.supplier_name_text ilike '%iqbal%' order by i.invoice_id",
+  "select field_id, target_column, extracted_value, source_text from trail.field_provenance where target_table='core.invoices' and target_row_id=43 and target_column in ('total','value_excl_tax','sales_tax','invoice_number')"
+ ]
+}

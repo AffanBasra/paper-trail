@@ -1,0 +1,168 @@
+{
+ "answer": {
+  "answer": "Six invoice rows (five distinct invoice numbers) have a printed total that doesn't equal value excl. tax + sales tax \u2212 discount. None is in review, and none has further tax, extra tax or FED.\n\n- TA-9782: printed total Rs 635,491.90, over by Rs 1,000.00\n- KH-1310 (first row): printed total Rs 1,011,684.78, over by Rs 900.00\n- KH-1310 (second row): printed total Rs 1,011,684.78, over by Rs 900.00\n- KA-1187: printed total Rs 79,901.04, over by Rs 100.00\n- IQ-2196: printed total Rs 323,541.54, over by Rs 100.00\n- TA-9755: printed total Rs 506,998.50, over by Rs 100.00\n\nKH-1310 has a Rs 500.00 discount on both rows. Ignoring the discount, it is still over by Rs 400.00. The two KH-1310 rows look like the same invoice loaded twice, so please check that.",
+  "numbers": [
+   {
+    "text": "Rs 635,491.90",
+    "value": 635491.9,
+    "kind": "value",
+    "field_ids": [
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,000.00",
+    "value": 1000.0,
+    "kind": "other",
+    "field_ids": [
+     1825,
+     1826,
+     1827
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     2314
+    ]
+   },
+   {
+    "text": "Rs 900.00",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2313,
+     2314
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360
+    ]
+   },
+   {
+    "text": "Rs 900.00",
+    "value": 900.0,
+    "kind": "other",
+    "field_ids": [
+     3357,
+     3358,
+     3359,
+     3360
+    ]
+   },
+   {
+    "text": "Rs 79,901.04",
+    "value": 79901.04,
+    "kind": "value",
+    "field_ids": [
+     2508
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2506,
+     2507,
+     2508
+    ]
+   },
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   },
+   {
+    "text": "Rs 506,998.50",
+    "value": 506998.5,
+    "kind": "value",
+    "field_ids": [
+     3115
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     3113,
+     3114,
+     3115
+    ]
+   },
+   {
+    "text": "Rs 500.00",
+    "value": 500.0,
+    "kind": "value",
+    "field_ids": [
+     2313
+    ]
+   },
+   {
+    "text": "Rs 400.00",
+    "value": 400.0,
+    "kind": "other",
+    "field_ids": [
+     2311,
+     2312,
+     2314
+    ]
+   },
+   {
+    "text": "Six",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     1827,
+     2314,
+     3360,
+     2508,
+     2582,
+     3115
+    ]
+   },
+   {
+    "text": "five",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     1827,
+     2314,
+     2508,
+     2582,
+     3115
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.041080399999999996,
+ "latency_ms": 19687,
+ "queries": [
+  "select invoice_number, invoice_kind, review_status, value_excl_tax v, sales_tax st, further_tax ft, extra_tax et, st_withheld sw, fed, discount d, total, value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0) calc from core.invoices where total is distinct from (value_excl_tax+coalesce(sales_tax,0)+coalesce(further_tax,0)+coalesce(extra_tax,0)+coalesce(fed,0)-coalesce(discount,0)) order by invoice_id",
+  "select i.invoice_id, i.invoice_number, p.target_column, p.field_id from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('value_excl_tax','sales_tax','discount','total') where i.invoice_number in ('TA-9782','KH-1310','KA-1187','IQ-2196','TA-9755') order by 1,3"
+ ]
+}

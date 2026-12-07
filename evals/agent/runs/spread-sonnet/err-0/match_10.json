@@ -1,0 +1,33 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Pak Star Plastics invoice PA-6850 bills 15 units of Hand Wash 250ml x 24, but GRN-2026-0017 shows only 12 received. The other two lines, Toothpaste 150g x 36 and Safety Matches x 100, match the GRN. PA-6850 is still in review, so nobody has checked it yet.",
+  "numbers": [
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0521964,
+ "latency_ms": 17390,
+ "queries": [
+  "select supplier_id,name from core.suppliers where name ilike '%star%' or name ilike '%pak%'",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.invoice_line_id,il.product_id,il.description,il.qty from core.invoices i join core.invoice_lines il using(invoice_id) where i.supplier_id=28),\nrec as (select g.po_id,gl.product_id,sum(gl.qty_received) q, string_agg(distinct g.grn_number,', ') grns, string_agg(distinct g.review_status,',') grs from core.grns g join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number,inv.review_status,inv.description,inv.qty,rec.q,rec.grns,rec.grs,inv.invoice_line_id, p.field_id from inv left join rec on rec.po_id=inv.po_id and rec.product_id=inv.product_id\nleft join trail.field_provenance p on p.target_table='core.invoice_lines' and p.target_row_id=inv.invoice_line_id and p.target_column='qty'\norder by 1",
+  "select i.invoice_number,i.po_id,i.po_number_text,g.grn_number,g.review_status,gl.description,gl.product_id,gl.qty_received from core.invoices i left join core.grns g on g.po_id=i.po_id or g.po_number_text=i.po_number_text left join core.grn_lines gl on gl.grn_id=g.grn_id where i.supplier_id=28 or i.supplier_name_text ilike '%star plastic%'",
+  "select p.field_id,p.target_table,p.target_row_id,p.target_column,p.extracted_value from trail.field_provenance p where (p.target_table='core.invoices' and p.target_row_id=(select invoice_id from core.invoices where invoice_number='PA-6850') and p.target_column='invoice_number') or (p.target_table='core.grn_lines' and p.target_column='qty_received' and p.target_row_id in (select grn_line_id from core.grn_lines gl join core.grns g using(grn_id) where g.grn_number='GRN-2026-0017' and gl.description like 'Hand Wash%')) or (p.target_table='core.invoice_lines' and p.target_row_id=35 and p.target_column='qty')"
+ ]
+}

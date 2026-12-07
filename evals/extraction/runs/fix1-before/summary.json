@@ -1,0 +1,106 @@
+{
+ "groups": {
+  "all": {
+   "docs": 12,
+   "errors": 0,
+   "field_accuracy_pct": 86.4,
+   "box_accuracy_pct": 90.6,
+   "invented_values": 3,
+   "cost_usd": 0.0142,
+   "cost_per_doc_usd": 0.00118,
+   "seconds_per_doc": 8.86
+  },
+  "clean": {
+   "docs": 10,
+   "errors": 0,
+   "field_accuracy_pct": 96.3,
+   "box_accuracy_pct": 87.7,
+   "invented_values": 0,
+   "cost_usd": 0.0091,
+   "cost_per_doc_usd": 0.00091,
+   "seconds_per_doc": 7.14
+  },
+  "kind:fbr": {
+   "docs": 1,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 81.0,
+   "invented_values": 0,
+   "cost_usd": 0.0015,
+   "cost_per_doc_usd": 0.00145,
+   "seconds_per_doc": 9.81
+  },
+  "kind:manual": {
+   "docs": 3,
+   "errors": 0,
+   "field_accuracy_pct": 70.7,
+   "box_accuracy_pct": 87.9,
+   "invented_values": 3,
+   "cost_usd": 0.0067,
+   "cost_per_doc_usd": 0.00225,
+   "seconds_per_doc": 15.7
+  },
+  "layout:fbr_c": {
+   "docs": 1,
+   "errors": 0,
+   "field_accuracy_pct": 100.0,
+   "box_accuracy_pct": 81.0,
+   "invented_values": 0,
+   "cost_usd": 0.0015,
+   "cost_per_doc_usd": 0.00145,
+   "seconds_per_doc": 9.81
+  },
+  "layout:grn": {
+   "docs": 4,
+   "errors": 0,
+   "field_accuracy_pct": 95.3,
+   "box_accuracy_pct": 90.2,
+   "invented_values": 0,
+   "cost_usd": 0.0027,
+   "cost_per_doc_usd": 0.00068,
+   "seconds_per_doc": 6.01
+  },
+  "layout:manual_a": {
+   "docs": 1,
+   "errors": 0,
+   "field_accuracy_pct": 50.0,
+   "box_accuracy_pct": 100.0,
+   "invented_values": 3,
+   "cost_usd": 0.0029,
+   "cost_per_doc_usd": 0.00288,
+   "seconds_per_doc": 19.39
+  },
+  "layout:manual_c": {
+   "docs": 2,
+   "errors": 0,
+   "field_accuracy_pct": 84.0,
+   "box_accuracy_pct": 83.3,
+   "invented_values": 0,
+   "cost_usd": 0.0039,
+   "cost_per_doc_usd": 0.00193,
+   "seconds_per_doc": 13.86
+  },
+  "layout:po": {
+   "docs": 4,
+   "errors": 0,
+   "field_accuracy_pct": 98.1,
+   "box_accuracy_pct": 98.0,
+   "invented_values": 0,
+   "cost_usd": 0.0033,
+   "cost_per_doc_usd": 0.00083,
+   "seconds_per_doc": 6.34
+  },
+  "scanned": {
+   "docs": 2,
+   "errors": 0,
+   "field_accuracy_pct": 65.1,
+   "box_accuracy_pct": 100.0,
+   "invented_values": 3,
+   "cost_usd": 0.0051,
+   "cost_per_doc_usd": 0.00257,
+   "seconds_per_doc": 17.47
+  }
+ },
+ "catch_rate": {},
+ "false_alarms": "0/4 clean invoices flagged by a rule or the match"
+}

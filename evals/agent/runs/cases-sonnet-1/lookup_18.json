@@ -1,0 +1,27 @@
+{
+ "answer": {
+  "answer": "We received 400 cartons of Face Cream 50g x 24 across five GRNs: GRN-2026-0009, GRN-2026-0026, GRN-2026-0029, GRN-2026-0036 and GRN-2026-0062. The quantities are recorded in cartons. All five GRNs are auto-approved.",
+  "numbers": [
+   {
+    "text": "400",
+    "value": 400.0,
+    "kind": "sum",
+    "field_ids": [
+     862,
+     1041,
+     1074,
+     1144,
+     1425
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0233946,
+ "latency_ms": 12514,
+ "queries": [
+  "SELECT l.grn_line_id, l.grn_id, g.grn_number, l.description, l.unit, l.qty_received, p.field_id, g.review_status FROM grn_lines l JOIN grns g ON g.grn_id=l.grn_id LEFT JOIN field_provenance p ON p.target_table='core.grn_lines' AND p.target_row_id=l.grn_line_id AND p.target_column='qty_received' WHERE l.description ILIKE '%Face Cream%' OR l.product_id IN (SELECT product_id FROM products WHERE description ILIKE '%Face Cream%')",
+  "SELECT SUM(qty_received) FROM grn_lines WHERE grn_line_id IN (21,58,65,79,138)"
+ ]
+}

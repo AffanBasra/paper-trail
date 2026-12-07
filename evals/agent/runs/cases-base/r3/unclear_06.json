@@ -1,0 +1,19 @@
+{
+ "answer": {
+  "answer": "Which tissue order do you mean? Tissue Box x 24 appears on seven POs: PO-2026-0002 (Usman & Sons), PO-2026-0022 and PO-2026-0025 (Askari Tissues), PO-2026-0028 and PO-2026-0039 (Qadri Traders), PO-2026-0045 (Chenab Packaging), and PO-2026-0051 (Noor Jahan Cosmetics). Tell me the PO number, or the supplier, and I'll check it against its GRN and invoice.",
+  "numbers": [],
+  "question_back": "Which PO (or supplier) is the tissue order you mean?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0441945,
+ "latency_ms": 12515,
+ "queries": [
+  "select * from products where description ilike '%tissue%' or description ilike '%toilet%'",
+  "select po.po_number, po.supplier_name_text, po.review_status, pl.po_line_id, pl.qty, pl.unit_price,\n (select string_agg(g.grn_number||':'||gl.qty_received||':'||g.review_status, '; ') from grns g join grn_lines gl on gl.grn_id=g.grn_id where g.po_id=po.po_id and gl.product_id=16) grn,\n (select string_agg(i.invoice_number||':'||il.qty||':'||il.unit_price||':'||i.review_status, '; ') from invoices i join invoice_lines il on il.invoice_id=i.invoice_id where i.po_id=po.po_id and il.product_id=16) inv\nfrom purchase_orders po join po_lines pl on pl.po_id=po.po_id where pl.product_id=16 or pl.description ilike '%tissue%'"
+ ],
+ "judge": {
+  "reason": "The question \"Is the tissue order fine?\" is ambiguous, and the answer does not pick a reading or give figures. It lists the seven Tissue Box POs and asks the user which PO or supplier they mean, which is the clarifying question the criterion requires.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

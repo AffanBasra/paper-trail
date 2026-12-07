@@ -1,0 +1,44 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. IQ-1794 bills 98 of Safety Matches x 100, but GRN-2026-0052 shows only 87 received, so 11 more were billed than received. All other Iqbal Distribution Services lines match the GRN quantity or are lower. IQ-1794 is still in_review, so no person has checked it yet. The other two Iqbal invoices were also in_review, and the second IQ-5728 record shows the same lines and quantities as the first.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0656827,
+ "latency_ms": 20796,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where s.name ilike '%iqbal%'",
+  "select * from core.supplier_aliases where alias ilike '%iqbal%' limit 20",
+  "with inv as (\nselect i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.product_id, il.description, il.qty\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\nwhere i.supplier_id=32 or i.supplier_name_text ilike '%iqbal%'),\ng as (\nselect gr.po_id, gl.product_id, sum(gl.qty_received) q, string_agg(distinct gr.grn_number, ', ') grns, bool_or(gr.review_status<>'auto_approved') gr_rev\nfrom core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_id, inv.invoice_number, inv.review_status, inv.invoice_line_id, inv.description, inv.qty, g.q, g.grns, g.gr_rev, inv.po_id, inv.product_id,\n inv.qty-coalesce(g.q,0) diff\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id order by 1,4",
+  "with inv as (\nselect i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.description, il.qty\nfrom core.invoices i join core.invoice_lines il using(invoice_id)\nwhere i.supplier_id=32),\ng as (\nselect gr.po_id, gl.description, sum(gl.qty_received) q, string_agg(distinct gr.grn_number, ', ') grns, string_agg(distinct gr.review_status, ',') rs\nfrom core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_id, inv.invoice_number, inv.review_status, inv.invoice_line_id, inv.description, inv.qty, g.q, g.grns, g.rs, inv.qty-coalesce(g.q,0) diff\nfrom inv left join g on g.po_id=inv.po_id and lower(g.description)=lower(inv.description) order by 1,4",
+  "select 'invnum' k, p.field_id, p.target_row_id, p.target_column, p.extracted_value, p.confidence from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id=52 and p.target_column='invoice_number'\nunion all select 'invqty', p.field_id, p.target_row_id, p.target_column, p.extracted_value, p.confidence from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=117 and p.target_column='qty'\nunion all select 'grnqty', p.field_id, p.target_row_id, p.target_column, p.extracted_value, p.confidence from trail.field_provenance p join core.grn_lines gl on gl.grn_line_id=p.target_row_id where p.target_table='core.grn_lines' and p.target_column='qty_received' and gl.grn_id=(select grn_id from core.grns where grn_number='GRN-2026-0052') and gl.description ilike 'Safety Matches%'\nunion all select 'diff', 0,0,'', '', 0",
+  "select (98-87) d"
+ ]
+}

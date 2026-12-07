@@ -1,0 +1,41 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Khyber Matches invoice KH-2795 billed 25 of Glucose Biscuits x 48, but GRN-2026-0032 shows only 20 received, so 5 more than received. This invoice is still in review, so a person has not checked it yet. All other Khyber Matches invoices (KH-1310, KH-4531, KH-4711) match the quantities received. KH-1310 and KH-4711 are also still in review.",
+  "numbers": [
+   {
+    "text": "25",
+    "value": 25.0,
+    "kind": "value",
+    "field_ids": [
+     2299
+    ]
+   },
+   {
+    "text": "20",
+    "value": 20.0,
+    "kind": "value",
+    "field_ids": [
+     1110
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "other",
+    "field_ids": [
+     2299,
+     1110
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0527173,
+ "latency_ms": 15094,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.po_id, i.review_status, il.invoice_line_id, il.description, il.product_id, il.qty,\n (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) rec,\n (select string_agg(g.grn_number||':'||g.review_status, ',') from core.grns g where g.po_id=i.po_id) grns\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id\nwhere s.name ilike '%khyber%' order by i.invoice_number, il.line_no",
+  "select i.invoice_id, i.invoice_number, i.review_status, il.invoice_line_id, il.description, il.qty,\n (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and lower(trim(gl.description))=lower(trim(il.description))) rec,\n (select string_agg(gl.grn_line_id::text,',') from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and lower(trim(gl.description))=lower(trim(il.description))) gls,\n (select string_agg(distinct g.grn_number||':'||g.review_status,',') from core.grns g where g.po_id=i.po_id) grns,\n (select field_id from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_row_id=il.invoice_line_id and p.target_column='qty') qty_fid\nfrom core.invoices i join core.suppliers s on s.supplier_id=i.supplier_id join core.invoice_lines il on il.invoice_id=i.invoice_id\nwhere s.name ilike '%khyber%' order by i.invoice_number, il.line_no",
+  "select field_id, target_table, target_row_id, target_column, extracted_value from trail.field_provenance where (target_table='core.grn_lines' and target_row_id=73) or (target_table='core.invoice_lines' and target_row_id=73)"
+ ]
+}

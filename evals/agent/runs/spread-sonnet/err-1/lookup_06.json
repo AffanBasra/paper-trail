@@ -1,0 +1,40 @@
+{
+ "answer": {
+  "answer": "Total payable including tax across both Saeed Brothers invoices is Rs 749,097.04. SA-6321 is Rs 19,254.06 and SA-4920 is Rs 729,842.98. Both are auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 749,097.04",
+    "value": 749097.04,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "Rs 19,254.06",
+    "value": 19254.06,
+    "kind": "value",
+    "field_ids": [
+     1560
+    ]
+   },
+   {
+    "text": "Rs 729,842.98",
+    "value": 729842.98,
+    "kind": "value",
+    "field_ids": [
+     2380
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.025964400000000002,
+ "latency_ms": 10640,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.supplier_name_text, i.total, i.review_status, p.field_id from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%saeed%' or i.supplier_name_text ilike '%saeed%' order by i.invoice_id",
+  "select sum(total) from core.invoices where supplier_id=26"
+ ]
+}

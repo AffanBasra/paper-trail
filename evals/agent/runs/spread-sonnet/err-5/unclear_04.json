@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "\"Big\" isn't defined in the data, so I haven't run anything yet.",
+  "numbers": [],
+  "question_back": "What counts as big: the largest few invoices by total, or every invoice above an amount you give me (in Rs)? Should I cover all suppliers and all dates, or only one supplier or period?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.007252300000000001,
+ "latency_ms": 5250,
+ "queries": []
+}

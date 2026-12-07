@@ -1,0 +1,44 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Invoice AS-5288 from Askari Tissues bills 51 of Cooking Oil 5L Tin, but GRN-2026-0022 shows only 42 received. That is 9 more than received. AS-5288 is still in review, so no one has checked it yet. The other Askari Tissues invoices (AS-8581, AS-2292, AS-6456, AS-3527) match their GRNs line by line.",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0626017,
+ "latency_ms": 20780,
+ "queries": [
+  "select supplier_id,name from suppliers where name ilike '%askari%'",
+  "select invoice_id, invoice_number, po_id, po_number_text, supplier_id, supplier_name_text, review_status, invoice_kind from invoices where supplier_name_text ilike '%askari%' or supplier_id in (select supplier_id from suppliers where name ilike '%askari%') order by 1",
+  "with g as (select gl.product_id, g.po_id, sum(gl.qty_received) rec from grns g join grn_lines gl on gl.grn_id=g.grn_id group by 1,2)\nselect i.invoice_number, i.review_status, l.description, l.qty, g.rec, l.qty-coalesce(g.rec,0) diff, p.field_id, l.invoice_line_id\nfrom invoices i join invoice_lines l on l.invoice_id=i.invoice_id\nleft join g on g.po_id=i.po_id and g.product_id=l.product_id\nleft join trail.field_provenance p on p.target_table='core.invoice_lines' and p.target_row_id=l.invoice_line_id and p.target_column='qty'\nwhere i.supplier_id=29 order by 1,l.line_no",
+  "select g.grn_number, g.po_id, g.po_number_text, g.supplier_id, g.supplier_name_text, g.review_status, gl.product_id, gl.description, gl.qty_received from grns g left join grn_lines gl on gl.grn_id=g.grn_id where g.supplier_id=29 or g.supplier_name_text ilike '%askari%' or g.po_id in (8,22,25,31,58) order by 1,gl.line_no",
+  "select invoice_line_id, product_id, description from invoice_lines where invoice_id in (8,22,25,31,58) order by 1",
+  "select l.qty inv_qty, gl.qty_received, l.qty-gl.qty_received diff, pi.field_id inv_field, pg.field_id grn_field\nfrom invoice_lines l join grn_lines gl on gl.grn_id=22 and gl.description=l.description\nleft join trail.field_provenance pi on pi.target_table='core.invoice_lines' and pi.target_row_id=l.invoice_line_id and pi.target_column='qty'\nleft join trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received'\nwhere l.invoice_line_id=46"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "answer": {
+  "answer": "8 invoices repeat an earlier invoice from the same supplier. Each has the same invoice number, date and total as the earlier one. All are auto-approved, and none is in review.\n- CR-5336 (2026-07-21): Rs 821,249.32\n- IQ-5728 (2026-09-22): Rs 400,745.16\n- KH-1310 (2026-09-13): Rs 1,011,684.78\n- KA-2758 (2026-10-04): Rs 403,808.98\n- LA-7154 (2026-07-18): Rs 45,453.60\n- CH-2848 (2026-08-07): Rs 297,750.04\n- BA-2295 (2026-08-12): Rs 447,025.00\n- BO-8692 (2026-10-14): Rs 809,952.00",
+  "numbers": [
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     3154,
+     3176,
+     3212,
+     3245,
+     3273,
+     3289,
+     3317,
+     3349
+    ]
+   },
+   {
+    "text": "Rs 821,249.32",
+    "value": 821249.32,
+    "kind": "value",
+    "field_ids": [
+     3187
+    ]
+   },
+   {
+    "text": "Rs 400,745.16",
+    "value": 400745.16,
+    "kind": "value",
+    "field_ids": [
+     3223
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     3300
+    ]
+   },
+   {
+    "text": "Rs 45,453.60",
+    "value": 45453.6,
+    "kind": "value",
+    "field_ids": [
+     3282
+    ]
+   },
+   {
+    "text": "Rs 297,750.04",
+    "value": 297750.04,
+    "kind": "value",
+    "field_ids": [
+     3328
+    ]
+   },
+   {
+    "text": "Rs 447,025.00",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3163
+    ]
+   },
+   {
+    "text": "Rs 809,952.00",
+    "value": 809952.0,
+    "kind": "value",
+    "field_ids": [
+     3254
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.034112,
+ "latency_ms": 86233,
+ "queries": [
+  "select a.invoice_id aid, a.invoice_number anum, a.invoice_date adate, a.total atotal, a.review_status ars, b.invoice_id bid, b.invoice_number bnum, b.invoice_date bdate, b.total btotal, b.review_status brs, a.supplier_id, a.invoice_kind ak, b.invoice_kind bk from core.invoices a join core.invoices b on a.supplier_id=b.supplier_id and a.invoice_id<b.invoice_id and (lower(trim(a.invoice_number))=lower(trim(b.invoice_number)) or (a.total=b.total and a.invoice_date=b.invoice_date) or (a.fbr_invoice_number is not null and a.fbr_invoice_number=b.fbr_invoice_number)) order by a.invoice_id",
+  "select p.target_row_id, p.target_column, p.field_id from trail.field_provenance p where p.target_table='core.invoices' and p.target_row_id in (65,66,67,68,69,70,71,72) and p.target_column in ('invoice_number','total') order by 1,2"
+ ]
+}

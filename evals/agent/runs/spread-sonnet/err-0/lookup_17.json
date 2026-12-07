@@ -1,0 +1,22 @@
+{
+ "answer": {
+  "answer": "Invoice SA-6321 was charged Rs 2,937.06 in sales tax. The invoice is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 2,937.06",
+    "value": 2937.06,
+    "kind": "value",
+    "field_ids": [
+     1559
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0178777,
+ "latency_ms": 8078,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.sales_tax, i.review_status, p.field_id FROM core.invoices i LEFT JOIN trail.field_provenance p ON p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax' WHERE i.invoice_number='SA-6321'"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "answer": {
+  "answer": "Six invoice records charged sales tax although the supplier has no STRN (neither the supplier record nor the invoice shows one). All six are still in review, so no one has checked them yet.\n\n- BA-8354, Barkat General Store: Rs 42,475.68\n- BO-8531, Bolan Salt Works: Rs 100,813.14\n- LA-7154, Lahore Paper Products: Rs 6,933.60. This invoice number appears twice in the data with the same amount, so it may be a duplicate.\n- LA-9592, Lahore Paper Products: Rs 96,076.44\n- ZA-6781, Zaitoon Edible Oils: Rs 171,810",
+  "numbers": [
+   {
+    "text": "Six",
+    "value": 6.0,
+    "kind": "count",
+    "field_ids": [
+     1597,
+     2341,
+     2612,
+     3281,
+     2682,
+     2198
+    ]
+   },
+   {
+    "text": "Rs 42,475.68",
+    "value": 42475.68,
+    "kind": "value",
+    "field_ids": [
+     1597
+    ]
+   },
+   {
+    "text": "Rs 100,813.14",
+    "value": 100813.14,
+    "kind": "value",
+    "field_ids": [
+     2341
+    ]
+   },
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     2612,
+     3281
+    ]
+   },
+   {
+    "text": "Rs 96,076.44",
+    "value": 96076.44,
+    "kind": "value",
+    "field_ids": [
+     2682
+    ]
+   },
+   {
+    "text": "Rs 171,810",
+    "value": 171810.0,
+    "kind": "value",
+    "field_ids": [
+     2198
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.031077200000000003,
+ "latency_ms": 13796,
+ "queries": [
+  "select i.invoice_id, i.invoice_number, i.supplier_name_text, s.name, s.strn sup_strn, i.seller_strn, i.sales_tax, i.review_status, p.field_id from invoices i left join suppliers s on s.supplier_id=i.supplier_id left join field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='sales_tax' where i.sales_tax>0 and (coalesce(trim(s.strn),'')='' or coalesce(trim(i.seller_strn),'')='') order by 2"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. IQ-1794 bills 98 of Safety Matches x 100, but GRN-2026-0052 shows only 87 received, so we were billed 11 more than we received. IQ-1794 is still in review, so no one has checked it yet. The other lines on IQ-1794 match the GRN. IQ-2196 and IQ-5728 (which appears twice) match their GRNs, except that IQ-2196 bills fewer Safety Matches than were received.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0657878,
+ "latency_ms": 19969,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from invoices i where i.supplier_id=s.supplier_id) n from suppliers s where name ilike '%iqbal%'",
+  "with inv as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,il.invoice_line_id,il.product_id,il.description,il.qty from invoices i join invoice_lines il using(invoice_id) where i.supplier_id=32),\ng as (select gr.po_id, gl.product_id, sum(gl.qty_received) rec, count(distinct gr.grn_id) ng from grns gr join grn_lines gl using(grn_id) group by 1,2)\nselect inv.invoice_number, inv.review_status, inv.po_id, inv.description, inv.qty, g.rec, inv.qty-coalesce(g.rec,0) diff, p.field_id qf, p2.field_id rf\nfrom inv left join g on g.po_id=inv.po_id and g.product_id=inv.product_id\nleft join trail.field_provenance p on p.target_table='core.invoice_lines' and p.target_row_id=inv.invoice_line_id and p.target_column='qty'\nleft join lateral (select field_id from trail.field_provenance x where x.target_table='core.grn_lines' and x.target_column='qty_received' and x.target_row_id in (select grn_line_id from grn_lines gl join grns gr using(grn_id) where gr.po_id=inv.po_id and gl.product_id=inv.product_id) limit 1) p2 on true\norder by 1",
+  "select gr.grn_number, gr.po_id, gr.po_number_text, gr.supplier_id, gr.supplier_name_text, gr.review_status, gl.product_id, gl.description, gl.qty_received from grns gr join grn_lines gl using(grn_id) where gr.supplier_id=32 or gr.po_id in (52,43,30) or gr.po_number_text in (select po_number_text from invoices where supplier_id=32) order by 1",
+  "select invoice_id, invoice_number, po_number_text, po_id, supplier_name_text, review_status, document_id from invoices where supplier_id=32 order by 2",
+  "select i.invoice_number, i.review_status, g.grn_number, il.description, il.qty, gl.qty_received, il.qty-gl.qty_received as excess, pq.field_id as inv_qty_field, pg.field_id as grn_qty_field, pn.field_id as inv_no_field, pgn.field_id as grn_no_field\nfrom invoices i join invoice_lines il using(invoice_id)\njoin grns g on g.po_id=i.po_id join grn_lines gl on gl.grn_id=g.grn_id and gl.description=il.description\nleft join trail.field_provenance pq on pq.target_table='core.invoice_lines' and pq.target_row_id=il.invoice_line_id and pq.target_column='qty'\nleft join trail.field_provenance pg on pg.target_table='core.grn_lines' and pg.target_row_id=gl.grn_line_id and pg.target_column='qty_received'\nleft join trail.field_provenance pn on pn.target_table='core.invoices' and pn.target_row_id=i.invoice_id and pn.target_column='invoice_number'\nleft join trail.field_provenance pgn on pgn.target_table='core.grns' and pgn.target_row_id=g.grn_id and pgn.target_column='grn_number'\nwhere i.supplier_id=32 order by 1,4"
+ ]
+}

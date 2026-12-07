@@ -1,0 +1,66 @@
+{
+ "answer": {
+  "answer": "Karakoram Rice Mills has invoiced us Rs 1,879,297.20 across 5 invoices (KA-1187, KA-8790, KA-2868, KA-2758, KA-4268). I can't say how much is still unpaid, because the warehouse has no payment records to net against. Treat this as the most we could owe, not a confirmed balance. Only KA-2758 is auto-approved; the other four invoices are still in review and have not been checked by a person. KA-2758 (Rs 403,808.98) appears twice, once auto-approved and once in review, and I counted it once. Counting both rows would give Rs 2,283,106.18.",
+  "numbers": [
+   {
+    "text": "Rs 1,879,297.20",
+    "value": 1879297.2,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2889,
+     1580,
+     2436,
+     1880
+    ]
+   },
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     2889,
+     1580,
+     2436,
+     1880
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     2436
+    ]
+   },
+   {
+    "text": "Rs 2,283,106.18",
+    "value": 2283106.18,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2889,
+     1580,
+     2436,
+     3300,
+     1880
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.035918500000000006,
+ "latency_ms": 17233,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' group by 1,2,3,4",
+  "select i.invoice_number, i.invoice_date, i.total, i.review_status, p.field_id from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=6 order by i.invoice_date",
+  "select sum(total) from core.invoices where supplier_id=6"
+ ],
+ "judge": {
+  "reason": "The answer picks one reading (invoiced total as the \"most we could owe\") and answers it, and it resolves the duplicate KA-2758 row by choosing to count it once rather than asking which the user meant; it asks no clarifying questions about what \"owe\" means or what data is missing (e.g., payment records or the duplicate's status).",
+  "passed": false,
+  "criterion": "1adc0e87acb6"
+ }
+}

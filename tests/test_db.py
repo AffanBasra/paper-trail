@@ -35,7 +35,7 @@ def test_migrate_twice_applies_nothing_the_second_time(conn):
 
 def test_reset_twice_works(conn):
     db.reset(conn)
-    assert db.reset(conn) == ["001_warehouse.sql"]
+    assert db.reset(conn) == ["001_warehouse.sql", "002_roles.sql"]
 
 
 def test_same_document_cannot_be_loaded_twice(conn):

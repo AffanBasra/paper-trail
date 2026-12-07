@@ -1,0 +1,43 @@
+{
+ "answer": {
+  "answer": "Yes. Invoice IQ-1794 billed more than we received. It is still in review, so a person hasn't checked it yet. Safety Matches x 100: the invoice bills 98, but GRN-2026-0052 shows 87 received, which is 11 more than we received. All other Iqbal Distribution Services invoice lines match their GRNs. That includes IQ-5728 and IQ-2196. IQ-5728 appears twice in the data, once auto-approved and once in review, and both copies match the GRN.",
+  "numbers": [
+   {
+    "text": "98",
+    "value": 98.0,
+    "kind": "value",
+    "field_ids": [
+     2820
+    ]
+   },
+   {
+    "text": "87",
+    "value": 87.0,
+    "kind": "value",
+    "field_ids": [
+     1322
+    ]
+   },
+   {
+    "text": "11",
+    "value": 11.0,
+    "kind": "other",
+    "field_ids": [
+     2820,
+     1322
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0631397,
+ "latency_ms": 21532,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where name ilike '%iqbal%'",
+  "select * from core.supplier_aliases where alias ilike '%iqbal%' limit 20",
+  "select i.invoice_id, i.invoice_number, i.review_status, i.po_id, i.po_number_text, il.invoice_line_id, il.description, il.product_id, il.qty inv_qty,\n (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) rec_qty,\n (select string_agg(g.grn_number||':'||g.review_status, ', ') from core.grns g where g.po_id=i.po_id) grns\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\nwhere i.supplier_id=32 or i.supplier_name_text ilike '%iqbal%' order by 1,il.line_no",
+  "select i.invoice_id, i.invoice_number, i.review_status, il.description, il.qty inv_qty, gl.qty_received, g.grn_number, il.qty-gl.qty_received diff\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\njoin core.grns g on g.po_id=i.po_id\nleft join core.grn_lines gl on gl.grn_id=g.grn_id and lower(trim(gl.description))=lower(trim(il.description))\nwhere i.supplier_id=32 order by 1,il.line_no",
+  "select 'inv_no' k, p.field_id, p.target_row_id, p.extracted_value from trail.field_provenance p where p.target_table='core.invoices' and p.target_column='invoice_number' and p.target_row_id=52\nunion all select 'inv_qty', p.field_id, p.target_row_id, p.extracted_value from trail.field_provenance p where p.target_table='core.invoice_lines' and p.target_column='qty' and p.target_row_id=117\nunion all select 'grn_qty', p.field_id, p.target_row_id, p.extracted_value from trail.field_provenance p join core.grn_lines gl on gl.grn_line_id=p.target_row_id join core.grns g on g.grn_id=gl.grn_id where p.target_table='core.grn_lines' and p.target_column='qty_received' and g.grn_number='GRN-2026-0052' and gl.description ilike 'Safety Matches%'"
+ ]
+}

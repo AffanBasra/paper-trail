@@ -1,0 +1,14 @@
+{
+ "answer": {
+  "answer": "I can't give you that figure. The procurement role isn't allowed to see sales tax amounts, tax rates or invoice totals. Its invoice view only shows values excluding tax, discounts and line details. Other roles may be able to see the tax, so you could ask finance or an admin for access. I can give you the Pak Star Plastics invoice values excluding tax if that would help.",
+  "numbers": [],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0255622,
+ "latency_ms": 20375,
+ "queries": [
+  "select * from suppliers where name ilike '%star%'",
+  "select target_table, target_column, count(*) from field_provenance group by 1,2 order by 1,2"
+ ]
+}

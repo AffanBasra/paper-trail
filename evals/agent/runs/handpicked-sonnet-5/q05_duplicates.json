@@ -1,0 +1,117 @@
+{
+ "answer": {
+  "answer": "8 invoices look like duplicates of an earlier invoice from the same supplier. Each repeats the earlier invoice's number, date, total and PO. All 16 invoices involved are auto-approved, so no person has reviewed them as duplicates.\n\n- BA-2295: Rs 447,025\n- CR-5336: Rs 821,249.32\n- IQ-5728: Rs 400,745.16\n- BO-8692: Rs 809,952\n- LA-7154: Rs 45,453.60\n- KA-2758: Rs 403,808.98\n- CH-2848: Rs 297,750.04\n- KH-1310: Rs 1,011,684.78\n\nEach invoice number appears twice, so one copy of each is the likely duplicate to hold back from payment. I matched on the same supplier plus an identical invoice number, FBR number, or total and PO. I did not look for near-matches such as a slightly different number or amount.",
+  "numbers": [
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     3154,
+     3176,
+     3212,
+     3245,
+     3273,
+     3289,
+     3317,
+     3349
+    ]
+   },
+   {
+    "text": "16",
+    "value": 16.0,
+    "kind": "count",
+    "field_ids": [
+     3154,
+     3176,
+     3212,
+     3245,
+     3273,
+     3289,
+     3317,
+     3349,
+     2703,
+     2098,
+     2218,
+     2753,
+     2604,
+     2425,
+     2620,
+     2303
+    ]
+   },
+   {
+    "text": "Rs 447,025",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3163
+    ]
+   },
+   {
+    "text": "Rs 821,249.32",
+    "value": 821249.32,
+    "kind": "value",
+    "field_ids": [
+     3187
+    ]
+   },
+   {
+    "text": "Rs 400,745.16",
+    "value": 400745.16,
+    "kind": "value",
+    "field_ids": [
+     3223
+    ]
+   },
+   {
+    "text": "Rs 809,952",
+    "value": 809952.0,
+    "kind": "value",
+    "field_ids": [
+     3254
+    ]
+   },
+   {
+    "text": "Rs 45,453.60",
+    "value": 45453.6,
+    "kind": "value",
+    "field_ids": [
+     3282
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     3300
+    ]
+   },
+   {
+    "text": "Rs 297,750.04",
+    "value": 297750.04,
+    "kind": "value",
+    "field_ids": [
+     3328
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0418471,
+ "latency_ms": 19391,
+ "queries": [
+  "SELECT a.invoice_id aid, a.invoice_number anum, a.invoice_date adate, a.total atotal, a.review_status ars, b.invoice_id bid, b.invoice_number bnum, b.invoice_date bdate, b.total btotal, b.review_status brs, a.supplier_id, a.invoice_kind ak, b.invoice_kind bk, a.po_number_text apo, b.po_number_text bpo\nFROM core.invoices a JOIN core.invoices b ON a.supplier_id=b.supplier_id AND a.invoice_id>b.invoice_id\nWHERE a.invoice_number=b.invoice_number OR (a.total=b.total AND a.po_number_text IS NOT DISTINCT FROM b.po_number_text) OR (a.fbr_invoice_number IS NOT NULL AND a.fbr_invoice_number=b.fbr_invoice_number)\nORDER BY a.invoice_id",
+  "SELECT p.target_row_id, p.target_column, p.field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_column IN ('invoice_number','total') AND p.target_row_id IN (65,48,66,26,67,30,68,50,69,44,70,38,71,45,72,33) ORDER BY 1,2"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "doc_name": "po_056",
+ "fields": {
+  "po_number": {
+   "value": "PO-2026-0056",
+   "text": "PO-2026-0056",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    475.0,
+    80.0,
+    534.03,
+    89.0
+   ]
+  },
+  "po_date": {
+   "value": "2026-10-24",
+   "text": "24-Oct-2026",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    475.0,
+    92.0,
+    525.02,
+    101.0
+   ]
+  },
+  "supplier_name": {
+   "value": "Crescent Dairy Supplies",
+   "text": "Crescent Dairy Supplies",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    40.0,
+    93.0,
+    136.53,
+    102.0
+   ]
+  },
+  "seller_ntn": {
+   "value": "1379176-9",
+   "text": "1379176-9",
+   "confidence": 0.95,
+   "page": 1,
+   "box": [
+    135.0,
+    117.0,
+    178.03,
+    126.0
+   ]
+  },
+  "lines[1].description": {
+   "value": "Milk Powder 900g",
+   "text": "Milk Powder 900g",
+   "confidence": 0.98,
+   "page": 1,
+   "box": [
+    66.0,
+    178.0,
+    129.58,
+    186.0
+   ]
+  },
+  "lines[1].unit": {
+   "value": "Tin",
+   "text": "Tin",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    256.0,
+    178.0,
+    267.11,
+    186.0
+   ]
+  },
+  "lines[1].qty": {
+   "value": "113",
+   "text": "113",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    353.66,
+    178.0,
+    367.0,
+    186.0
+   ]
+  },
+  "lines[1].unit_price": {
+   "value": "1964.00",
+   "text": "1,964.00",
+   "confidence": 0.97,
+   "page": 1,
+   "box": [
+    415.86,
+    178.0,
+    447.0,
+    186.0
+   ]
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "cost_usd": 0.0006963,
+ "latency_ms": 4905,
+ "scanned_detected": false
+}

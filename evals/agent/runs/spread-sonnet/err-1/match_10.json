@@ -1,0 +1,61 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Pak Star Plastics has only one invoice on file, PA-6850. It billed 15 units of Hand Wash 250ml x 24, but GRN-2026-0017 shows 12 received, so we were billed 3 more than we received. The other two lines, Toothpaste 150g x 36 and Safety Matches x 100, were billed at 90 each, which matches the 90 each received. Invoice PA-6850 is still in review, so a person hasn't checked its figures yet.",
+  "numbers": [
+   {
+    "text": "15",
+    "value": 15.0,
+    "kind": "value",
+    "field_ids": [
+     1865
+    ]
+   },
+   {
+    "text": "12",
+    "value": 12.0,
+    "kind": "value",
+    "field_ids": [
+     936
+    ]
+   },
+   {
+    "text": "3",
+    "value": 3.0,
+    "kind": "other",
+    "field_ids": [
+     1865,
+     936
+    ]
+   },
+   {
+    "text": "90",
+    "value": 90.0,
+    "kind": "value",
+    "field_ids": [
+     1853,
+     930
+    ]
+   },
+   {
+    "text": "90",
+    "value": 90.0,
+    "kind": "value",
+    "field_ids": [
+     1859,
+     933
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.050637299999999996,
+ "latency_ms": 16047,
+ "queries": [
+  "select s.supplier_id, s.name, (select count(*) from core.invoices i where i.supplier_id=s.supplier_id) n from core.suppliers s where s.name ilike '%star%' or s.name ilike '%pak%'; ",
+  "select supplier_name_text, supplier_id, count(*) from core.invoices where supplier_name_text ilike '%star%' group by 1,2",
+  "select i.invoice_id, i.invoice_number, i.po_id, i.po_number_text, i.review_status, il.invoice_line_id, il.description, il.product_id, il.qty, pq.field_id qty_field,\n (select sum(gl.qty_received) from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id where g.po_id=i.po_id and gl.product_id=il.product_id) recvd,\n (select string_agg(g.grn_number||':'||g.review_status,', ') from core.grns g where g.po_id=i.po_id) grns\nfrom core.invoices i join core.invoice_lines il on il.invoice_id=i.invoice_id\nleft join trail.field_provenance pq on pq.target_table='core.invoice_lines' and pq.target_row_id=il.invoice_line_id and pq.target_column='qty'\nwhere i.supplier_id=28",
+  "select gl.grn_line_id, gl.description, gl.qty_received, p.field_id, g.grn_number from core.grns g join core.grn_lines gl on gl.grn_id=g.grn_id\nleft join trail.field_provenance p on p.target_table='core.grn_lines' and p.target_row_id=gl.grn_line_id and p.target_column='qty_received'\nwhere g.po_id=17",
+  "select 15::numeric - 12::numeric as diff, (select qty from core.invoice_lines where invoice_line_id=35) - (select qty_received from core.grn_lines where grn_line_id=35) d"
+ ]
+}

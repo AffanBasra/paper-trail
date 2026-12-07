@@ -1,0 +1,24 @@
+{
+ "answer": {
+  "answer": "Madina Wholesale has one invoice, MA-6731. Its total payable including tax is Rs 778,897.94. It is auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 778,897.94",
+    "value": 778897.94,
+    "kind": "value",
+    "field_ids": [
+     1707
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0289471,
+ "latency_ms": 12656,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_kind, i.invoice_number, i.supplier_name_text, i.total, i.review_status, p.field_id from core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%madina%' or i.supplier_name_text ilike '%madina%' order by i.invoice_id",
+  "select a.*, s.name from core.supplier_aliases a join core.suppliers s using (supplier_id) where s.supplier_id=27 or a.alias_text ilike '%madina%'",
+  "select a.*, s.name from core.supplier_aliases a join core.suppliers s using (supplier_id) where s.supplier_id=27"
+ ]
+}

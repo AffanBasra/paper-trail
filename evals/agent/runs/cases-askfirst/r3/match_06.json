@@ -1,0 +1,33 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Askari Tissues invoice AS-5288 bills 51 units of Cooking Oil 5L Tin, but GRN-2026-0022 shows only 42 received. The other lines on AS-5288 match their GRN quantities. AS-5288 is still in review, so no one has checked it yet. The other four Askari Tissues invoices (AS-8581, AS-2292, AS-6456, AS-3527) match their GRNs on every line.",
+  "numbers": [
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.061091999999999994,
+ "latency_ms": 18625,
+ "queries": [
+  "WITH g AS (SELECT gr.po_id, gl.product_id, sum(gl.qty_received) rec FROM core.grn_lines gl JOIN core.grns gr ON gr.grn_id=gl.grn_id GROUP BY 1,2)\nSELECT i.invoice_id, i.invoice_number, i.review_status, i.po_id, il.invoice_line_id, il.description, il.qty, g.rec, p.field_id\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN g ON g.po_id=i.po_id AND g.product_id=il.product_id\nLEFT JOIN trail.field_provenance p ON p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='qty'\nWHERE s.name ILIKE '%askari%' ORDER BY 1,5",
+  "SELECT gr.grn_id, gr.grn_number, gr.po_id, gr.po_number_text, gr.supplier_name_text, gr.supplier_id, gr.review_status, gl.grn_line_id, gl.product_id, gl.description, gl.qty_received FROM core.grns gr LEFT JOIN core.grn_lines gl ON gl.grn_id=gr.grn_id WHERE gr.po_id IN (8,22,25,31,58) OR gr.supplier_name_text ILIKE '%askari%' ORDER BY 3,1,8",
+  "SELECT i.invoice_id,i.invoice_number,i.po_id,i.po_number_text,il.product_id,il.invoice_line_id FROM core.invoices i JOIN core.invoice_lines il USING(invoice_id) WHERE i.invoice_id IN (8,22,25,31,58) ORDER BY 1,6",
+  "SELECT field_id, target_table, target_row_id, target_column, extracted_value FROM trail.field_provenance WHERE (target_table='core.grn_lines' AND target_row_id=46 AND target_column='qty_received') OR (target_table='core.invoice_lines' AND target_row_id=46 AND target_column='qty') OR (target_table='core.invoices' AND target_row_id=22 AND target_column='invoice_number')"
+ ]
+}

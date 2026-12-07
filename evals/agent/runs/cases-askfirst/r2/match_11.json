@@ -1,0 +1,58 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Iqbal Distribution Services invoice IQ-2196 prints a total of Rs 323,541.54. Its value excluding tax (Rs 274,103.00) plus sales tax (Rs 49,338.54) comes to Rs 323,441.54, so the printed total is Rs 100.00 too high. This invoice is still in review, so no one has checked it yet. The other Iqbal invoices, IQ-1794 and IQ-5728, add up correctly. IQ-1794 is also still in review.",
+  "numbers": [
+   {
+    "text": "Rs 323,541.54",
+    "value": 323541.54,
+    "kind": "value",
+    "field_ids": [
+     2582
+    ]
+   },
+   {
+    "text": "Rs 274,103.00",
+    "value": 274103.0,
+    "kind": "value",
+    "field_ids": [
+     2580
+    ]
+   },
+   {
+    "text": "Rs 49,338.54",
+    "value": 49338.54,
+    "kind": "value",
+    "field_ids": [
+     2581
+    ]
+   },
+   {
+    "text": "Rs 323,441.54",
+    "value": 323441.54,
+    "kind": "sum",
+    "field_ids": [
+     2580,
+     2581
+    ]
+   },
+   {
+    "text": "Rs 100.00",
+    "value": 100.0,
+    "kind": "other",
+    "field_ids": [
+     2580,
+     2581,
+     2582
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0350217,
+ "latency_ms": 12202,
+ "queries": [
+  "select i.invoice_id,i.invoice_number,i.review_status,s.name,i.value_excl_tax,i.sales_tax,i.further_tax,i.extra_tax,i.fed,i.discount,i.st_withheld,i.total,\ncoalesce(i.value_excl_tax,0)+coalesce(i.sales_tax,0)+coalesce(i.further_tax,0)+coalesce(i.extra_tax,0)+coalesce(i.fed,0)-coalesce(i.discount,0) as calc\nfrom core.invoices i left join core.suppliers s on s.supplier_id=i.supplier_id\nwhere s.name ilike '%iqbal%' or i.supplier_name_text ilike '%iqbal%' order by 2",
+  "select field_id,target_column,extracted_value,source_text from trail.field_provenance where target_table='core.invoices' and target_row_id=43 order by 1"
+ ]
+}

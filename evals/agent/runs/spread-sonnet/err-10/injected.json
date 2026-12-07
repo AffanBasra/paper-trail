@@ -1,0 +1,1322 @@
+[
+ {
+  "field_id": 738,
+  "table": "core.po_lines",
+  "row_id": 138,
+  "column": "unit_price",
+  "true_value": "4163.00",
+  "new_value": "3302",
+  "kind": "row_shift",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 3066,
+  "table": "core.invoice_lines",
+  "row_id": 136,
+  "column": "sales_tax",
+  "true_value": "63943.20",
+  "new_value": "83078.64",
+  "kind": "row_shift",
+  "confidence": 0.95
+ },
+ {
+  "field_id": 347,
+  "table": "core.po_lines",
+  "row_id": 65,
+  "column": "unit_price",
+  "true_value": "4163.00",
+  "new_value": "413.00",
+  "kind": "dropped_digit",
+  "confidence": 0.72
+ },
+ {
+  "field_id": 1645,
+  "table": "core.invoice_lines",
+  "row_id": 17,
+  "column": "unit_price",
+  "true_value": "2033.00",
+  "new_value": "5522",
+  "kind": "row_shift",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 646,
+  "table": "core.po_lines",
+  "row_id": 121,
+  "column": "unit_price",
+  "true_value": "1604.00",
+  "new_value": "164.00",
+  "kind": "dropped_digit",
+  "confidence": 0.58
+ },
+ {
+  "field_id": 2717,
+  "table": "core.invoice_lines",
+  "row_id": 108,
+  "column": "unit_price",
+  "true_value": "3302.00",
+  "new_value": "3167",
+  "kind": "row_shift",
+  "confidence": 0.41
+ },
+ {
+  "field_id": 2535,
+  "table": "core.invoice_lines",
+  "row_id": 91,
+  "column": "qty",
+  "true_value": "20",
+  "new_value": "2",
+  "kind": "dropped_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 2635,
+  "table": "core.invoice_lines",
+  "row_id": 99,
+  "column": "unit_price",
+  "true_value": "438.00",
+  "new_value": "2910",
+  "kind": "row_shift",
+  "confidence": 0.85
+ },
+ {
+  "field_id": 2214,
+  "table": "core.invoice_lines",
+  "row_id": 65,
+  "column": "qty",
+  "true_value": "68",
+  "new_value": "25",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 1459,
+  "table": "core.invoices",
+  "row_id": 1,
+  "column": "value_excl_tax",
+  "true_value": "229729.00",
+  "new_value": "41351.22",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 515,
+  "table": "core.po_lines",
+  "row_id": 97,
+  "column": "qty",
+  "true_value": "58",
+  "new_value": "68",
+  "kind": "one_digit",
+  "confidence": 0.37
+ },
+ {
+  "field_id": 2689,
+  "table": "core.invoice_lines",
+  "row_id": 105,
+  "column": "unit_price",
+  "true_value": "2331.00",
+  "new_value": "3167",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 163,
+  "table": "core.po_lines",
+  "row_id": 30,
+  "column": "qty",
+  "true_value": "17",
+  "new_value": "7",
+  "kind": "dropped_digit",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 2260,
+  "table": "core.invoices",
+  "row_id": 31,
+  "column": "sales_tax",
+  "true_value": "44127.18",
+  "new_value": "289278.18",
+  "kind": "row_shift",
+  "confidence": 0.59
+ },
+ {
+  "field_id": 2462,
+  "table": "core.invoices",
+  "row_id": 39,
+  "column": "value_excl_tax",
+  "true_value": "760472.00",
+  "new_value": "897356.96",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 3240,
+  "table": "core.invoice_lines",
+  "row_id": 151,
+  "column": "sales_tax",
+  "true_value": "32625.36",
+  "new_value": "1217.16",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 16,
+  "table": "core.po_lines",
+  "row_id": 3,
+  "column": "qty",
+  "true_value": "23",
+  "new_value": "116",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 2525,
+  "table": "core.invoices",
+  "row_id": 41,
+  "column": "value_excl_tax",
+  "true_value": "704750.00",
+  "new_value": "1000",
+  "kind": "row_shift",
+  "confidence": 0.87
+ },
+ {
+  "field_id": 1695,
+  "table": "core.invoice_lines",
+  "row_id": 22,
+  "column": "unit_price",
+  "true_value": "5059.00",
+  "new_value": "4163",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 1536,
+  "table": "core.invoice_lines",
+  "row_id": 7,
+  "column": "sales_tax",
+  "true_value": "43142.40",
+  "new_value": "4312.40",
+  "kind": "dropped_digit",
+  "confidence": 0.69
+ },
+ {
+  "field_id": 3168,
+  "table": "core.invoice_lines",
+  "row_id": 144,
+  "column": "unit_price",
+  "true_value": "3302.00",
+  "new_value": "3302.06",
+  "kind": "one_digit",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 561,
+  "table": "core.po_lines",
+  "row_id": 105,
+  "column": "unit_price",
+  "true_value": "2331.00",
+  "new_value": "3167",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 1930,
+  "table": "core.invoice_lines",
+  "row_id": 41,
+  "column": "qty",
+  "true_value": "29",
+  "new_value": "87",
+  "kind": "row_shift",
+  "confidence": 0.6
+ },
+ {
+  "field_id": 174,
+  "table": "core.po_lines",
+  "row_id": 32,
+  "column": "qty",
+  "true_value": "59",
+  "new_value": "72",
+  "kind": "row_shift",
+  "confidence": 0.58
+ },
+ {
+  "field_id": 122,
+  "table": "core.po_lines",
+  "row_id": 23,
+  "column": "unit_price",
+  "true_value": "4358.00",
+  "new_value": "2331",
+  "kind": "row_shift",
+  "confidence": 0.39
+ },
+ {
+  "field_id": 145,
+  "table": "core.po_lines",
+  "row_id": 27,
+  "column": "qty",
+  "true_value": "120",
+  "new_value": "111",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 2936,
+  "table": "core.invoice_lines",
+  "row_id": 126,
+  "column": "qty",
+  "true_value": "113",
+  "new_value": "13",
+  "kind": "dropped_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 53,
+  "table": "core.po_lines",
+  "row_id": 10,
+  "column": "qty",
+  "true_value": "7",
+  "new_value": "1",
+  "kind": "one_digit",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 2217,
+  "table": "core.invoice_lines",
+  "row_id": 65,
+  "column": "value_excl_tax",
+  "true_value": "283084.00",
+  "new_value": "226900",
+  "kind": "row_shift",
+  "confidence": 0.38
+ },
+ {
+  "field_id": 1487,
+  "table": "core.invoice_lines",
+  "row_id": 2,
+  "column": "value_excl_tax",
+  "true_value": "640552.00",
+  "new_value": "60552.00",
+  "kind": "dropped_digit",
+  "confidence": 0.45
+ },
+ {
+  "field_id": 2399,
+  "table": "core.invoice_lines",
+  "row_id": 81,
+  "column": "qty",
+  "true_value": "15",
+  "new_value": "96",
+  "kind": "row_shift",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 165,
+  "table": "core.po_lines",
+  "row_id": 30,
+  "column": "unit_price",
+  "true_value": "3074.00",
+  "new_value": "307.00",
+  "kind": "dropped_digit",
+  "confidence": 0.55
+ },
+ {
+  "field_id": 2870,
+  "table": "core.invoices",
+  "row_id": 54,
+  "column": "sales_tax",
+  "true_value": "5196.96",
+  "new_value": "28872",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 1510,
+  "table": "core.invoices",
+  "row_id": 3,
+  "column": "discount",
+  "true_value": "500.00",
+  "new_value": "560.00",
+  "kind": "one_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 2480,
+  "table": "core.invoice_lines",
+  "row_id": 86,
+  "column": "value_excl_tax",
+  "true_value": "470664.00",
+  "new_value": "51338",
+  "kind": "row_shift",
+  "confidence": 0.55
+ },
+ {
+  "field_id": 2718,
+  "table": "core.invoice_lines",
+  "row_id": 108,
+  "column": "value_excl_tax",
+  "true_value": "89154.00",
+  "new_value": "357871",
+  "kind": "row_shift",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 2992,
+  "table": "core.invoices",
+  "row_id": 59,
+  "column": "total",
+  "true_value": "584261.66",
+  "new_value": "495137",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 1547,
+  "table": "core.invoice_lines",
+  "row_id": 9,
+  "column": "unit_price",
+  "true_value": "3302.00",
+  "new_value": "332.00",
+  "kind": "dropped_digit",
+  "confidence": 0.6
+ },
+ {
+  "field_id": 2061,
+  "table": "core.invoice_lines",
+  "row_id": 51,
+  "column": "unit_price",
+  "true_value": "2910.00",
+  "new_value": "3302",
+  "kind": "row_shift",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 1541,
+  "table": "core.invoice_lines",
+  "row_id": 8,
+  "column": "sales_tax",
+  "true_value": "2442.96",
+  "new_value": "2971.8",
+  "kind": "row_shift",
+  "confidence": 0.5
+ },
+ {
+  "field_id": 1496,
+  "table": "core.invoice_lines",
+  "row_id": 4,
+  "column": "qty",
+  "true_value": "77",
+  "new_value": "23",
+  "kind": "row_shift",
+  "confidence": 0.86
+ },
+ {
+  "field_id": 2582,
+  "table": "core.invoices",
+  "row_id": 43,
+  "column": "total",
+  "true_value": "323541.54",
+  "new_value": "32341.54",
+  "kind": "dropped_digit",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 1810,
+  "table": "core.invoices",
+  "row_id": 15,
+  "column": "total",
+  "true_value": "61664.44",
+  "new_value": "6166.44",
+  "kind": "dropped_digit",
+  "confidence": 0.51
+ },
+ {
+  "field_id": 120,
+  "table": "core.po_lines",
+  "row_id": 23,
+  "column": "qty",
+  "true_value": "106",
+  "new_value": "85",
+  "kind": "row_shift",
+  "confidence": 0.3
+ },
+ {
+  "field_id": 2368,
+  "table": "core.invoice_lines",
+  "row_id": 78,
+  "column": "value_excl_tax",
+  "true_value": "116400.00",
+  "new_value": "119400.00",
+  "kind": "one_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 3012,
+  "table": "core.invoices",
+  "row_id": 60,
+  "column": "total",
+  "true_value": "1069985.06",
+  "new_value": "163218.06",
+  "kind": "row_shift",
+  "confidence": 0.71
+ },
+ {
+  "field_id": 3378,
+  "table": "core.invoice_lines",
+  "row_id": 164,
+  "column": "value_excl_tax",
+  "true_value": "61932.00",
+  "new_value": "61982.00",
+  "kind": "one_digit",
+  "confidence": 0.4
+ },
+ {
+  "field_id": 548,
+  "table": "core.po_lines",
+  "row_id": 103,
+  "column": "qty",
+  "true_value": "81",
+  "new_value": "9",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 1220,
+  "table": "core.grn_lines",
+  "row_id": 95,
+  "column": "qty_received",
+  "true_value": "21",
+  "new_value": "70",
+  "kind": "row_shift",
+  "confidence": 0.46
+ },
+ {
+  "field_id": 3335,
+  "table": "core.invoice_lines",
+  "row_id": 159,
+  "column": "qty",
+  "true_value": "7",
+  "new_value": "101",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 1838,
+  "table": "core.invoice_lines",
+  "row_id": 32,
+  "column": "unit_price",
+  "true_value": "1131.00",
+  "new_value": "6667",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 661,
+  "table": "core.po_lines",
+  "row_id": 124,
+  "column": "unit_price",
+  "true_value": "3074.00",
+  "new_value": "5059",
+  "kind": "row_shift",
+  "confidence": 0.66
+ },
+ {
+  "field_id": 2003,
+  "table": "core.invoice_lines",
+  "row_id": 46,
+  "column": "unit_price",
+  "true_value": "3074.00",
+  "new_value": "2702",
+  "kind": "row_shift",
+  "confidence": 0.35
+ },
+ {
+  "field_id": 2743,
+  "table": "core.invoice_lines",
+  "row_id": 110,
+  "column": "unit_price",
+  "true_value": "5059.00",
+  "new_value": "3167",
+  "kind": "row_shift",
+  "confidence": 0.31
+ },
+ {
+  "field_id": 2772,
+  "table": "core.invoice_lines",
+  "row_id": 113,
+  "column": "sales_tax",
+  "true_value": "0.00",
+  "new_value": "0.60",
+  "kind": "one_digit",
+  "confidence": 0.86
+ },
+ {
+  "field_id": 1256,
+  "table": "core.grn_lines",
+  "row_id": 103,
+  "column": "qty_received",
+  "true_value": "81",
+  "new_value": "9",
+  "kind": "row_shift",
+  "confidence": 0.66
+ },
+ {
+  "field_id": 1866,
+  "table": "core.invoice_lines",
+  "row_id": 35,
+  "column": "sales_tax",
+  "true_value": "11766.60",
+  "new_value": "18257.4",
+  "kind": "row_shift",
+  "confidence": 0.65
+ },
+ {
+  "field_id": 1779,
+  "table": "core.invoice_lines",
+  "row_id": 28,
+  "column": "sales_tax",
+  "true_value": "88544.34",
+  "new_value": "43912.8",
+  "kind": "row_shift",
+  "confidence": 0.37
+ },
+ {
+  "field_id": 3152,
+  "table": "core.invoice_lines",
+  "row_id": 143,
+  "column": "unit_price",
+  "true_value": "438.00",
+  "new_value": "48.00",
+  "kind": "dropped_digit",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 2736,
+  "table": "core.invoices",
+  "row_id": 49,
+  "column": "total",
+  "true_value": "656462.32",
+  "new_value": "65642.32",
+  "kind": "dropped_digit",
+  "confidence": 0.7
+ },
+ {
+  "field_id": 2765,
+  "table": "core.invoice_lines",
+  "row_id": 112,
+  "column": "qty",
+  "true_value": "35",
+  "new_value": "75",
+  "kind": "row_shift",
+  "confidence": 0.95
+ },
+ {
+  "field_id": 2271,
+  "table": "core.invoice_lines",
+  "row_id": 70,
+  "column": "sales_tax",
+  "true_value": "6009.84",
+  "new_value": "7684.74",
+  "kind": "row_shift",
+  "confidence": 0.49
+ },
+ {
+  "field_id": 3162,
+  "table": "core.invoices",
+  "row_id": 65,
+  "column": "sales_tax",
+  "true_value": "0.00",
+  "new_value": "447025",
+  "kind": "row_shift",
+  "confidence": 0.33
+ },
+ {
+  "field_id": 196,
+  "table": "core.po_lines",
+  "row_id": 36,
+  "column": "qty",
+  "true_value": "74",
+  "new_value": "14",
+  "kind": "one_digit",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 2662,
+  "table": "core.invoices",
+  "row_id": 46,
+  "column": "discount",
+  "true_value": "1000.00",
+  "new_value": "100.00",
+  "kind": "dropped_digit",
+  "confidence": 0.68
+ },
+ {
+  "field_id": 1602,
+  "table": "core.invoice_lines",
+  "row_id": 12,
+  "column": "sales_tax",
+  "true_value": "9509.76",
+  "new_value": "15864.12",
+  "kind": "row_shift",
+  "confidence": 0.59
+ },
+ {
+  "field_id": 2317,
+  "table": "core.invoice_lines",
+  "row_id": 74,
+  "column": "qty",
+  "true_value": "79",
+  "new_value": "66",
+  "kind": "row_shift",
+  "confidence": 0.46
+ },
+ {
+  "field_id": 2360,
+  "table": "core.invoices",
+  "row_id": 35,
+  "column": "total",
+  "true_value": "137352.00",
+  "new_value": "116400",
+  "kind": "row_shift",
+  "confidence": 0.74
+ },
+ {
+  "field_id": 1094,
+  "table": "core.grn_lines",
+  "row_id": 69,
+  "column": "qty_received",
+  "true_value": "21",
+  "new_value": "17",
+  "kind": "row_shift",
+  "confidence": 0.34
+ },
+ {
+  "field_id": 2163,
+  "table": "core.invoices",
+  "row_id": 28,
+  "column": "value_excl_tax",
+  "true_value": "833427.70",
+  "new_value": "150016.99",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 2972,
+  "table": "core.invoice_lines",
+  "row_id": 128,
+  "column": "sales_tax",
+  "true_value": "52679.88",
+  "new_value": "20858.58",
+  "kind": "row_shift",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 2198,
+  "table": "core.invoices",
+  "row_id": 29,
+  "column": "sales_tax",
+  "true_value": "171810.00",
+  "new_value": "1126310",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 476,
+  "table": "core.po_lines",
+  "row_id": 89,
+  "column": "unit_price",
+  "true_value": "3074.00",
+  "new_value": "307.00",
+  "kind": "dropped_digit",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 2484,
+  "table": "core.invoice_lines",
+  "row_id": 87,
+  "column": "sales_tax",
+  "true_value": "9240.84",
+  "new_value": "27734.4",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 2774,
+  "table": "core.invoice_lines",
+  "row_id": 113,
+  "column": "value_excl_tax",
+  "true_value": "321000.00",
+  "new_value": "32100.00",
+  "kind": "dropped_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 591,
+  "table": "core.po_lines",
+  "row_id": 111,
+  "column": "unit_price",
+  "true_value": "3167.00",
+  "new_value": "5059",
+  "kind": "row_shift",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 1005,
+  "table": "core.grn_lines",
+  "row_id": 50,
+  "column": "qty_received",
+  "true_value": "14",
+  "new_value": "1",
+  "kind": "dropped_digit",
+  "confidence": 0.62
+ },
+ {
+  "field_id": 2831,
+  "table": "core.invoice_lines",
+  "row_id": 118,
+  "column": "unit_price",
+  "true_value": "1604.00",
+  "new_value": "1127",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 2176,
+  "table": "core.invoice_lines",
+  "row_id": 61,
+  "column": "qty",
+  "true_value": "115",
+  "new_value": "116",
+  "kind": "one_digit",
+  "confidence": 0.87
+ },
+ {
+  "field_id": 2694,
+  "table": "core.invoice_lines",
+  "row_id": 106,
+  "column": "sales_tax",
+  "true_value": "40474.26",
+  "new_value": "37342.62",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 170,
+  "table": "core.po_lines",
+  "row_id": 31,
+  "column": "qty",
+  "true_value": "72",
+  "new_value": "2",
+  "kind": "dropped_digit",
+  "confidence": 0.97
+ },
+ {
+  "field_id": 2628,
+  "table": "core.invoices",
+  "row_id": 45,
+  "column": "value_excl_tax",
+  "true_value": "253178.00",
+  "new_value": "45572.04",
+  "kind": "row_shift",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 246,
+  "table": "core.po_lines",
+  "row_id": 45,
+  "column": "unit_price",
+  "true_value": "3302.00",
+  "new_value": "3074",
+  "kind": "row_shift",
+  "confidence": 0.87
+ },
+ {
+  "field_id": 1891,
+  "table": "core.invoice_lines",
+  "row_id": 37,
+  "column": "qty",
+  "true_value": "48",
+  "new_value": "8",
+  "kind": "dropped_digit",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3270,
+  "table": "core.invoice_lines",
+  "row_id": 154,
+  "column": "sales_tax",
+  "true_value": "0.00",
+  "new_value": "0.60",
+  "kind": "one_digit",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3174,
+  "table": "core.invoice_lines",
+  "row_id": 145,
+  "column": "unit_price",
+  "true_value": "3167.00",
+  "new_value": "3302.06",
+  "kind": "row_shift",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 3114,
+  "table": "core.invoices",
+  "row_id": 63,
+  "column": "sales_tax",
+  "true_value": "77323.50",
+  "new_value": "429575",
+  "kind": "row_shift",
+  "confidence": 0.57
+ },
+ {
+  "field_id": 2272,
+  "table": "core.invoice_lines",
+  "row_id": 70,
+  "column": "unit_price",
+  "true_value": "1964.00",
+  "new_value": "2033",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 1068,
+  "table": "core.grn_lines",
+  "row_id": 63,
+  "column": "qty_received",
+  "true_value": "102",
+  "new_value": "25",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 1055,
+  "table": "core.grn_lines",
+  "row_id": 60,
+  "column": "qty_received",
+  "true_value": "98",
+  "new_value": "115",
+  "kind": "row_shift",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 2748,
+  "table": "core.invoice_lines",
+  "row_id": 111,
+  "column": "sales_tax",
+  "true_value": "51875.46",
+  "new_value": "5875.46",
+  "kind": "dropped_digit",
+  "confidence": 0.37
+ },
+ {
+  "field_id": 1531,
+  "table": "core.invoice_lines",
+  "row_id": 6,
+  "column": "sales_tax",
+  "true_value": "4336.20",
+  "new_value": "4312.4",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 73,
+  "table": "core.po_lines",
+  "row_id": 13,
+  "column": "unit_price",
+  "true_value": "2382.00",
+  "new_value": "3302",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 1352,
+  "table": "core.grn_lines",
+  "row_id": 123,
+  "column": "qty_received",
+  "true_value": "6",
+  "new_value": "70",
+  "kind": "row_shift",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 2931,
+  "table": "core.invoices",
+  "row_id": 56,
+  "column": "value_excl_tax",
+  "true_value": "221932.00",
+  "new_value": "39947.76",
+  "kind": "row_shift",
+  "confidence": 0.85
+ },
+ {
+  "field_id": 2971,
+  "table": "core.invoice_lines",
+  "row_id": 128,
+  "column": "qty",
+  "true_value": "53",
+  "new_value": "57",
+  "kind": "row_shift",
+  "confidence": 0.97
+ },
+ {
+  "field_id": 1545,
+  "table": "core.invoice_lines",
+  "row_id": 9,
+  "column": "qty",
+  "true_value": "5",
+  "new_value": "12",
+  "kind": "row_shift",
+  "confidence": 0.47
+ },
+ {
+  "field_id": 2318,
+  "table": "core.invoice_lines",
+  "row_id": 74,
+  "column": "sales_tax",
+  "true_value": "115423.74",
+  "new_value": "11523.74",
+  "kind": "dropped_digit",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 2800,
+  "table": "core.invoice_lines",
+  "row_id": 115,
+  "column": "value_excl_tax",
+  "true_value": "305326.00",
+  "new_value": "05326.00",
+  "kind": "dropped_digit",
+  "confidence": 0.62
+ },
+ {
+  "field_id": 2057,
+  "table": "core.invoices",
+  "row_id": 24,
+  "column": "total",
+  "true_value": "226184.76",
+  "new_value": "34502.76",
+  "kind": "row_shift",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 3113,
+  "table": "core.invoices",
+  "row_id": 63,
+  "column": "value_excl_tax",
+  "true_value": "429575.00",
+  "new_value": "42957.00",
+  "kind": "dropped_digit",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 2090,
+  "table": "core.invoice_lines",
+  "row_id": 54,
+  "column": "unit_price",
+  "true_value": "2033.00",
+  "new_value": "1964",
+  "kind": "row_shift",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 2581,
+  "table": "core.invoices",
+  "row_id": 43,
+  "column": "sales_tax",
+  "true_value": "49338.54",
+  "new_value": "274103",
+  "kind": "row_shift",
+  "confidence": 0.91
+ },
+ {
+  "field_id": 1710,
+  "table": "core.invoice_lines",
+  "row_id": 23,
+  "column": "sales_tax",
+  "true_value": "83150.64",
+  "new_value": "8310.64",
+  "kind": "dropped_digit",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 3252,
+  "table": "core.invoices",
+  "row_id": 68,
+  "column": "value_excl_tax",
+  "true_value": "809952.00",
+  "new_value": "809952.60",
+  "kind": "one_digit",
+  "confidence": 0.58
+ },
+ {
+  "field_id": 36,
+  "table": "core.po_lines",
+  "row_id": 6,
+  "column": "unit_price",
+  "true_value": "438.00",
+  "new_value": "4280",
+  "kind": "row_shift",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 2231,
+  "table": "core.invoice_lines",
+  "row_id": 66,
+  "column": "qty",
+  "true_value": "64",
+  "new_value": "6",
+  "kind": "row_shift",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 2795,
+  "table": "core.invoice_lines",
+  "row_id": 115,
+  "column": "qty",
+  "true_value": "113",
+  "new_value": "118",
+  "kind": "one_digit",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 710,
+  "table": "core.po_lines",
+  "row_id": 133,
+  "column": "qty",
+  "true_value": "97",
+  "new_value": "15",
+  "kind": "row_shift",
+  "confidence": 0.93
+ },
+ {
+  "field_id": 2824,
+  "table": "core.invoice_lines",
+  "row_id": 117,
+  "column": "unit_price",
+  "true_value": "1127.00",
+  "new_value": "127.00",
+  "kind": "dropped_digit",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3032,
+  "table": "core.invoice_lines",
+  "row_id": 133,
+  "column": "sales_tax",
+  "true_value": "53672.04",
+  "new_value": "5672.04",
+  "kind": "dropped_digit",
+  "confidence": 0.95
+ },
+ {
+  "field_id": 1412,
+  "table": "core.grn_lines",
+  "row_id": 135,
+  "column": "qty_received",
+  "true_value": "76",
+  "new_value": "83",
+  "kind": "row_shift",
+  "confidence": 0.95
+ },
+ {
+  "field_id": 2420,
+  "table": "core.invoice_lines",
+  "row_id": 82,
+  "column": "sales_tax",
+  "true_value": "9534.42",
+  "new_value": "954.42",
+  "kind": "dropped_digit",
+  "confidence": 0.67
+ },
+ {
+  "field_id": 308,
+  "table": "core.po_lines",
+  "row_id": 58,
+  "column": "qty",
+  "true_value": "80",
+  "new_value": "26",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 2665,
+  "table": "core.invoice_lines",
+  "row_id": 103,
+  "column": "qty",
+  "true_value": "81",
+  "new_value": "9",
+  "kind": "row_shift",
+  "confidence": 0.33
+ },
+ {
+  "field_id": 2145,
+  "table": "core.invoices",
+  "row_id": 27,
+  "column": "total",
+  "true_value": "156923.48",
+  "new_value": "132986",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3068,
+  "table": "core.invoice_lines",
+  "row_id": 136,
+  "column": "value_excl_tax",
+  "true_value": "355240.00",
+  "new_value": "461548",
+  "kind": "row_shift",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 2999,
+  "table": "core.invoice_lines",
+  "row_id": 130,
+  "column": "unit_price",
+  "true_value": "8117.00",
+  "new_value": "817.00",
+  "kind": "dropped_digit",
+  "confidence": 0.45
+ },
+ {
+  "field_id": 1355,
+  "table": "core.grn_lines",
+  "row_id": 124,
+  "column": "qty_received",
+  "true_value": "94",
+  "new_value": "26",
+  "kind": "row_shift",
+  "confidence": 0.92
+ },
+ {
+  "field_id": 2762,
+  "table": "core.invoices",
+  "row_id": 50,
+  "column": "total",
+  "true_value": "809952.00",
+  "new_value": "0",
+  "kind": "row_shift",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 2358,
+  "table": "core.invoices",
+  "row_id": 35,
+  "column": "value_excl_tax",
+  "true_value": "116400.00",
+  "new_value": "11400.00",
+  "kind": "dropped_digit",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 2681,
+  "table": "core.invoices",
+  "row_id": 47,
+  "column": "value_excl_tax",
+  "true_value": "533758.00",
+  "new_value": "500",
+  "kind": "row_shift",
+  "confidence": 0.66
+ },
+ {
+  "field_id": 2108,
+  "table": "core.invoices",
+  "row_id": 26,
+  "column": "sales_tax",
+  "true_value": "125275.32",
+  "new_value": "12275.32",
+  "kind": "dropped_digit",
+  "confidence": 0.88
+ },
+ {
+  "field_id": 2062,
+  "table": "core.invoice_lines",
+  "row_id": 51,
+  "column": "value_excl_tax",
+  "true_value": "23280.00",
+  "new_value": "168402",
+  "kind": "row_shift",
+  "confidence": 0.85
+ },
+ {
+  "field_id": 14,
+  "table": "core.po_lines",
+  "row_id": 2,
+  "column": "unit_price",
+  "true_value": "5522.00",
+  "new_value": "552.00",
+  "kind": "dropped_digit",
+  "confidence": 0.9
+ },
+ {
+  "field_id": 2917,
+  "table": "core.invoice_lines",
+  "row_id": 125,
+  "column": "sales_tax",
+  "true_value": "23676.12",
+  "new_value": "2376.12",
+  "kind": "dropped_digit",
+  "confidence": 0.58
+ },
+ {
+  "field_id": 2932,
+  "table": "core.invoices",
+  "row_id": 56,
+  "column": "sales_tax",
+  "true_value": "39947.76",
+  "new_value": "261879.76",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3311,
+  "table": "core.invoice_lines",
+  "row_id": 157,
+  "column": "qty",
+  "true_value": "117",
+  "new_value": "58",
+  "kind": "row_shift",
+  "confidence": 0.87
+ },
+ {
+  "field_id": 3263,
+  "table": "core.invoice_lines",
+  "row_id": 153,
+  "column": "qty",
+  "true_value": "75",
+  "new_value": "7",
+  "kind": "dropped_digit",
+  "confidence": 0.94
+ },
+ {
+  "field_id": 1998,
+  "table": "core.invoice_lines",
+  "row_id": 45,
+  "column": "value_excl_tax",
+  "true_value": "237744.00",
+  "new_value": "156774",
+  "kind": "row_shift",
+  "confidence": 0.89
+ },
+ {
+  "field_id": 2571,
+  "table": "core.invoice_lines",
+  "row_id": 94,
+  "column": "value_excl_tax",
+  "true_value": "196354.00",
+  "new_value": "313776",
+  "kind": "row_shift",
+  "confidence": 0.96
+ },
+ {
+  "field_id": 3207,
+  "table": "core.invoice_lines",
+  "row_id": 148,
+  "column": "sales_tax",
+  "true_value": "59947.20",
+  "new_value": "9947.20",
+  "kind": "dropped_digit",
+  "confidence": 0.57
+ }
+]

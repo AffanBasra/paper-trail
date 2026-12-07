@@ -1,0 +1,30 @@
+{
+ "answer": {
+  "answer": "Yes. Lahore Paper Products charged sales tax on invoices that show no seller STRN. The supplier master record has no STRN either. These are the invoices:\n\n- LA-7154: sales tax of Rs 6,933.60. It appears twice in the data, as two separate records with the same figures. That may be a duplicate upload.\n- LA-9592: sales tax of Rs 96,076.44.\n\nAll of these records are still \"in review\", so no one has checked them yet.",
+  "numbers": [
+   {
+    "text": "Rs 6,933.60",
+    "value": 6933.6,
+    "kind": "value",
+    "field_ids": [
+     2612
+    ]
+   },
+   {
+    "text": "Rs 96,076.44",
+    "value": 96076.44,
+    "kind": "value",
+    "field_ids": [
+     2682
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0279384,
+ "latency_ms": 11406,
+ "queries": [
+  "SELECT i.invoice_id, i.invoice_number, i.supplier_name_text, i.seller_strn, i.sales_tax, i.review_status, s.name, s.strn, (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='sales_tax') AS tax_fid, (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number') AS num_fid FROM core.invoices i LEFT JOIN core.suppliers s ON s.supplier_id=i.supplier_id WHERE s.name ILIKE '%Lahore Paper%' OR i.supplier_name_text ILIKE '%Lahore Paper%' ORDER BY i.invoice_id"
+ ]
+}

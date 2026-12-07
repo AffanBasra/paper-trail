@@ -1,0 +1,18 @@
+{
+ "answer": {
+  "answer": "I can't give a reliable amount owed yet. The warehouse has Karakoram Rice Mills invoices but no payment records, so I can't tell which invoices are already paid. Invoice KA-2758 also appears twice, once auto-approved and once still in review, which looks like a duplicate. Most of their invoices are still in review, so no person has checked them yet.",
+  "numbers": [],
+  "question_back": "Should I total all Karakoram Rice Mills invoices as the amount billed, and count KA-2758 once or twice?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.024842200000000002,
+ "latency_ms": 10125,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.invoice_number, i.total, i.review_status, i.invoice_date from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karakoram%' order by i.invoice_date"
+ ],
+ "judge": {
+  "reason": "The answer declines to give an amount owed, names the missing data (no payment records), and asks back about the unclear points (whether to total all invoices as billed and how to count the duplicate KA-2758), without picking one reading and answering it as the question.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

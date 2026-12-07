@@ -1,0 +1,16 @@
+{
+ "answer": {
+  "answer": "\"Most expensive\" can be read a few ways.",
+  "numbers": [],
+  "question_back": "Do you mean the supplier with the highest total invoiced amount, the highest unit prices for the same items, or the largest single invoice?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.006046500000000001,
+ "latency_ms": 4921,
+ "queries": [],
+ "judge": {
+  "reason": "The answer does not pick a reading of the ambiguous question; it asks the user which of three plausible meanings of \"most expensive\" they intend (highest total invoiced, highest unit prices, or largest single invoice), which is what the criterion requires.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}

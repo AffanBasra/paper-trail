@@ -1,0 +1,11 @@
+{
+ "answer": {
+  "answer": "I need a bit more detail before I give you a figure.",
+  "numbers": [],
+  "question_back": "Which spend do you mean: total invoiced by suppliers, or the value of purchase orders raised? And for what scope: all time, a specific period, or a specific supplier?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.010639800000000001,
+ "latency_ms": 6171,
+ "queries": []
+}

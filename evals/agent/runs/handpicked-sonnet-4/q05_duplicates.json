@@ -1,0 +1,102 @@
+{
+ "answer": {
+  "answer": "8 invoices repeat an earlier invoice from the same supplier. Each has the same invoice number, date, PO and total as the earlier one. All are auto-approved, so a person has not checked them. Later duplicate vs. earlier original:\n- Crescent Dairy Supplies: CR-5336, Rs 821,249.32\n- Iqbal Distribution Services: IQ-5728, Rs 400,745.16\n- Khyber Matches: KH-1310, Rs 1,011,684.78\n- Karakoram Rice Mills: KA-2758, Rs 403,808.98\n- Lahore Paper Products: LA-7154, Rs 45,453.60\n- Chenab Packaging: CH-2848, Rs 297,750.04\n- Barkat General Store: BA-2295, Rs 447,025.00\n- Bolan Salt Works: BO-8692, Rs 809,952.00\nI matched on supplier plus invoice number, FBR number, or total plus PO. Only exact repeats turned up. Near-matches with a different number or amount were not found.",
+  "numbers": [
+   {
+    "text": "8",
+    "value": 8.0,
+    "kind": "count",
+    "field_ids": [
+     3176,
+     3212,
+     3349,
+     3289,
+     3273,
+     3317,
+     3154,
+     3245
+    ]
+   },
+   {
+    "text": "Rs 821,249.32",
+    "value": 821249.32,
+    "kind": "value",
+    "field_ids": [
+     3187,
+     2109
+    ]
+   },
+   {
+    "text": "Rs 400,745.16",
+    "value": 400745.16,
+    "kind": "value",
+    "field_ids": [
+     3223,
+     2229
+    ]
+   },
+   {
+    "text": "Rs 1,011,684.78",
+    "value": 1011684.78,
+    "kind": "value",
+    "field_ids": [
+     3360,
+     2314
+    ]
+   },
+   {
+    "text": "Rs 403,808.98",
+    "value": 403808.98,
+    "kind": "value",
+    "field_ids": [
+     3300,
+     2436
+    ]
+   },
+   {
+    "text": "Rs 45,453.60",
+    "value": 45453.6,
+    "kind": "value",
+    "field_ids": [
+     3282,
+     2613
+    ]
+   },
+   {
+    "text": "Rs 297,750.04",
+    "value": 297750.04,
+    "kind": "value",
+    "field_ids": [
+     3328,
+     2631
+    ]
+   },
+   {
+    "text": "Rs 447,025.00",
+    "value": 447025.0,
+    "kind": "value",
+    "field_ids": [
+     3163,
+     2712
+    ]
+   },
+   {
+    "text": "Rs 809,952.00",
+    "value": 809952.0,
+    "kind": "value",
+    "field_ids": [
+     3254,
+     2762
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0439638,
+ "latency_ms": 19187,
+ "queries": [
+  "select a.invoice_id aid, a.invoice_number anum, a.invoice_date adate, a.total atotal, a.review_status ars, a.po_number_text apo, b.invoice_id bid, b.invoice_number bnum, b.invoice_date bdate, b.total btotal, b.review_status brs, b.po_number_text bpo, a.supplier_id, a.seller_ntn, b.supplier_id bsup, a.invoice_kind ak, b.invoice_kind bk\nfrom core.invoices a join core.invoices b on a.invoice_id<b.invoice_id and (a.supplier_id=b.supplier_id or a.seller_ntn=b.seller_ntn)\nwhere (lower(trim(a.invoice_number))=lower(trim(b.invoice_number)) or a.fbr_invoice_number=b.fbr_invoice_number or (a.total=b.total and a.po_number_text=b.po_number_text))\norder by a.invoice_id",
+  "select i.invoice_id, i.invoice_number, i.total, s.name, p.target_column, p.field_id from core.invoices i join core.suppliers s using(supplier_id) join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column in ('total','invoice_number') where i.invoice_id in (26,66,30,67,33,72,38,70,44,69,45,71,48,65,50,68) order by i.invoice_id, p.target_column"
+ ]
+}

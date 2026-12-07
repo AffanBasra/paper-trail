@@ -1,0 +1,50 @@
+{
+ "answer": {
+  "answer": "The total payable including tax across Saeed Brothers' 2 invoices is Rs 749,097.04. That is SA-6321 at Rs 19,254.06 plus SA-4920 at Rs 729,842.98. Both invoices are auto-approved.",
+  "numbers": [
+   {
+    "text": "Rs 749,097.04",
+    "value": 749097.04,
+    "kind": "sum",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "2",
+    "value": 2.0,
+    "kind": "count",
+    "field_ids": [
+     1560,
+     2380
+    ]
+   },
+   {
+    "text": "Rs 19,254.06",
+    "value": 19254.06,
+    "kind": "value",
+    "field_ids": [
+     1560
+    ]
+   },
+   {
+    "text": "Rs 729,842.98",
+    "value": 729842.98,
+    "kind": "value",
+    "field_ids": [
+     2380
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.027014,
+ "latency_ms": 10843,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_id, i.invoice_number, i.invoice_kind, i.total, i.review_status, p.field_id from core.suppliers s join core.invoices i on i.supplier_id=s.supplier_id left join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where s.name ilike '%saeed%' order by 1,3",
+  "select supplier_name_text, supplier_id, count(*) from core.invoices where supplier_name_text ilike '%saeed%' group by 1,2",
+  "select sum(total) from core.invoices where supplier_id=26"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "answer": {
+  "answer": "Several POs include Tissue Box x 24, so I can't tell which order you mean. They are PO-2026-0002, PO-2026-0022, PO-2026-0025, PO-2026-0028, PO-2026-0039, PO-2026-0045 and PO-2026-0051.",
+  "numbers": [],
+  "question_back": "Which tissue PO do you mean, and what should I check: received quantity against the GRN, invoice price and quantity against the PO, or something else?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.022477399999999998,
+ "latency_ms": 8609,
+ "queries": [
+  "select po.po_number, po.status, po.review_status, pl.po_line_id, pl.description, pl.qty, pl.unit_price from po_lines pl join purchase_orders po using(po_id) left join products p using(product_id) where pl.description ilike '%tissue%' or p.description ilike '%tissue%'"
+ ]
+}

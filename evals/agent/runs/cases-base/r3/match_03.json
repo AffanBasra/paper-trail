@@ -1,0 +1,42 @@
+{
+ "answer": {
+  "answer": "Yes, on one invoice. Qadri Traders invoice QA-7293 charged Rs 3154.65 per unit for Floor Cleaner 1L x 12. The PO price was Rs 2910, which is 8.41% higher. Their other invoice, QA-7643, matches the PO prices on every line. The other lines on QA-7293 (Tissue Box x 24 and Hand Wash 250ml x 24) also match the PO. Invoice QA-7293 is still in review, so a person has not checked it yet.",
+  "numbers": [
+   {
+    "text": "Rs 3154.65",
+    "value": 3154.65,
+    "kind": "value",
+    "field_ids": [
+     2172
+    ]
+   },
+   {
+    "text": "Rs 2910",
+    "value": 2910.0,
+    "kind": "value",
+    "field_ids": [
+     324
+    ]
+   },
+   {
+    "text": "8.41%",
+    "value": 8.41,
+    "kind": "other",
+    "field_ids": [
+     2172,
+     324
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0563267,
+ "latency_ms": 18766,
+ "queries": [
+  "SELECT s.name, i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number' LIMIT 1) f_inv,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='unit_price' LIMIT 1) f_ip,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.po_lines' AND p.target_row_id=pl.po_line_id AND p.target_column='unit_price' LIMIT 1) f_pp\nFROM core.invoices i JOIN core.suppliers s ON s.supplier_id=i.supplier_id\nJOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nJOIN core.po_lines pl ON pl.po_id=i.po_id AND pl.product_id=il.product_id\nWHERE s.name ILIKE '%qadri%' ORDER BY pct DESC",
+  "SELECT 'sup' t, supplier_id::text a, name b FROM core.suppliers WHERE name ILIKE '%qadri%' UNION ALL SELECT 'alias', supplier_id::text, alias FROM core.supplier_aliases WHERE alias ILIKE '%qadri%' UNION ALL SELECT 'inv', supplier_id::text, supplier_name_text||' | '||count(*) FROM core.invoices WHERE supplier_name_text ILIKE '%qadri%' GROUP BY supplier_id, supplier_name_text",
+  "SELECT i.invoice_id, i.invoice_number, i.po_id, i.po_number_text, i.review_status, il.invoice_line_id, il.product_id, il.description, il.unit_price FROM core.invoices i LEFT JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id WHERE i.supplier_id=30",
+  "SELECT i.invoice_number, i.review_status, il.description, il.unit_price inv_price, pl.unit_price po_price, round((il.unit_price-pl.unit_price)/pl.unit_price*100,2) pct,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoices' AND p.target_row_id=i.invoice_id AND p.target_column='invoice_number' LIMIT 1) f_inv,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.invoice_lines' AND p.target_row_id=il.invoice_line_id AND p.target_column='unit_price' LIMIT 1) f_ip,\n (SELECT field_id FROM trail.field_provenance p WHERE p.target_table='core.po_lines' AND p.target_row_id=pl.po_line_id AND p.target_column='unit_price' LIMIT 1) f_pp\nFROM core.invoices i JOIN core.invoice_lines il ON il.invoice_id=i.invoice_id\nLEFT JOIN core.po_lines pl ON pl.po_id=i.po_id AND lower(trim(pl.description))=lower(trim(il.description))\nWHERE i.supplier_id=30 ORDER BY i.invoice_number, pct DESC"
+ ]
+}

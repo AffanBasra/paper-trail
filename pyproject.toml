@@ -8,11 +8,24 @@ authors = [
 ]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "anthropic>=2.16.0",
+    "claude-agent-sdk>=0.2.189",
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "openai>=3.62.2",
+    "pdfplumber>=0.11.11",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.9",
+    "pydantic>=2.14.4",
+    "pypdfium2>=5.15.2",
+    "rapidocr>=3.10.0",
+    "reportlab>=5.1.3",
+    "safe-warehouse-mcp",
 ]
 
 [project.scripts]
 paper-trail = "paper_trail.cli:main"
+paper-trail-mcp = "paper_trail.mcp_server:main"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -20,6 +33,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "matplotlib>=3.11.2",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
@@ -34,3 +48,6 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+safe-warehouse-mcp = { git = "https://github.com/AffanBasra/safe-warehouse-mcp", rev = "3eddb53" }

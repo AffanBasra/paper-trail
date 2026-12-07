@@ -1,0 +1,53 @@
+{
+ "answer": {
+  "answer": "Yes, one invoice. Askari Tissues invoice AS-5288 bills Cooking Oil 5L Tin at 51 units, but GRN-2026-0022 shows only 42 received. That is 9 units over-billed. This invoice is still in review, so a person hasn't checked it yet. I compared the invoice and received quantities line by line for each of their other invoices. None of those bill more than was received.",
+  "numbers": [
+   {
+    "text": "one invoice",
+    "value": 1.0,
+    "kind": "count",
+    "field_ids": [
+     1982
+    ]
+   },
+   {
+    "text": "51",
+    "value": 51.0,
+    "kind": "value",
+    "field_ids": [
+     2001
+    ]
+   },
+   {
+    "text": "42",
+    "value": 42.0,
+    "kind": "value",
+    "field_ids": [
+     989
+    ]
+   },
+   {
+    "text": "9",
+    "value": 9.0,
+    "kind": "other",
+    "field_ids": [
+     2001,
+     989
+    ]
+   }
+  ],
+  "question_back": null
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0685821,
+ "latency_ms": 20672,
+ "queries": [
+  "select supplier_id,name from core.suppliers where name ilike '%askari%'",
+  "select invoice_id, invoice_number, po_id, po_number_text, supplier_id, supplier_name_text, review_status from core.invoices where supplier_name_text ilike '%askari%' or supplier_id in (select supplier_id from core.suppliers where name ilike '%askari%') order by 1",
+  "with il as (select i.invoice_id,i.invoice_number,i.po_id,i.review_status,l.invoice_line_id,l.product_id,l.description,l.qty from core.invoices i join core.invoice_lines l using(invoice_id) where i.supplier_id=29),\ng as (select gr.po_id, gl.product_id, sum(gl.qty_received) rec, count(*) n from core.grns gr join core.grn_lines gl using(grn_id) group by 1,2)\nselect il.invoice_number, il.review_status, il.description, il.qty, g.rec, il.qty-g.rec diff, il.invoice_line_id, il.invoice_id, il.po_id, g.n from il left join g on g.po_id=il.po_id and g.product_id=il.product_id order by 1",
+  "select gr.grn_id,gr.grn_number,gr.po_id,gr.po_number_text,gr.supplier_id,gr.supplier_name_text,gr.review_status,gl.grn_line_id,gl.product_id,gl.description,gl.qty_received from core.grns gr left join core.grn_lines gl using(grn_id) where gr.supplier_id=29 or gr.supplier_name_text ilike '%askari%' or gr.po_id in (8,22,25,31,58) order by gr.grn_id,gl.line_no",
+  "select l.invoice_line_id,l.product_id,l.description from core.invoice_lines l where invoice_id in (8,22,25,31,58) order by 1",
+  "select i.invoice_number,i.review_status,l.description,l.qty inv_qty,gl.qty_received,l.qty-gl.qty_received diff,l.invoice_line_id,gl.grn_line_id,gr.grn_number from core.invoices i join core.invoice_lines l using(invoice_id) join core.grns gr on gr.po_id=i.po_id join core.grn_lines gl on gl.grn_id=gr.grn_id and gl.description=l.description where i.supplier_id=29 and l.qty>gl.qty_received",
+  "select field_id,target_table,target_row_id,target_column,extracted_value from trail.field_provenance where (target_table='core.invoice_lines' and target_row_id=46 and target_column='qty') or (target_table='core.grn_lines' and target_row_id=46 and target_column='qty_received') or (target_table='core.invoices' and target_row_id=22 and target_column='invoice_number')"
+ ]
+}

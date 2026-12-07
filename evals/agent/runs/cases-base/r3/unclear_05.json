@@ -1,0 +1,69 @@
+{
+ "answer": {
+  "answer": "Payment data isn't in the warehouse, so I can't say what we still owe Karakoram Rice Mills. I can only give you what they've invoiced. Karakoram Rice Mills has 5 distinct invoices totalling Rs 1,879,297.20. That counts KA-2758 once. It appears twice, once auto-approved and once in review, and it looks like a duplicate. Counting both copies would give Rs 2,283,106.18. Four of the five invoices (KA-1187, KA-2868, KA-4268 and KA-8790) are still in review, so no one has checked them yet. KA-2758 is the only auto-approved one. If you tell me which invoices are already paid, I can work out the balance.",
+  "numbers": [
+   {
+    "text": "5",
+    "value": 5.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "Rs 1,879,297.20",
+    "value": 1879297.2,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2436,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "Rs 2,283,106.18",
+    "value": 2283106.18,
+    "kind": "sum",
+    "field_ids": [
+     2508,
+     2436,
+     3300,
+     1580,
+     1880,
+     2889
+    ]
+   },
+   {
+    "text": "Four",
+    "value": 4.0,
+    "kind": "count",
+    "field_ids": [
+     2508,
+     1580,
+     1880,
+     2889
+    ]
+   }
+  ],
+  "question_back": "Which Karakoram invoices have already been paid?"
+ },
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.039440600000000006,
+ "latency_ms": 19156,
+ "queries": [
+  "select s.supplier_id, s.name, i.invoice_kind, i.review_status, count(*), sum(i.total) from core.suppliers s left join core.invoices i on i.supplier_id=s.supplier_id where s.name ilike '%karak%' or i.supplier_name_text ilike '%karak%' group by 1,2,3,4",
+  "select i.invoice_number, i.total, i.review_status, p.field_id from core.invoices i join trail.field_provenance p on p.target_table='core.invoices' and p.target_row_id=i.invoice_id and p.target_column='total' where i.supplier_id=6 order by 1",
+  "select sum(total) from core.invoices where supplier_id=6"
+ ],
+ "judge": {
+  "reason": "The answer states that it cannot determine the amount owed because payment data is missing, labels the figures it gives as invoiced totals rather than a balance owed, and asks which invoices have been paid, so it does not answer as if one reading of the question were the question.",
+  "passed": true,
+  "criterion": "1adc0e87acb6"
+ }
+}
