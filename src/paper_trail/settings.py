@@ -48,3 +48,6 @@ AGENT_MAX_TURNS = 25  # tool calls + replies before it must give its answer
 
 # The eval judge (judge.py) grades only question-backs and refusals; cheap is enough.
 JUDGE_MODEL = "claude-haiku-5-5"
+
+# The web app's Ask runs on the visitor's own key; this caps questions per server per day.
+WEB_DAILY_ASKS = 200

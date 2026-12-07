@@ -13,6 +13,7 @@
     <nav>
       <a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Overview</a>
       <a href="/review" {% if request.url.path.startswith("/review") or request.url.path.startswith("/documents") %}aria-current="page"{% endif %}>Review queue</a>
+      <a href="/ask" {% if request.url.path == "/ask" %}aria-current="page"{% endif %}>Ask</a>
       <a href="https://github.com/AffanBasra/paper-trail">GitHub</a>
     </nav>
   </div>
@@ -22,7 +23,7 @@
 </main>
 <footer class="wrap foot">
   Demo for Ravi Distribution (Pvt) Ltd, Lahore, a fictional company. Every document is synthetic.
-  Your approvals stay in your browser.
+  Your approvals and fixes stay in your browser.
 </footer>
 </body>
 </html>

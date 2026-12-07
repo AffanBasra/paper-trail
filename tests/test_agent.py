@@ -144,3 +144,11 @@ def test_a_made_up_number_is_not_excused_by_a_digit_inside_the_question(conn):
     made_up = say("3 tax lines.", number("3", 3, "count", []))
     problems = check_answer(conn, made_up, "finance", "How much tax was on invoice SI-8873?")
     assert problems == ["3: no field ids"]
+
+
+def test_a_visitor_key_goes_to_the_agent_and_nothing_else_does(monkeypatch):
+    from paper_trail.agent import agent_options
+
+    monkeypatch.setenv("WAREHOUSE_FINANCE_URL", "postgresql://pt_finance:x@localhost/db")
+    assert agent_options("finance", "m", ".", "sk-ant-k").env == {"ANTHROPIC_API_KEY": "sk-ant-k"}
+    assert agent_options("finance", "m", ".").env == {}

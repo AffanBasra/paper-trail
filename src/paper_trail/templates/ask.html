@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Ask{% endblock %}
+{% block main %}
+<div class="narrow">
+  <h1>Ask about the invoices</h1>
+  <p class="lede">An analyst agent answers from the warehouse as the finance team. Every number
+    in its answer opens the PDF box it came from, and it says when the data behind it is unsure.</p>
+
+  {% if error %}<p class="callout bad" role="alert">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/ask" id="ask" class="card">
+    <label for="question">Question</label>
+    <textarea id="question" name="question" rows="3" maxlength="500" required>{{ question or "" }}</textarea>
+    <div class="examples">
+      {% for e in examples %}<button type="button" class="chip pick">{{ e }}</button>{% endfor %}
+    </div>
+
+    <label for="api_key">Your Anthropic API key</label>
+    <input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
+           placeholder="sk-ant-..." required>
+    <p class="hint">Used for this one question and never stored on the server. It stays in this
+      browser tab until you close it. A question costs about $0.03 to $0.10 on your key.</p>
+
+    <button class="button" id="go">Ask</button>
+    <span class="hint" id="wait" hidden>Working: the agent queries the warehouse, then every
+      number is checked against its PDF. Usually under a minute.</span>
+  </form>
+</div>
+<script>
+const key = document.getElementById("api_key"), q = document.getElementById("question");
+key.value = sessionStorage.getItem("pt_key") || "";
+document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => { q.value = b.textContent; q.focus(); }));
+document.getElementById("ask").addEventListener("submit", () => {
+  sessionStorage.setItem("pt_key", key.value);
+  document.getElementById("go").disabled = true;
+  document.getElementById("wait").hidden = false;
+});
+</script>
+{% endblock %}

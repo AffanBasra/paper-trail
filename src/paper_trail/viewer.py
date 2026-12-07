@@ -53,7 +53,8 @@ def marked_answer(answer: Answer) -> str:
 
 
 def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
-          problems: list[str], doubts: list[Doubt] = ()) -> str:  # fmt: skip
+          problems: list[str], doubts: list[Doubt] = (), back: str = "") -> str:  # fmt: skip
+    """back: a trusted HTML link put above the question (the web app's way back)."""
     fields = cited_fields(conn, answer, role)
     pages = {}
     for f in fields.values():
@@ -90,6 +91,7 @@ def build(conn: psycopg.Connection, question: str, answer: Answer, role: str,
         else "<p class='ok'>Every number checks out against the paper trail.</p>"
     )
     values = {
+        "back": back,
         "question": html.escape(question),
         "doubt": f'<p class="doubt">{html.escape(unsure)}</p>' if unsure else "",
         "role": html.escape(role),
@@ -130,7 +132,7 @@ main { max-width:1100px; margin:0 auto; padding:24px 16px; }
 .page img { width:100%; display:block; border:1px solid var(--line); }
 .box { position:absolute; outline:3px solid var(--accent); background:var(--mark); }
 </style></head><body><main>
-<p class="q">{{question}}</p><span class="role">answered as role: {{role}}</span>
+{{back}}<p class="q">{{question}}</p><span class="role">answered as role: {{role}}</span>
 {{doubt}}
 <div class="answer">{{answer}}</div>
 {{checks}}

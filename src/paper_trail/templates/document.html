@@ -44,14 +44,24 @@
       <thead><tr><th>Field</th><th>Value</th><th>Confidence</th></tr></thead>
       <tbody>
       {% for f in fields %}
-        <tr data-field="{{ f.field_id }}" tabindex="0">
+        <tr data-field="{{ f.field_id }}" id="field-{{ f.field_id }}" tabindex="0"
+            data-value="{{ f.extracted_value if f.extracted_value is not none else '' }}" data-label="{{ f.line ~ ' ' if f.line }}{{ f.label }}">
           <td>{% if f.line %}<span class="muted">{{ f.line }}</span><br>{% endif %}{{ f.label }}</td>
-          <td class="num">{{ f.extracted_value if f.extracted_value is not none else "-" }}</td>
+          <td class="num">{{ f.extracted_value if f.extracted_value is not none else "-" }}{% if f.read is defined %}<br><span class="chip ok">fixed by you</span> <span class="muted">read: {{ f.read if f.read is not none else "-" }}</span>{% endif %}</td>
           <td class="num">{% if f.confidence is not none %}{{ "%.0f"|format(f.confidence * 100) }}%{% if f.low %} <span class="chip warn">low</span>{% endif %}{% else %}-{% endif %}</td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
+
+    <form method="post" action="/documents/{{ doc.document_id }}/fix" class="fix" id="fix" hidden>
+      <label for="fix-value">Fix <strong id="fix-label"></strong></label>
+      <input type="hidden" name="field_id" id="fix-id">
+      <div class="row"><input id="fix-value" name="value" maxlength="200" autocomplete="off">
+        <button class="button">Save</button></div>
+      <span class="hint">Only you will see this. Clear the box to undo a fix.</span>
+    </form>
+    <p class="hint" id="fix-help">Pick a value in the table or on the page to fix it.</p>
   </aside>
 </div>
 <script>
@@ -59,6 +69,12 @@
 function pick(id, scroll) {
   document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
   document.querySelectorAll(`[data-field="${id}"]`).forEach(e => e.classList.add("on"));
+  const row = document.querySelector(`tr[data-field="${id}"]`);
+  document.getElementById("fix").hidden = false;
+  document.getElementById("fix-help").hidden = true;
+  document.getElementById("fix-id").value = id;
+  document.getElementById("fix-value").value = row.dataset.value;
+  document.getElementById("fix-label").textContent = row.dataset.label;
   if (scroll) document.getElementById("box-" + id)?.scrollIntoView({block: "center", behavior: "smooth"});
 }
 document.querySelectorAll("tr[data-field]").forEach(row => {

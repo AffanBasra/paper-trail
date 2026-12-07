@@ -59,3 +59,61 @@ def test_approval_is_kept_for_the_visitor_only(client, loaded):
     assert "Approved by you" not in TestClient(web.app).get("/review").text  # another visitor
     client.post(f"/documents/{doc_id}/undo")
     assert "Approved by you" not in client.get("/review").text
+
+
+def test_a_fix_is_shown_to_the_visitor_only(client, loaded):
+    doc_id, _ = in_review(loaded)
+    field_id, read = loaded.execute(
+        "SELECT field_id, extracted_value FROM trail.field_provenance"
+        " WHERE document_id = %s AND target_column = 'total'",
+        [doc_id],
+    ).fetchone()
+    client.post(f"/documents/{doc_id}/fix", data={"field_id": field_id, "value": "12345.00"})
+    page = client.get(f"/documents/{doc_id}").text
+    assert "12345.00" in page and "fixed by you" in page and f"read: {read}" in page
+    assert "fixed by you" not in TestClient(web.app).get(f"/documents/{doc_id}").text
+    client.post(f"/documents/{doc_id}/fix", data={"field_id": field_id, "value": ""})
+    assert "fixed by you" not in client.get(f"/documents/{doc_id}").text
+
+
+def fake_run(loaded, seen):
+    """An agent stand-in answering with one real, cited invoice total."""
+    from paper_trail.agent import AgentRun, Answer, Number
+
+    number, total, field_id = loaded.execute(
+        "SELECT i.invoice_number, i.total, p.field_id FROM core.invoices i"
+        " JOIN trail.field_provenance p ON p.target_table = 'core.invoices'"
+        " AND p.target_row_id = i.invoice_id AND p.target_column = 'total' LIMIT 1"
+    ).fetchone()
+
+    def ask(question, role, model=None, api_key=None):
+        seen.update(question=question, role=role, api_key=api_key)
+        n = Number(text=f"{total}", value=float(total), kind="value", field_ids=[field_id])
+        answer = Answer(answer=f"{number} totals {total}.", numbers=[n], question_back=None)
+        return AgentRun(answer, "m", 0.0, 0, 0, 0, [])
+
+    return ask
+
+
+def test_ask_uses_the_visitors_key_and_shows_the_trail(client, loaded, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(web.agent, "ask", fake_run(loaded, seen))
+    page = client.post("/ask", data={"question": "Total?", "api_key": "sk-ant-test"}).text
+    assert seen == {"question": "Total?", "role": "finance", "api_key": "sk-ant-test"}
+    assert "Ask another question" in page and "checks out against the paper trail" in page
+    assert "sk-ant-test" not in page
+
+
+def test_ask_failure_never_shows_the_key(client, monkeypatch):
+    def broken(question, role, model=None, api_key=None):
+        raise RuntimeError(f"invalid x-api-key {api_key}")
+
+    monkeypatch.setattr(web.agent, "ask", broken)
+    reply = client.post("/ask", data={"question": "Total?", "api_key": "sk-ant-secret"})
+    assert reply.status_code == 400 and "sk-ant-secret" not in reply.text and "***" in reply.text
+
+
+def test_ask_stops_at_the_daily_cap(client, monkeypatch):
+    monkeypatch.setattr(web.settings, "WEB_DAILY_ASKS", 0)
+    reply = client.post("/ask", data={"question": "Total?", "api_key": "k"})
+    assert reply.status_code == 400 and "for today" in reply.text

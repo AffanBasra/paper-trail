@@ -63,7 +63,8 @@ main { padding: 32px 20px 48px; }
 .button:hover { background: var(--brand-dark); color: #fff; }
 .button.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line-strong); }
 .button:focus-visible, tr:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
-.hint { color: var(--muted); font-size: 13px; margin-left: 8px; }
+.hint { color: var(--muted); font-size: 13px; }
+span.hint { margin-left: 8px; }
 .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin: 2px 4px 2px 0;
         background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
 .chip.warn { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
@@ -110,3 +111,22 @@ main { padding: 32px 20px 48px; }
   .panel { position: static; max-height: none; }
   .hero h1 { font-size: 28px; }
 }
+
+/* forms: ask, fix a value */
+.narrow { max-width: 760px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+label:first-child { margin-top: 0; }
+textarea, input:not([type="hidden"]) { width: 100%; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 11px; }
+textarea:focus, input:focus { outline: 3px solid var(--brand-soft); border-color: var(--brand); }
+.examples { margin: 8px 0 4px; }
+.examples .chip { cursor: pointer; font: inherit; font-size: 13px; }
+.examples .chip:hover { border-color: var(--brand); color: var(--brand-dark); }
+.card .button { margin-top: 14px; }
+.button:disabled { opacity: .6; cursor: progress; }
+.callout.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.fix { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.fix .row { display: flex; gap: 8px; }
+.fix .row .button { white-space: nowrap; }

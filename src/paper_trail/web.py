@@ -2,29 +2,39 @@
 
 Run with `uv run uvicorn paper_trail.web:app`. It reads the warehouse as the read-only
 finance role (WAREHOUSE_FINANCE_URL) and never writes to it. The site is a public demo, so
-a visitor's approvals live in their own browser (a cookie) and nobody else sees them.
+a visitor's approvals and fixes live in their own browser (a cookie) and nobody else sees
+them. Ask runs the analyst agent on the visitor's own Anthropic API key, which is used for
+that one request and never stored or logged.
 """
 
 import io
 import json
 import os
+import time
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
 import psycopg
 import pypdfium2 as pdfium
-from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import RedirectResponse, Response
+from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from paper_trail import settings
-from paper_trail.doubt import REASON_WORDS
+from paper_trail import agent, settings, viewer
+from paper_trail.citations import check_answer, check_boxes
+from paper_trail.doubt import REASON_WORDS, doubts
 
 HERE = Path(__file__).parent
-EDITS = "pt_edits"  # cookie: what this visitor changed, e.g. {"approved": [12, 40]}
+EDITS = "pt_edits"  # cookie: what this visitor changed: {"approved": [12], "fixed": {"7": "90"}}
 PAGE_SCALE = 1.5
+ROLE = "finance"  # the web app reads as finance; doubt ranges need its view of core tables
+EXAMPLES = [
+    "Which invoices charged sales tax without an STRN?",
+    "How much have we been invoiced in total by Karakoram Rice Mills?",
+    "Which invoices billed for more than we received?",
+]
 
 app = FastAPI(title="paper-trail")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
@@ -71,9 +81,18 @@ Conn = Annotated[psycopg.Connection, Depends(connect)]
 
 def edits(request: Request) -> dict:
     try:
-        return {"approved": [int(i) for i in json.loads(request.cookies[EDITS])["approved"]]}
-    except (KeyError, ValueError, TypeError):
-        return {"approved": []}
+        saved = json.loads(request.cookies[EDITS])
+        return {"approved": [int(i) for i in saved.get("approved", [])],
+                "fixed": {int(k): str(v) for k, v in saved.get("fixed", {}).items()}}  # fmt: skip
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return {"approved": [], "fixed": {}}
+
+
+def saved(to: str, changed: dict) -> RedirectResponse:
+    out = RedirectResponse(to, status_code=303)
+    out.set_cookie(EDITS, json.dumps(changed), samesite="lax", httponly=True,
+                   max_age=30 * 24 * 3600)  # fmt: skip
+    return out
 
 
 def rows(conn: psycopg.Connection, sql: str, params=()) -> list[dict]:
@@ -113,7 +132,8 @@ def review(request: Request, conn: Conn):
 
 @app.get("/documents/{document_id}")
 def document(document_id: int, request: Request, conn: Conn):
-    found = documents(conn, edits(request)["approved"], " WHERE document_id = %s", [document_id])
+    mine = edits(request)
+    found = documents(conn, mine["approved"], " WHERE document_id = %s", [document_id])
     if not found:
         raise HTTPException(404, "No such document")
     fields = rows(conn, FIELDS, [document_id])
@@ -122,6 +142,8 @@ def document(document_id: int, request: Request, conn: Conn):
             f[k] = None if f[k] is None else float(f[k])
         f["low"] = f["confidence"] is not None and f["confidence"] < settings.REVIEW_CONFIDENCE
         f["label"] = f["target_column"].replace("_", " ")
+        if f["field_id"] in mine["fixed"]:  # this visitor corrected it
+            f["read"], f["extracted_value"] = f["extracted_value"], mine["fixed"][f["field_id"]]
     pages = [{"n": n, **page_size(found[0]["file_path"], n)}
              for n in range(1, (found[0]["page_count"] or 1) + 1)]  # fmt: skip
     return templates.TemplateResponse(
@@ -129,9 +151,22 @@ def document(document_id: int, request: Request, conn: Conn):
     )
 
 
+@app.post("/documents/{document_id}/fix")
+def fix(document_id: int, request: Request, field_id: Annotated[int, Form()],
+        value: Annotated[str, Form()] = ""):  # fmt: skip
+    """Correct one value, for this visitor only. An empty value takes the fix back."""
+    mine = edits(request)
+    if value.strip():
+        mine["fixed"][field_id] = value.strip()[:200]
+    else:
+        mine["fixed"].pop(field_id, None)
+    return saved(f"/documents/{document_id}#field-{field_id}", mine)
+
+
 @app.post("/documents/{document_id}/{action}")
 def change(document_id: int, action: str, request: Request):
-    approved = set(edits(request)["approved"])
+    mine = edits(request)
+    approved = set(mine["approved"])
     if action == "approve":
         approved.add(document_id)
     elif action == "undo":
@@ -139,10 +174,48 @@ def change(document_id: int, action: str, request: Request):
     else:
         raise HTTPException(404)
     to = "/review" if action == "approve" else f"/documents/{document_id}"
-    out = RedirectResponse(to, status_code=303)
-    out.set_cookie(EDITS, json.dumps({"approved": sorted(approved)}), samesite="lax",
-                   httponly=True, max_age=30 * 24 * 3600)  # fmt: skip
-    return out
+    return saved(to, {**mine, "approved": sorted(approved)})
+
+
+asked = {"day": "", "count": 0}  # questions asked today, on this server
+
+
+@app.get("/ask")
+def ask_form(request: Request):
+    return templates.TemplateResponse(request, "ask.html", {"examples": EXAMPLES})
+
+
+@app.post("/ask")
+def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
+        api_key: Annotated[str, Form()]):  # fmt: skip
+    """Run the analyst agent as the finance role, on the visitor's key, and show the trail."""
+
+    def again(error: str):
+        return templates.TemplateResponse(
+            request,
+            "ask.html",
+            {"examples": EXAMPLES, "question": question, "error": error},
+            status_code=400,
+        )
+
+    question, api_key = question.strip()[:500], api_key.strip()
+    if not question or not api_key:
+        return again("Type a question and your Anthropic API key.")
+    today = time.strftime("%Y-%m-%d")
+    if asked["day"] != today:
+        asked.update(day=today, count=0)
+    if asked["count"] >= settings.WEB_DAILY_ASKS:
+        return again("This demo has answered its questions for today. Try again tomorrow.")
+    asked["count"] += 1
+    try:
+        run = agent.ask(question, ROLE, api_key=api_key)
+    except Exception as e:  # the key never reaches the page or the log
+        return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+    answer = run.answer
+    problems = check_answer(conn, answer, ROLE, question) + check_boxes(conn, answer, ROLE)
+    back = '<p><a href="/ask">&larr; Ask another question</a></p>'
+    page = viewer.build(conn, question, answer, ROLE, problems, doubts(conn, answer, ROLE), back)
+    return HTMLResponse(page)
 
 
 @app.get("/documents/{document_id}/pages/{n}.jpg")

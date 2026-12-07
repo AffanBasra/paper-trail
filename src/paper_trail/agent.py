@@ -87,7 +87,7 @@ def system_prompt(role: str) -> str:
     return SYSTEM.format(role=role, schemas=", ".join(schemas))
 
 
-def agent_options(role: str, model: str, workdir: str):
+def agent_options(role: str, model: str, workdir: str, api_key: str | None = None):
     from claude_agent_sdk import ClaudeAgentOptions
 
     return ClaudeAgentOptions(
@@ -101,6 +101,7 @@ def agent_options(role: str, model: str, workdir: str):
         cwd=workdir,
         max_turns=settings.AGENT_MAX_TURNS,
         output_format={"type": "json_schema", "schema": Answer.model_json_schema()},
+        env={"ANTHROPIC_API_KEY": api_key} if api_key else {},  # else the local Claude login
     )
 
 
@@ -115,14 +116,18 @@ class AgentRun:
     queries: list[str]  # the SQL the agent ran, in order
 
 
-async def ask_async(question: str, role: str, model: str | None = None) -> AgentRun:
+async def ask_async(
+    question: str, role: str, model: str | None = None, api_key: str | None = None
+) -> AgentRun:
     from claude_agent_sdk import AssistantMessage, ResultMessage, ToolUseBlock, query
 
     model = model or settings.AGENT_MODEL
     queries, result = [], None
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as empty:  # nothing local for it to read
-        async for message in query(prompt=question, options=agent_options(role, model, empty)):
+        async for message in query(
+            prompt=question, options=agent_options(role, model, empty, api_key)
+        ):
             if isinstance(message, AssistantMessage):
                 for block in message.content:
                     if isinstance(block, ToolUseBlock) and "query" in block.input:
@@ -148,5 +153,5 @@ async def ask_async(question: str, role: str, model: str | None = None) -> Agent
     )
 
 
-def ask(question: str, role: str, model: str | None = None) -> AgentRun:
-    return asyncio.run(ask_async(question, role, model))
+def ask(question: str, role: str, model: str | None = None, api_key: str | None = None) -> AgentRun:
+    return asyncio.run(ask_async(question, role, model, api_key))
