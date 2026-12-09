@@ -1,0 +1,15 @@
+{# The visitor's model key, shared by the upload and ask forms (static/key.js keeps it in the tab). #}
+<label for="provider">Your API key is for</label>
+<select id="provider" name="provider">
+  <option value="anthropic">Anthropic (Claude)</option>
+  <option value="openrouter">OpenRouter (any model, free ones too)</option>
+</select>
+<div id="model-row" hidden>
+  <label for="model">OpenRouter model</label>
+  <input id="model" name="model" autocomplete="off" spellcheck="false" placeholder="{{ default_model }}">
+  <p class="hint">Leave empty for {{ default_model }}, a free open-weight model. Free models
+    are slower and read less reliably than Claude; the checks still say what to look at.</p>
+</div>
+<label for="api_key">Your API key</label>
+<input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
+       placeholder="sk-ant-... or sk-or-..." required>

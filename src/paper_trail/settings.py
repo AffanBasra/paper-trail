@@ -55,3 +55,11 @@ WEB_DAILY_ASKS = 200
 WEB_DAILY_UPLOADS = 100
 WEB_MAX_UPLOAD_MB = 10
 WEB_MAX_UPLOAD_PAGES = 5
+
+# OpenRouter, for visitors who bring an OpenRouter key instead of an Anthropic one. Its
+# OpenAI-style API reads documents; its Anthropic-style API runs the agent. The default is a
+# free open-weight model that supports structured outputs and tools (OpenRouter models API,
+# checked 2026-12-09; free models come and go, so visitors can type another).
+OPENROUTER_OPENAI_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
+OPENROUTER_DEFAULT_MODEL = "google/gemma-4-31b-it:free"

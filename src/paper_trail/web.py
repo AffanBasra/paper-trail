@@ -28,7 +28,7 @@ from fastapi.templating import Jinja2Templates
 from paper_trail import agent, settings, viewer
 from paper_trail.citations import check_answer, check_boxes
 from paper_trail.doubt import REASON_WORDS, doubts
-from paper_trail.extract import ask_anthropic, extract_document
+from paper_trail.extract import ask_anthropic, ask_openai_compatible, extract_document
 from paper_trail.pipeline import review_reasons
 
 HERE = Path(__file__).parent
@@ -44,6 +44,10 @@ EXAMPLES = [
 app = FastAPI(title="paper-trail")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
+templates.env.globals["default_model"] = settings.OPENROUTER_DEFAULT_MODEL
+# Static files are linked as /static/style.css?v=<last change>, so a browser never keeps an
+# old copy after a deploy.
+templates.env.globals["v"] = int(max(f.stat().st_mtime for f in (HERE / "static").iterdir()))
 
 # Every document with its printed number, supplier, date and review status.
 DOCUMENTS = """
@@ -201,7 +205,8 @@ def ask_form(request: Request):
 
 @app.post("/ask")
 def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
-        api_key: Annotated[str, Form()]):  # fmt: skip
+        api_key: Annotated[str, Form()], provider: Annotated[str, Form()] = "anthropic",
+        model: Annotated[str, Form()] = ""):  # fmt: skip
     """Run the analyst agent as the finance role, on the visitor's key, and show the trail."""
 
     def again(error: str):
@@ -214,11 +219,16 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
 
     question, api_key = question.strip()[:500], api_key.strip()
     if not question or not api_key:
-        return again("Type a question and your Anthropic API key.")
+        return again("Type a question and your API key.")
     if over_cap("ask", settings.WEB_DAILY_ASKS):
         return again("This demo has answered its questions for today. Try again tomorrow.")
     try:
-        run = agent.ask(question, ROLE, api_key=api_key)
+        if provider == "openrouter":
+            model = model.strip() or settings.OPENROUTER_DEFAULT_MODEL
+            url = settings.OPENROUTER_ANTHROPIC_URL
+            run = agent.ask(question, ROLE, model=model, api_key=api_key, base_url=url)
+        else:
+            run = agent.ask(question, ROLE, api_key=api_key)
     except Exception as e:  # the key never reaches the page or the log
         return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
     answer = run.answer
@@ -237,7 +247,8 @@ HEADER = {  # doc type -> its printed number and date fields
 
 @app.post("/upload")
 def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
-           api_key: Annotated[str, Form()]):  # fmt: skip
+           api_key: Annotated[str, Form()], provider: Annotated[str, Form()] = "anthropic",
+           model: Annotated[str, Form()] = ""):  # fmt: skip
     """Read one PDF on the visitor's key, run the checks, show its trail, keep nothing."""
 
     def again(error: str):
@@ -245,7 +256,7 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
 
     data, api_key = file.file.read(settings.WEB_MAX_UPLOAD_MB * 2**20 + 1), api_key.strip()
     if doc_type not in HEADER or not api_key:
-        return again("Choose the document type and give your Anthropic API key.")
+        return again("Choose the document type and give your API key.")
     if not data.startswith(b"%PDF") or len(data) > settings.WEB_MAX_UPLOAD_MB * 2**20:
         return again(f"Upload one PDF of at most {settings.WEB_MAX_UPLOAD_MB} MB.")
     if over_cap("upload", settings.WEB_DAILY_UPLOADS):
@@ -262,7 +273,13 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
         if pages > settings.WEB_MAX_UPLOAD_PAGES:
             return again(f"Upload a PDF of at most {settings.WEB_MAX_UPLOAD_PAGES} pages.")
         try:
-            ex = extract_document(path, doc_type, ask=partial(ask_anthropic, api_key=api_key))
+            if provider == "openrouter":
+                url = settings.OPENROUTER_OPENAI_URL
+                read = partial(ask_openai_compatible, api_key=api_key, base_url=url)
+                model = model.strip() or settings.OPENROUTER_DEFAULT_MODEL
+            else:
+                read, model = partial(ask_anthropic, api_key=api_key), None
+            ex = extract_document(path, doc_type, ask=read, model=model)
         except Exception as e:  # the key never reaches the page or the log
             return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
         images = [viewer.page_image(path, n) for n in range(1, ex.page_count + 1)]

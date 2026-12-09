@@ -71,15 +71,20 @@ def ask_anthropic(
 
 
 def ask_openai_compatible(
-    model: str, page_text: str, schema: type[BaseModel], system: str = SYSTEM
+    model: str,
+    page_text: str,
+    schema: type[BaseModel],
+    system: str = SYSTEM,
+    api_key: str | None = None,
+    base_url: str | None = None,
 ) -> Reply:
-    """OpenAI, or any server with the same API (Ollama, vLLM, Gemini's compat endpoint).
-
-    Set OPENAI_BASE_URL to point at a non-OpenAI server.
+    """OpenAI, or any server with the same API (OpenRouter, Ollama, vLLM, Gemini's compat
+    endpoint). Without api_key and base_url: OPENAI_API_KEY and OPENAI_BASE_URL from the
+    environment.
     """
     import openai
 
-    response = openai.OpenAI().chat.completions.create(
+    response = openai.OpenAI(api_key=api_key, base_url=base_url).chat.completions.create(
         model=model,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": page_text}],
         response_format={

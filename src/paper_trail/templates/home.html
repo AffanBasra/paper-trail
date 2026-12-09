@@ -25,11 +25,10 @@
       <option value="grn">Goods received note</option>
     </select>
 
-    <label for="api_key">Your Anthropic API key</label>
-    <input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
-           placeholder="sk-ant-..." required>
+    {% include "_key.html" %}
     <p class="hint">Used for this one document and never stored. The PDF is read, checked and
-      shown to you, then deleted. About one cent a page on your key.</p>
+      shown to you, then deleted. About one cent a page on an Anthropic key, nothing on a
+      free OpenRouter model.</p>
 
     <button class="button" id="go">Read it</button>
     <span class="hint" id="wait" hidden>Reading every value and finding its box. Usually under a minute.</span>
@@ -44,13 +43,5 @@
   <div class="step"><span class="step-n">3</span><h2>Review</h2>
     <p>Anything that fails a check, or was read with low confidence, goes to a person with the reason.</p></div>
 </section>
-<script>
-const key = document.getElementById("api_key");
-key.value = sessionStorage.getItem("pt_key") || "";
-document.getElementById("upload").addEventListener("submit", () => {
-  sessionStorage.setItem("pt_key", key.value);
-  document.getElementById("go").disabled = true;
-  document.getElementById("wait").hidden = false;
-});
-</script>
+<script src="/static/key.js?v={{ v }}"></script>
 {% endblock %}

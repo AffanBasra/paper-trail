@@ -85,7 +85,7 @@ def test_openai_compatible_adapter_validates_json(monkeypatch):
             return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
 
     client = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))
-    monkeypatch.setattr(openai, "OpenAI", lambda: client)
+    monkeypatch.setattr(openai, "OpenAI", lambda api_key=None, base_url=None: client)
     reply = extract.ask_openai_compatible("llama3.1:8b", "page text", Invoice)
     assert seen["response_format"]["json_schema"]["name"] == "Invoice"
     assert isinstance(reply.parsed, Invoice) and reply.input_tokens == 5

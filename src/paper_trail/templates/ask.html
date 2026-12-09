@@ -15,25 +15,19 @@
       {% for e in examples %}<button type="button" class="chip pick">{{ e }}</button>{% endfor %}
     </div>
 
-    <label for="api_key">Your Anthropic API key</label>
-    <input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
-           placeholder="sk-ant-..." required>
+    {% include "_key.html" %}
     <p class="hint">Used for this one question and never stored on the server. It stays in this
-      browser tab until you close it. A question costs about $0.03 to $0.10 on your key.</p>
+      browser tab until you close it. A question costs about $0.03 to $0.10 on an Anthropic
+      key, and nothing on a free OpenRouter model.</p>
 
     <button class="button" id="go">Ask</button>
     <span class="hint" id="wait" hidden>Working: the agent queries the warehouse, then every
       number is checked against its PDF. Usually under a minute.</span>
   </form>
 </div>
+<script src="/static/key.js?v={{ v }}"></script>
 <script>
-const key = document.getElementById("api_key"), q = document.getElementById("question");
-key.value = sessionStorage.getItem("pt_key") || "";
+const q = document.getElementById("question");
 document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => { q.value = b.textContent; q.focus(); }));
-document.getElementById("ask").addEventListener("submit", () => {
-  sessionStorage.setItem("pt_key", key.value);
-  document.getElementById("go").disabled = true;
-  document.getElementById("wait").hidden = false;
-});
 </script>
 {% endblock %}
