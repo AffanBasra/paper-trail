@@ -248,3 +248,9 @@ def test_a_key_is_never_sent_to_a_provider_it_was_not_given_for(client, generate
     form = {"doc_type": "invoice", "api_key": "k", "provider": "someone-else"}
     read = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form)
     assert read.status_code == 400
+
+
+def test_a_question_cannot_be_a_slash_command(client, monkeypatch):
+    monkeypatch.setattr(web.agent, "ask", lambda *a, **k: pytest.fail("agent was called"))
+    asked = client.post("/ask", data={"question": "/mcp", "api_key": "sk-ant-k"})
+    assert asked.status_code == 400

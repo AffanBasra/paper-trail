@@ -16,6 +16,7 @@ import json
 import os
 import re
 import tempfile
+import threading
 import time
 from functools import lru_cache, partial
 from pathlib import Path
@@ -195,16 +196,18 @@ def change(document_id: int, action: str, request: Request):
 
 
 used = {"day": ""}  # asks and uploads today, on this server
+used_lock = threading.Lock()  # FastAPI runs these routes on several threads at once
 
 
 def over_cap(kind: str, limit: int) -> bool:
     """Count one more of this kind today; True if that goes over the day's limit."""
     today = time.strftime("%Y-%m-%d")
-    if used["day"] != today:
-        used.clear()
-        used["day"] = today
-    used[kind] = used.get(kind, 0) + 1
-    return used[kind] > limit
+    with used_lock:
+        if used["day"] != today:
+            used.clear()
+            used["day"] = today
+        used[kind] = used.get(kind, 0) + 1
+        return used[kind] > limit
 
 
 @app.get("/ask")
@@ -229,6 +232,8 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
     question, api_key = question.strip()[:500], api_key.strip()
     if not question or not api_key:
         return again("Type a question and your API key.")
+    if question.startswith("/"):  # the agent runs Claude Code, which treats "/..." as a command
+        return again("Ask a question in words; it cannot start with /.")
     if provider not in ("anthropic", "openrouter"):  # never send a key to the wrong company
         return again("Ask works with an Anthropic or OpenRouter key.")
     if over_cap("ask", settings.WEB_DAILY_ASKS):
@@ -300,7 +305,7 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
                 read = partial(ask_openai_compatible, api_key=api_key, base_url=url)
                 model = model.strip() or settings.GEMINI_DEFAULT_MODEL
             else:
-                read, model = partial(ask_anthropic, api_key=api_key), None
+                read, model = partial(ask_anthropic, api_key=api_key), settings.EXTRACT_MODEL
             ex = extract_document(path, doc_type, ask=read, model=model)
         except Exception as e:  # the key never reaches the page or the log
             return again(f"The model call failed: {failure(e, api_key)}")
@@ -344,7 +349,7 @@ def read_upload(ex, doc_type: str, images: list[dict]) -> dict:
             "low": f["confidence"] < settings.REVIEW_CONFIDENCE,
             "label": (line.group(2) if line else key).replace("_", " "),
             "line": line and (values.get(f"lines[{line.group(1)}].description")
-                              or f"Line {int(line.group(1)) + 1}"),
+                              or f"Line {line.group(1)}"),
         })  # fmt: skip
     pages = [{"n": n, **img} for n, img in enumerate(images, start=1)]
     return {"doc": doc, "fields": fields, "pages": pages}

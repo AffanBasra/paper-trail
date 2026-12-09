@@ -95,7 +95,9 @@ def ask_openai_compatible(
         extra_body=extra_body,
     )
     parsed = schema.model_validate_json(response.choices[0].message.content)
-    usage = response.usage
+    usage = response.usage  # some OpenAI-style servers leave it out
+    if usage is None:
+        return Reply(parsed, 0, 0)
     return Reply(parsed, usage.prompt_tokens, usage.completion_tokens)
 
 
