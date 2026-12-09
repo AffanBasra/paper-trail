@@ -179,3 +179,37 @@ input[type="file"] { padding: 8px; }
 .foot p { margin: 0 0 8px; max-width: 900px; }
 .foot .credit { margin-top: 14px; color: var(--ink); }
 @media (max-width: 860px) { .byline { display: none; } }
+
+/* phones: everything below only applies up to 640px wide, so the desktop layout is unchanged */
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  h1, .panel h1 { font-size: 28px; }
+  .hero h1 { font-size: 31px; }
+  .lede { font-size: 18px; }
+  main.wrap { padding-top: 22px; }
+  /* top bar: the logo on one line, all five links on the next, none cut off */
+  .top-row { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 2px; }
+  nav { width: 100%; flex-wrap: wrap; gap: 0; margin-left: -10px; }
+  nav a { padding: 6px 10px; font-size: 16px; white-space: nowrap; }
+  /* review queue: each row is a card (number and date, supplier and type, then why) */
+  .queue, .queue tbody { display: block; background: none; border: 0; }
+  .queue thead { display: none; }
+  .queue tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-bottom: 10px;
+              padding: 12px 14px; background: var(--surface); border: 1px solid var(--line);
+              border-radius: var(--radius); }
+  .queue td { padding: 0; border: 0; }
+  .queue td:nth-child(1) { grid-area: 1 / 1; font-weight: 600; }
+  .queue td:nth-child(4) { grid-area: 1 / 2; color: var(--muted); font-size: 15px; }
+  .queue td:nth-child(3) { grid-area: 2 / 1; }
+  .queue td:nth-child(2) { grid-area: 2 / 2; color: var(--muted); font-size: 15px; }
+  .queue td:nth-child(5) { grid-area: 3 / 1 / 4 / 3; margin-top: 6px; }
+  /* document page: a tighter value list, so all three columns fit */
+  .doc { gap: 16px; }
+  .panel { padding: 14px; }
+  .fields { font-size: 15px; }
+  .fields th { font-size: 11px; letter-spacing: 0; padding: 8px 6px; }
+  .fields td { padding: 8px 6px; }
+  .fields td .muted { font-size: 13px; }
+  .card { padding: 16px; }
+  .first-wait { padding: 24px 20px 18px; }
+}
