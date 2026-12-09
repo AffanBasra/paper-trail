@@ -99,7 +99,12 @@ span.hint { margin-left: 8px; }
 .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto;
          background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
 .panel h1 { font-size: 29px; margin-bottom: 2px; }
-.fields { border: 0; font-size: 17px; }
+.fields { border: 0; font-size: 17px; table-layout: fixed; width: 100%; }
+/* Fixed columns, so a long value (a supplier name) wraps instead of squeezing the labels. */
+.fields th:nth-child(1) { width: 40%; } .fields th:nth-child(2) { width: 32%; } .fields th:nth-child(3) { width: 28%; }
+.fields td { padding: 10px 10px; }
+.fields td.num { white-space: normal; overflow-wrap: anywhere; }
+.fields td .muted { font-size: 14px; }
 .fields tr { cursor: pointer; }
 .fields tr.on { background: var(--warn-soft); }
 
@@ -158,3 +163,13 @@ input[type="file"] { padding: 8px; }
   100% { transform: translate(72px, 4px) rotate(-6deg) scale(1.05); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .flight .plane, .flight .trail { animation-duration: 6s; } }
+.first-wait { border: none; border-radius: 14px; padding: 28px 32px 22px; max-width: 520px;
+              box-shadow: 0 24px 60px rgba(28, 25, 23, .25); }
+.first-wait::backdrop { background: rgba(28, 25, 23, .35); }
+.first-wait h2 { margin: 0 0 4px; }
+.first-wait .close { position: absolute; top: 10px; right: 14px; border: none; background: none;
+                     font-size: 28px; line-height: 1; color: var(--muted); cursor: pointer; }
+.first-wait .close:hover { color: var(--ink); }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
+.tip { margin: 0 0 12px; padding: 10px 14px; background: var(--brand-soft); border-radius: var(--radius);
+       color: var(--ink); font-size: 16px; }

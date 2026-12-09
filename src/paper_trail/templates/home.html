@@ -30,10 +30,10 @@
       <option value="grn">Goods received note</option>
     </select>
 
-    {% include "_key.html" %}
+    {% set upload = true %}{% include "_key.html" %}
     <p class="hint">Used for this one document and never stored. The PDF is read, checked and
       shown to you, then deleted. About one cent a page on an Anthropic key, nothing on a
-      free OpenRouter model.</p>
+      free OpenRouter or Gemini model.</p>
 
     <button class="button" id="go">Read it</button>
     <p class="wait" id="wait" role="status" hidden><svg class="flight" viewBox="0 0 80 44" aria-hidden="true">
@@ -46,6 +46,12 @@
       result opens here when it is ready.</span></p>
   </form>
 </div>
+<dialog id="first-wait" class="first-wait" aria-labelledby="first-wait-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="first-wait-title">Reading your PDF</h2>
+  <div class="slot"></div>
+  <p class="hint">Close this to keep using the page. The result opens when it is ready.</p>
+</dialog>
 
 <section class="steps">
   <div class="step"><span class="step-n">1</span><h2>Read</h2>

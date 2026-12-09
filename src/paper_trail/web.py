@@ -8,6 +8,8 @@ Anthropic API key, which is used for that one request and never stored or logged
 uploaded PDF is read, checked and shown, then deleted: it never reaches the database.
 """
 
+import base64
+import csv
 import io
 import json
 import os
@@ -24,6 +26,7 @@ from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from PIL import ImageDraw
 
 from paper_trail import agent, settings, viewer
 from paper_trail.citations import check_answer, check_boxes
@@ -44,7 +47,8 @@ EXAMPLES = [
 app = FastAPI(title="paper-trail")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
-templates.env.globals["default_model"] = settings.OPENROUTER_DEFAULT_MODEL
+templates.env.globals["openrouter_model"] = settings.OPENROUTER_DEFAULT_MODEL
+templates.env.globals["gemini_model"] = settings.GEMINI_DEFAULT_MODEL
 # Static files are linked as /static/style.css?v=<last change>, so a browser never keeps an
 # old copy after a deploy.
 templates.env.globals["v"] = int(max(f.stat().st_mtime for f in (HERE / "static").iterdir()))
@@ -282,13 +286,20 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
                 options = {"models": [model, *fallbacks], "provider": {"require_parameters": True}}
                 read = partial(ask_openai_compatible, api_key=api_key, base_url=url,
                                extra_body=options)  # fmt: skip
+            elif provider == "gemini":
+                url = settings.GEMINI_OPENAI_URL
+                read = partial(ask_openai_compatible, api_key=api_key, base_url=url)
+                model = model.strip() or settings.GEMINI_DEFAULT_MODEL
             else:
                 read, model = partial(ask_anthropic, api_key=api_key), None
             ex = extract_document(path, doc_type, ask=read, model=model)
         except Exception as e:  # the key never reaches the page or the log
             return again(f"The model call failed: {failure(e, api_key)}")
         images = [viewer.page_image(path, n) for n in range(1, ex.page_count + 1)]
-    return templates.TemplateResponse(request, "document.html", read_upload(ex, doc_type, images))
+        result = read_upload(ex, doc_type, images)
+        result["downloads"] = {"csv": results_csv(result["fields"]),
+                               "pdf": boxed_pdf(path, result["fields"])}  # fmt: skip
+    return templates.TemplateResponse(request, "document.html", result)
 
 
 def failure(e: Exception, api_key: str) -> str:
@@ -328,6 +339,39 @@ def read_upload(ex, doc_type: str, images: list[dict]) -> dict:
         })  # fmt: skip
     pages = [{"n": n, **img} for n, img in enumerate(images, start=1)]
     return {"doc": doc, "fields": fields, "pages": pages}
+
+
+def results_csv(fields: list[dict]) -> str:
+    """What was read, one row per value, as a data: link the visitor can download."""
+    out = io.StringIO()
+    rows = csv.writer(out)
+    rows.writerow(["field", "line", "value", "confidence", "needs_check",
+                   "page", "x0", "y0", "x1", "y1"])  # fmt: skip
+    for f in fields:
+        box = [f["x0"], f["y0"], f["x1"], f["y1"]]
+        rows.writerow([f["label"], f["line"] or "", f["extracted_value"], f["confidence"],
+                       "yes" if f["low"] else "", f["page"], *box])  # fmt: skip
+    return "data:text/csv;base64," + base64.b64encode(out.getvalue().encode("utf-8-sig")).decode()
+
+
+def boxed_pdf(path: Path, fields: list[dict]) -> str:
+    """The uploaded PDF with every value's box drawn on it, as a data: link to download.
+    Boxes are in PDF points from the top left; the pages are drawn as images."""
+    pdf = pdfium.PdfDocument(str(path))
+    pages = []
+    for n, page in enumerate(pdf, start=1):
+        image = page.render(scale=viewer.SCALE).to_pil().convert("RGB")
+        draw = ImageDraw.Draw(image)
+        for f in fields:
+            if f["page"] == n and f["x0"] is not None:
+                box = [float(v) * viewer.SCALE for v in (f["x0"], f["y0"], f["x1"], f["y1"])]
+                draw.rectangle(box, outline="#dc2626" if f["low"] else "#ea580c", width=3)
+        pages.append(image)
+    pdf.close()  # else the temporary folder cannot be deleted on Windows
+    buffer = io.BytesIO()
+    pages[0].save(buffer, "PDF", save_all=True, append_images=pages[1:],
+                  resolution=72 * viewer.SCALE)  # fmt: skip
+    return "data:application/pdf;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
 @app.get("/documents/{document_id}/pages/{n}.jpg")

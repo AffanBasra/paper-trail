@@ -4,7 +4,12 @@ const fields = ["provider", "api_key", "model"].map(id => document.getElementByI
 const [provider, , model] = fields;
 fields.forEach(f => { f.value = sessionStorage.getItem("pt_" + f.id) || f.value; });
 if (!provider.value) provider.value = "anthropic";
-const showModel = () => { document.getElementById("model-row").hidden = provider.value !== "openrouter"; };
+// The model field shows for providers with a default model, with that model as its hint.
+const showModel = () => {
+  const fallback = provider.selectedOptions[0].dataset.model;
+  document.getElementById("model-row").hidden = !fallback;
+  model.placeholder = fallback || "";
+};
 provider.addEventListener("change", showModel);
 showModel();
 
@@ -16,6 +21,14 @@ form.addEventListener("submit", async event => {
   fields.forEach(f => sessionStorage.setItem("pt_" + f.id, f.value));
   go.disabled = true;
   wait.hidden = false;
+  // A visitor's first upload shows the wait in a popup; closing it puts it back in the form.
+  const popup = document.getElementById("first-wait");
+  if (popup && !localStorage.getItem("pt_waited")) {
+    localStorage.setItem("pt_waited", "1");
+    popup.querySelector(".slot").append(wait);
+    popup.addEventListener("close", () => go.after(wait), { once: true });
+    popup.showModal();
+  }
   const clock = wait.querySelector(".clock"), start = Date.now();
   const tick = setInterval(() => { clock.textContent = Math.round((Date.now() - start) / 1000) + " s"; }, 1000);
   try {

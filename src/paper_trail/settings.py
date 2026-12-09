@@ -67,3 +67,8 @@ OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
 OPENROUTER_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 # Tried next when the chosen model's provider fails (free pools are often busy).
 OPENROUTER_FALLBACK_MODELS = ["particle-ai/particle-1:free"]
+
+# Google AI Studio (Gemini) keys, for reading documents only, through Gemini's OpenAI-style API.
+# The model is the visitor's to change; free-tier models and limits differ per project.
+GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash"
