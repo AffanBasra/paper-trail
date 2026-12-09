@@ -152,3 +152,12 @@ def test_a_visitor_key_goes_to_the_agent_and_nothing_else_does(monkeypatch):
     monkeypatch.setenv("WAREHOUSE_FINANCE_URL", "postgresql://pt_finance:x@localhost/db")
     assert agent_options("finance", "m", ".", "sk-ant-k").env == {"ANTHROPIC_API_KEY": "sk-ant-k"}
     assert agent_options("finance", "m", ".").env == {}
+
+
+def test_an_openrouter_key_sends_every_model_call_to_openrouter():
+    from paper_trail.agent import model_env
+
+    env = model_env("google/gemma:free", "sk-or-k", "https://openrouter.ai/api")
+    assert env["ANTHROPIC_BASE_URL"] == "https://openrouter.ai/api"
+    assert env["ANTHROPIC_AUTH_TOKEN"] == "sk-or-k" and env["ANTHROPIC_API_KEY"] == ""
+    assert env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] == "google/gemma:free"

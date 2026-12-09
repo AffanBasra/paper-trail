@@ -1,12 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ doc.number or "Document" }}{% endblock %}
 {% block main %}
-<a class="back" href="/review">← Review queue</a>
+{% if doc.uploaded %}<a class="back" href="/">← Read another document</a>{% else %}<a class="back" href="/review">← Sample documents</a>{% endif %}
 <div class="doc">
   <div class="pages">
+    <p class="tip">Click any outlined value on the page, or any row in the list, to see where
+      it was read from: both light up together.</p>
     {% for p in pages %}
     <div class="page" style="aspect-ratio: {{ p.w }} / {{ p.h }}">
-      <img src="/documents/{{ doc.document_id }}/pages/{{ p.n }}.jpg" alt="Page {{ p.n }} of {{ doc.number }}" loading="lazy">
+      <img src="{{ p.src }}" alt="Page {{ p.n }} of {{ doc.number }}" loading="lazy">
       {% for f in fields if f.page == p.n and f.x0 is not none %}
       <span class="box {{ 'low' if f.low }}" id="box-{{ f.field_id }}" data-field="{{ f.field_id }}"
             style="left:{{ f.x0 / p.w * 100 }}%; top:{{ f.y0 / p.h * 100 }}%;
@@ -20,17 +22,24 @@
     <p class="eyebrow">{{ {"invoice": "Invoice", "po": "Purchase order", "grn": "Goods received note"}[doc.doc_type] }}{{ " · scanned" if doc.is_scanned }}</p>
     <h1>{{ doc.number or "No number read" }}</h1>
     <p class="muted">{{ doc.supplier or "Supplier not read" }} · {{ doc.date or "no date" }}</p>
-    {% set label = {"auto_approved": "Passed every check", "in_review": "Waiting for review", "approved": "Approved"} %}
+    {% set label = {"auto_approved": "Passed every check", "in_review": "Needs a person" if doc.uploaded else "Waiting for review", "approved": "Approved"} %}
     <p><span class="badge {{ doc.status }}">{{ label[doc.status] }}{{ " by you" if doc.by_you }}</span></p>
 
     {% if doc.reasons and doc.status != "auto_approved" %}
     <div class="callout">
-      <strong>Why it is in review</strong>
+      <strong>{{ 'What a person should check' if doc.uploaded else 'Why it is in review' }}</strong>
       <ul>{% for r in doc.reasons %}<li>{{ r.words|capitalize }}{% if r.detail %}: <span class="muted">{{ r.detail }}</span>{% endif %}</li>{% endfor %}</ul>
     </div>
     {% endif %}
 
-    {% if doc.status == "in_review" %}
+    {% if doc.uploaded %}
+    <p class="hint">Read by {{ doc.model }} in {{ "%.0f"|format(doc.seconds) }} s{% if doc.cost is not none %}, about ${{ "%.4f"|format(doc.cost) }} on your key{% endif %}.
+      Nothing was stored: close this page and the document is gone.</p>
+    <p class="downloads">
+      <a class="button" href="{{ downloads.csv }}" download="{{ doc.number or 'document' }}-values.csv">Download values (CSV)</a>
+      <a class="button ghost" href="{{ downloads.pdf }}" download="{{ doc.number or 'document' }}-boxes.pdf">Download PDF with boxes</a>
+    </p>
+    {% elif doc.status == "in_review" %}
     <form method="post" action="/documents/{{ doc.document_id }}/approve">
       <button class="button">Approve</button>
       <span class="hint">Only you will see this.</span>
@@ -54,6 +63,7 @@
       </tbody>
     </table>
 
+    {% if not doc.uploaded %}
     <form method="post" action="/documents/{{ doc.document_id }}/fix" class="fix" id="fix" hidden>
       <label for="fix-value">Fix <strong id="fix-label"></strong></label>
       <input type="hidden" name="field_id" id="fix-id">
@@ -62,6 +72,7 @@
       <span class="hint">Only you will see this. Clear the box to undo a fix.</span>
     </form>
     <p class="hint" id="fix-help">Pick a value in the table or on the page to fix it.</p>
+    {% endif %}
   </aside>
 </div>
 <script>
@@ -70,11 +81,13 @@ function pick(id, scroll) {
   document.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
   document.querySelectorAll(`[data-field="${id}"]`).forEach(e => e.classList.add("on"));
   const row = document.querySelector(`tr[data-field="${id}"]`);
-  document.getElementById("fix").hidden = false;
-  document.getElementById("fix-help").hidden = true;
-  document.getElementById("fix-id").value = id;
-  document.getElementById("fix-value").value = row.dataset.value;
-  document.getElementById("fix-label").textContent = row.dataset.label;
+  if (document.getElementById("fix")) {
+    document.getElementById("fix").hidden = false;
+    document.getElementById("fix-help").hidden = true;
+    document.getElementById("fix-id").value = id;
+    document.getElementById("fix-value").value = row.dataset.value;
+    document.getElementById("fix-label").textContent = row.dataset.label;
+  }
   if (scroll) document.getElementById("box-" + id)?.scrollIntoView({block: "center", behavior: "smooth"});
 }
 document.querySelectorAll("tr[data-field]").forEach(row => {

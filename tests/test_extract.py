@@ -66,7 +66,9 @@ def test_anthropic_adapter_sends_schema_and_reads_usage(monkeypatch):
                 parsed_output=empty_invoice(), stop_reason="end_turn", usage=usage
             )
 
-    monkeypatch.setattr(anthropic, "Anthropic", lambda: SimpleNamespace(messages=Messages()))
+    monkeypatch.setattr(
+        anthropic, "Anthropic", lambda api_key=None: SimpleNamespace(messages=Messages())
+    )
     reply = extract.ask_anthropic("claude-haiku-5-5", "page text", Invoice)
     assert seen["output_format"] is Invoice and seen["model"] == "claude-haiku-5-5"
     assert (reply.input_tokens, reply.output_tokens) == (11, 7)
@@ -83,7 +85,7 @@ def test_openai_compatible_adapter_validates_json(monkeypatch):
             return SimpleNamespace(choices=[SimpleNamespace(message=message)], usage=usage)
 
     client = SimpleNamespace(chat=SimpleNamespace(completions=Completions()))
-    monkeypatch.setattr(openai, "OpenAI", lambda: client)
+    monkeypatch.setattr(openai, "OpenAI", lambda api_key=None, base_url=None: client)
     reply = extract.ask_openai_compatible("llama3.1:8b", "page text", Invoice)
     assert seen["response_format"]["json_schema"]["name"] == "Invoice"
     assert isinstance(reply.parsed, Invoice) and reply.input_tokens == 5
