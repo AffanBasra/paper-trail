@@ -151,7 +151,7 @@ Pace assumed: ~6 to 8 hrs/week next to DEA study. **Cut line:** phases 0 to 6 ar
 ### Phase 9: UI, AWS deploy, monitoring, real users
 - Claude Code plugin (`.claude-plugin/`): Claude is the analyst, reading the warehouse through safe-warehouse-mcp and checking every answer with paper-trail's MCP server (`check_answer`, `open_paper_trail`) and the `answer-with-citations` skill. The repo is its own marketplace; submit to the Anthropic plugin directory once it is stable.
 - Plain web page: upload PDF, review queue (fix a field, approve), ask the agent, paper-trail viewer.
-- AWS: S3 upload triggers extraction, Postgres (RDS or cheap host), app on one small container host. Choice + monthly cost in an ADR. Budget alert first.
+- Hosting at $0 a month: the web app on Google Cloud Run, Postgres on Neon's free plan (ADR 0001, docs/deploy.md). Budget alert first.
 - Trace table + one view: failures, cost per day, slowest runs, top review reasons.
 - Get 3 to 5 outside people to use it (for example someone who works in accounts at a Pakistani business).
 - **Done when:** public URL works and 3+ outside people used it.

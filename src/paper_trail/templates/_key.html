@@ -1,0 +1,27 @@
+{# The visitor's model key, shared by the upload and ask forms (static/key.js keeps it in the tab).
+   Gemini is offered for reading documents only: the analyst agent needs an Anthropic-style API. #}
+<label for="provider">Your API key is for</label>
+<select id="provider" name="provider">
+  <option value="anthropic">Anthropic (Claude)</option>
+  <option value="openrouter" data-model="{{ openrouter_model }}">OpenRouter (any model, free ones too)</option>
+  {% if upload %}<option value="gemini" data-model="{{ gemini_model }}">Google AI Studio (Gemini)</option>{% endif %}
+</select>
+<div id="model-row" hidden>
+  <label for="model">Model</label>
+  <input id="model" name="model" autocomplete="off" spellcheck="false">
+  {% for provider, models in model_lists.items() %}
+  <datalist id="models-{{ provider }}">
+    {% for name, note in models.items() %}<option value="{{ name }}" label="{{ note }}"></option>{% endfor %}
+  </datalist>
+  {% endfor %}
+  <p class="hint">Pick one from the list or type any other model name. Leave it empty for the
+    model shown. Free models are slower and read less reliably than Claude; the checks still
+    say what to look at.</p>
+</div>
+<label for="api_key">Your API key</label>
+<input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
+       placeholder="sk-ant-..., sk-or-... or AIza..." required>
+<p class="hint get-key">No key? Get one:
+  <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic</a> (paid) ·
+  <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">OpenRouter</a> (free models)
+  {% if upload %}· <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> (free tier){% endif %}</p>

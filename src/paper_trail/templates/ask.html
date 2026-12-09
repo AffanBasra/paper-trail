@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Ask{% endblock %}
+{% block main %}
+<div class="narrow">
+  <h1>Ask about the invoices</h1>
+  <p class="lede">An analyst agent answers from the warehouse as the finance team. Every number
+    in its answer opens the PDF box it came from, and it says when the data behind it is unsure.</p>
+
+  {% if error %}<p class="callout bad" role="alert">{{ error }}</p>{% endif %}
+
+  <form method="post" action="/ask" id="ask" class="card">
+    <label for="question">Question</label>
+    <textarea id="question" name="question" rows="3" maxlength="500" required>{{ question or "" }}</textarea>
+    <div class="examples">
+      {% for e in examples %}<button type="button" class="chip pick">{{ e }}</button>{% endfor %}
+    </div>
+
+    {% include "_key.html" %}
+    <p class="hint">Used for this one question and never stored on the server. It stays in this
+      browser tab until you close it. A question costs about $0.03 to $0.10 on an Anthropic
+      key, and nothing on a free OpenRouter model.</p>
+
+    <button class="button" id="go">Ask</button>
+    <p class="wait" id="wait" role="status" hidden><svg class="flight" viewBox="0 0 80 44" aria-hidden="true">
+        <path class="trail" d="M2 40C20 40 40 30 70 6"/>
+        <g class="plane"><g transform="translate(-16 -14)">
+          <path d="M25.4 7.4 6.9 13.6l5.2 2.6Z"/><path d="M12.1 16.2l.9 5.2 3.3-2"/>
+          <path d="M25.4 7.4 20.4 21.4 14 17.4Z"/><path d="M14 17.4l-1 4"/></g></g>
+      </svg>
+      <span>Working: the agent queries the warehouse, then every
+      number is checked against its PDF. Usually under a minute. <b class="clock">0 s</b><br>You can keep reading this page; the
+      result opens here when it is ready.</span></p>
+  </form>
+</div>
+<script src="/static/key.js?v={{ v }}"></script>
+<script>
+const q = document.getElementById("question");
+document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => { q.value = b.textContent; q.focus(); }));
+</script>
+{% endblock %}
