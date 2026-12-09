@@ -66,7 +66,9 @@ def test_anthropic_adapter_sends_schema_and_reads_usage(monkeypatch):
                 parsed_output=empty_invoice(), stop_reason="end_turn", usage=usage
             )
 
-    monkeypatch.setattr(anthropic, "Anthropic", lambda: SimpleNamespace(messages=Messages()))
+    monkeypatch.setattr(
+        anthropic, "Anthropic", lambda api_key=None: SimpleNamespace(messages=Messages())
+    )
     reply = extract.ask_anthropic("claude-haiku-5-5", "page text", Invoice)
     assert seen["output_format"] is Invoice and seen["model"] == "claude-haiku-5-5"
     assert (reply.input_tokens, reply.output_tokens) == (11, 7)
