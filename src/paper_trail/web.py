@@ -230,7 +230,7 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
         else:
             run = agent.ask(question, ROLE, api_key=api_key)
     except Exception as e:  # the key never reaches the page or the log
-        return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+        return again(f"The model call failed: {failure(e, api_key)}")
     answer = run.answer
     problems = check_answer(conn, answer, ROLE, question) + check_boxes(conn, answer, ROLE)
     back = '<p><a href="/ask">&larr; Ask another question</a></p>'
@@ -275,15 +275,32 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
         try:
             if provider == "openrouter":
                 url = settings.OPENROUTER_OPENAI_URL
-                read = partial(ask_openai_compatible, api_key=api_key, base_url=url)
                 model = model.strip() or settings.OPENROUTER_DEFAULT_MODEL
+                # OpenRouter tries the next model when one fails, and only sends to providers
+                # that support structured outputs.
+                fallbacks = [m for m in settings.OPENROUTER_FALLBACK_MODELS if m != model]
+                options = {"models": [model, *fallbacks], "provider": {"require_parameters": True}}
+                read = partial(ask_openai_compatible, api_key=api_key, base_url=url,
+                               extra_body=options)  # fmt: skip
             else:
                 read, model = partial(ask_anthropic, api_key=api_key), None
             ex = extract_document(path, doc_type, ask=read, model=model)
         except Exception as e:  # the key never reaches the page or the log
-            return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+            return again(f"The model call failed: {failure(e, api_key)}")
         images = [viewer.page_image(path, n) for n in range(1, ex.page_count + 1)]
     return templates.TemplateResponse(request, "document.html", read_upload(ex, doc_type, images))
+
+
+def failure(e: Exception, api_key: str) -> str:
+    """Why a model call failed, without the key. OpenRouter's own message is often just
+    "Provider returned error"; the provider's reason is in its metadata."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict) and body.get("metadata"):
+        meta = body["metadata"]
+        text = f"{body.get('message')} ({meta.get('provider_name', '?')}): {meta.get('raw', '')}"
+    else:
+        text = str(e)
+    return text.replace(api_key, "***")[:500]
 
 
 def read_upload(ex, doc_type: str, images: list[dict]) -> dict:

@@ -77,10 +77,11 @@ def ask_openai_compatible(
     system: str = SYSTEM,
     api_key: str | None = None,
     base_url: str | None = None,
+    extra_body: dict | None = None,
 ) -> Reply:
     """OpenAI, or any server with the same API (OpenRouter, Ollama, vLLM, Gemini's compat
     endpoint). Without api_key and base_url: OPENAI_API_KEY and OPENAI_BASE_URL from the
-    environment.
+    environment. extra_body carries server-specific options, such as OpenRouter's fallbacks.
     """
     import openai
 
@@ -91,6 +92,7 @@ def ask_openai_compatible(
             "type": "json_schema",
             "json_schema": {"name": schema.__name__, "schema": schema.model_json_schema()},
         },
+        extra_body=extra_body,
     )
     parsed = schema.model_validate_json(response.choices[0].message.content)
     usage = response.usage

@@ -131,6 +131,7 @@ def fake_extract(generated, seen, confidence=0.95):
         seen.update(doc_type=doc_type, api_key=ask.keywords["api_key"], exists=path.exists())
         if ask.func is not web.ask_anthropic:
             seen.update(read_with=ask.func.__name__, base_url=ask.keywords["base_url"], model=model)
+            seen.update(models=ask.keywords["extra_body"]["models"])
         return Extraction(fields, [], 1, False, "m", 0, 0, 0.001, 900)
 
     return truth, extract
@@ -188,6 +189,16 @@ def test_an_openrouter_key_reads_with_the_openrouter_model(client, generated, mo
     assert seen["read_with"] == "ask_openai_compatible" and seen["api_key"] == "sk-or-k"
     assert seen["base_url"] == web.settings.OPENROUTER_OPENAI_URL
     assert seen["model"] == web.settings.OPENROUTER_DEFAULT_MODEL
+    assert seen["models"][1:] == web.settings.OPENROUTER_FALLBACK_MODELS
+
+
+def test_a_provider_error_shows_its_reason_without_the_key():
+    class ProviderError(Exception):
+        meta = {"provider_name": "Google AI Studio", "raw": "429 rate-limited sk-or-k"}
+        body = {"message": "Provider returned error", "metadata": meta}
+
+    text = web.failure(ProviderError("x"), "sk-or-k")
+    assert "Google AI Studio" in text and "429 rate-limited" in text and "sk-or-k" not in text
 
 
 def test_an_openrouter_key_asks_through_openrouter(client, loaded, monkeypatch):

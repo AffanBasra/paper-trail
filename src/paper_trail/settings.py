@@ -63,3 +63,6 @@ WEB_MAX_UPLOAD_PAGES = 5
 OPENROUTER_OPENAI_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
 OPENROUTER_DEFAULT_MODEL = "google/gemma-4-31b-it:free"
+# Tried in order when the chosen model's provider fails (free tiers are often rate-limited).
+# Different providers from the default, all free with structured outputs (checked 2026-12-09).
+OPENROUTER_FALLBACK_MODELS = ["nvidia/nemotron-3.5-super-vl:free", "meta/muse-ember-1.1:free"]
