@@ -4,6 +4,8 @@
 {% if doc.uploaded %}<a class="back" href="/">← Read another document</a>{% else %}<a class="back" href="/review">← Sample documents</a>{% endif %}
 <div class="doc">
   <div class="pages">
+    <p class="tip">Click any outlined value on the page, or any row in the list, to see where
+      it was read from: both light up together.</p>
     {% for p in pages %}
     <div class="page" style="aspect-ratio: {{ p.w }} / {{ p.h }}">
       <img src="{{ p.src }}" alt="Page {{ p.n }} of {{ doc.number }}" loading="lazy">
@@ -33,6 +35,10 @@
     {% if doc.uploaded %}
     <p class="hint">Read by {{ doc.model }} in {{ "%.0f"|format(doc.seconds) }} s{% if doc.cost is not none %}, about ${{ "%.4f"|format(doc.cost) }} on your key{% endif %}.
       Nothing was stored: close this page and the document is gone.</p>
+    <p class="downloads">
+      <a class="button" href="{{ downloads.csv }}" download="{{ doc.number or 'document' }}-values.csv">Download values (CSV)</a>
+      <a class="button ghost" href="{{ downloads.pdf }}" download="{{ doc.number or 'document' }}-boxes.pdf">Download PDF with boxes</a>
+    </p>
     {% elif doc.status == "in_review" %}
     <form method="post" action="/documents/{{ doc.document_id }}/approve">
       <button class="button">Approve</button>

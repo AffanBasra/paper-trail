@@ -114,3 +114,28 @@ def test_ocr_cells_are_put_back_into_rows():
     ]
     rows = into_rows(cells, tilt)
     assert [(w.text, w.line) for w in rows] == [("Soap", 0), ("55", 0), ("Tea", 1), ("12", 1)]
+
+
+def test_a_description_wrapped_in_its_cell_still_anchors_its_row():
+    # Read in order: "Conveyor Belt", then the row's other cells, then "Heavy-Duty" below.
+    row = [("Conveyor", 10, 100), ("Belt", 60, 100), ("20", 200, 100), ("5,000.00", 260, 100),
+           ("18%", 330, 100), ("Heavy-Duty", 10, 112),
+           ("Other", 10, 140), ("item", 50, 140), ("18%", 330, 140)]  # fmt: skip
+    words = [Word(t, 1, x, y, x + 40, y + 9, i) for i, (t, x, y) in enumerate(row)]
+    fields = {
+        "lines[0].description": {"text": "Conveyor Belt Heavy-Duty"},
+        "lines[0].qty": {"text": "20"},
+        "lines[0].sales_tax_rate": {"text": "18%"},
+    }
+    placed = locate_fields(fields, PdfWords(words, 1, False, {1: 0.0}))
+    assert placed["lines[0].description"].box[1] == 100
+    assert placed["lines[0].sales_tax_rate"].box[1] == 100  # this row's 18%, not the next one's
+    assert "lines[0].qty" in placed
+
+
+def test_a_total_split_by_its_label_is_found_by_its_number_not_a_near_miss():
+    # Read in order: "PKR Tax 236,000.00"; "PKR 200,000.00" elsewhere is close but wrong.
+    row = [("PKR", 10, 50), ("200,000.00", 50, 50), ("PKR", 10, 90), ("Tax", 10, 102),
+           ("236,000.00", 50, 102)]  # fmt: skip
+    words = [Word(t, 1, x, y, x + 40, y + 9, i) for i, (t, x, y) in enumerate(row)]
+    assert [h.box[1] for h in find("PKR 236,000.00", words)] == [102]

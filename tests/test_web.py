@@ -83,8 +83,10 @@ def fake_run(loaded, seen):
         " AND p.target_row_id = i.invoice_id AND p.target_column = 'total' LIMIT 1"
     ).fetchone()
 
-    def ask(question, role, model=None, api_key=None):
+    def ask(question, role, model=None, api_key=None, base_url=None):
         seen.update(question=question, role=role, api_key=api_key)
+        if base_url:
+            seen.update(model=model, base_url=base_url)
         n = Number(text=f"{total}", value=float(total), kind="value", field_ids=[field_id])
         answer = Answer(answer=f"{number} totals {total}.", numbers=[n], question_back=None)
         return AgentRun(answer, "m", 0.0, 0, 0, 0, [])
@@ -102,7 +104,7 @@ def test_ask_uses_the_visitors_key_and_shows_the_trail(client, loaded, monkeypat
 
 
 def test_ask_failure_never_shows_the_key(client, monkeypatch):
-    def broken(question, role, model=None, api_key=None):
+    def broken(question, role, model=None, api_key=None, base_url=None):
         raise RuntimeError(f"invalid x-api-key {api_key}")
 
     monkeypatch.setattr(web.agent, "ask", broken)
@@ -127,6 +129,10 @@ def fake_extract(generated, seen, confidence=0.95):
 
     def extract(path, doc_type, ask=None, model=None):
         seen.update(doc_type=doc_type, api_key=ask.keywords["api_key"], exists=path.exists())
+        if ask.func is not web.ask_anthropic:
+            seen.update(read_with=ask.func.__name__, base_url=ask.keywords["base_url"], model=model)
+            if "extra_body" in ask.keywords:
+                seen.update(models=ask.keywords["extra_body"]["models"])
         return Extraction(fields, [], 1, False, "m", 0, 0, 0.001, 900)
 
     return truth, extract
@@ -173,3 +179,78 @@ def test_upload_failure_never_shows_the_key(client, generated, monkeypatch):
     reply = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))},
                         data={"doc_type": "invoice", "api_key": "sk-ant-secret"})  # fmt: skip
     assert reply.status_code == 400 and "sk-ant-secret" not in reply.text
+
+
+def test_an_openrouter_key_reads_with_the_openrouter_model(client, generated, monkeypatch):
+    seen = {}
+    _, extract = fake_extract(generated, seen)
+    monkeypatch.setattr(web, "extract_document", extract)
+    form = {"doc_type": "invoice", "api_key": "sk-or-k", "provider": "openrouter"}
+    client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form)
+    assert seen["read_with"] == "ask_openai_compatible" and seen["api_key"] == "sk-or-k"
+    assert seen["base_url"] == web.settings.OPENROUTER_OPENAI_URL
+    assert seen["model"] == web.settings.OPENROUTER_DEFAULT_MODEL
+    assert seen["models"][1:] == web.settings.OPENROUTER_FALLBACK_MODELS
+
+
+def test_a_provider_error_shows_its_reason_without_the_key():
+    class ProviderError(Exception):
+        meta = {"provider_name": "Google AI Studio", "raw": "429 rate-limited sk-or-k"}
+        body = {"message": "Provider returned error", "metadata": meta}
+
+    text = web.failure(ProviderError("x"), "sk-or-k")
+    assert "Google AI Studio" in text and "429 rate-limited" in text and "sk-or-k" not in text
+
+
+def test_an_openrouter_key_asks_through_openrouter(client, loaded, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(web.agent, "ask", fake_run(loaded, seen))
+    client.post("/ask", data={"question": "Total?", "api_key": "sk-or-k",
+                              "provider": "openrouter", "model": "some/model:free"})  # fmt: skip
+    assert seen["base_url"] == web.settings.OPENROUTER_ANTHROPIC_URL
+    assert seen["model"] == "some/model:free" and seen["api_key"] == "sk-or-k"
+
+
+def test_a_gemini_key_reads_with_gemini_but_cannot_ask(client, generated, monkeypatch):
+    seen = {}
+    _, extract = fake_extract(generated, seen)
+    monkeypatch.setattr(web, "extract_document", extract)
+    form = {"doc_type": "invoice", "api_key": "AIza-k", "provider": "gemini"}
+    client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form)
+    assert seen["read_with"] == "ask_openai_compatible" and seen["api_key"] == "AIza-k"
+    assert seen["base_url"] == web.settings.GEMINI_OPENAI_URL
+    assert seen["model"] == web.settings.GEMINI_DEFAULT_MODEL
+    assert 'value="gemini"' in client.get("/").text
+    assert 'value="gemini"' not in client.get("/ask").text
+
+
+def test_an_upload_can_be_downloaded_as_values_and_a_boxed_pdf(client, generated, monkeypatch):
+    import base64
+    import re
+
+    _, extract = fake_extract(generated, {})
+    monkeypatch.setattr(web, "extract_document", extract)
+    form = {"doc_type": "invoice", "api_key": "sk-ant-k"}
+    page = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form).text
+    links = dict(re.findall(r'href="data:([a-z/]+);base64,([^"]+)"', page))
+    values = base64.b64decode(links["text/csv"]).decode("utf-8-sig")
+    assert values.startswith("field,line,value,confidence") and len(values.splitlines()) > 5
+    assert base64.b64decode(links["application/pdf"]).startswith(b"%PDF")
+
+
+def test_a_key_is_never_sent_to_a_provider_it_was_not_given_for(client, generated, monkeypatch):
+    monkeypatch.setattr(web.agent, "ask", lambda *a, **k: pytest.fail("agent was called"))
+    monkeypatch.setattr(web, "extract_document", lambda *a, **k: pytest.fail("model was called"))
+    asked = client.post(
+        "/ask", data={"question": "Total?", "api_key": "AIza-k", "provider": "gemini"}
+    )
+    assert asked.status_code == 400 and "Anthropic or OpenRouter" in asked.text
+    form = {"doc_type": "invoice", "api_key": "k", "provider": "someone-else"}
+    read = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form)
+    assert read.status_code == 400
+
+
+def test_a_question_cannot_be_a_slash_command(client, monkeypatch):
+    monkeypatch.setattr(web.agent, "ask", lambda *a, **k: pytest.fail("agent was called"))
+    asked = client.post("/ask", data={"question": "/mcp", "api_key": "sk-ant-k"})
+    assert asked.status_code == 400

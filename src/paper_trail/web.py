@@ -4,15 +4,19 @@ Run with `uv run uvicorn paper_trail.web:app`. It reads the warehouse as the rea
 finance role (WAREHOUSE_FINANCE_URL) and never writes to it. The site is a public demo, so
 a visitor's approvals and fixes live in their own browser (a cookie) and nobody else sees
 them. Ask runs the analyst agent, and Upload reads a visitor's own PDF, on the visitor's own
-Anthropic API key, which is used for that one request and never stored or logged. An
+API key (Anthropic or OpenRouter; Google AI Studio for Upload only), which is used for that
+one request and never stored or logged. An
 uploaded PDF is read, checked and shown, then deleted: it never reaches the database.
 """
 
+import base64
+import csv
 import io
 import json
 import os
 import re
 import tempfile
+import threading
 import time
 from functools import lru_cache, partial
 from pathlib import Path
@@ -24,11 +28,12 @@ from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from PIL import ImageDraw
 
 from paper_trail import agent, settings, viewer
 from paper_trail.citations import check_answer, check_boxes
 from paper_trail.doubt import REASON_WORDS, doubts
-from paper_trail.extract import ask_anthropic, extract_document
+from paper_trail.extract import ask_anthropic, ask_openai_compatible, extract_document
 from paper_trail.pipeline import review_reasons
 
 HERE = Path(__file__).parent
@@ -44,6 +49,15 @@ EXAMPLES = [
 app = FastAPI(title="paper-trail")
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
+templates.env.globals["openrouter_model"] = settings.OPENROUTER_DEFAULT_MODEL
+templates.env.globals["gemini_model"] = settings.GEMINI_DEFAULT_MODEL
+templates.env.globals["model_lists"] = {
+    "openrouter": settings.OPENROUTER_MODELS,
+    "gemini": settings.GEMINI_MODELS,
+}
+# Static files are linked as /static/style.css?v=<last change>, so a browser never keeps an
+# old copy after a deploy.
+templates.env.globals["v"] = int(max(f.stat().st_mtime for f in (HERE / "static").iterdir()))
 
 # Every document with its printed number, supplier, date and review status.
 DOCUMENTS = """
@@ -182,16 +196,18 @@ def change(document_id: int, action: str, request: Request):
 
 
 used = {"day": ""}  # asks and uploads today, on this server
+used_lock = threading.Lock()  # FastAPI runs these routes on several threads at once
 
 
 def over_cap(kind: str, limit: int) -> bool:
     """Count one more of this kind today; True if that goes over the day's limit."""
     today = time.strftime("%Y-%m-%d")
-    if used["day"] != today:
-        used.clear()
-        used["day"] = today
-    used[kind] = used.get(kind, 0) + 1
-    return used[kind] > limit
+    with used_lock:
+        if used["day"] != today:
+            used.clear()
+            used["day"] = today
+        used[kind] = used.get(kind, 0) + 1
+        return used[kind] > limit
 
 
 @app.get("/ask")
@@ -201,7 +217,8 @@ def ask_form(request: Request):
 
 @app.post("/ask")
 def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
-        api_key: Annotated[str, Form()]):  # fmt: skip
+        api_key: Annotated[str, Form()], provider: Annotated[str, Form()] = "anthropic",
+        model: Annotated[str, Form()] = ""):  # fmt: skip
     """Run the analyst agent as the finance role, on the visitor's key, and show the trail."""
 
     def again(error: str):
@@ -214,13 +231,22 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
 
     question, api_key = question.strip()[:500], api_key.strip()
     if not question or not api_key:
-        return again("Type a question and your Anthropic API key.")
+        return again("Type a question and your API key.")
+    if question.startswith("/"):  # the agent runs Claude Code, which treats "/..." as a command
+        return again("Ask a question in words; it cannot start with /.")
+    if provider not in ("anthropic", "openrouter"):  # never send a key to the wrong company
+        return again("Ask works with an Anthropic or OpenRouter key.")
     if over_cap("ask", settings.WEB_DAILY_ASKS):
         return again("This demo has answered its questions for today. Try again tomorrow.")
     try:
-        run = agent.ask(question, ROLE, api_key=api_key)
+        if provider == "openrouter":
+            model = model.strip() or settings.OPENROUTER_DEFAULT_MODEL
+            url = settings.OPENROUTER_ANTHROPIC_URL
+            run = agent.ask(question, ROLE, model=model, api_key=api_key, base_url=url)
+        else:
+            run = agent.ask(question, ROLE, api_key=api_key)
     except Exception as e:  # the key never reaches the page or the log
-        return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+        return again(f"The model call failed: {failure(e, api_key)}")
     answer = run.answer
     problems = check_answer(conn, answer, ROLE, question) + check_boxes(conn, answer, ROLE)
     back = '<p><a href="/ask">&larr; Ask another question</a></p>'
@@ -237,7 +263,8 @@ HEADER = {  # doc type -> its printed number and date fields
 
 @app.post("/upload")
 def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
-           api_key: Annotated[str, Form()]):  # fmt: skip
+           api_key: Annotated[str, Form()], provider: Annotated[str, Form()] = "anthropic",
+           model: Annotated[str, Form()] = ""):  # fmt: skip
     """Read one PDF on the visitor's key, run the checks, show its trail, keep nothing."""
 
     def again(error: str):
@@ -245,7 +272,9 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
 
     data, api_key = file.file.read(settings.WEB_MAX_UPLOAD_MB * 2**20 + 1), api_key.strip()
     if doc_type not in HEADER or not api_key:
-        return again("Choose the document type and give your Anthropic API key.")
+        return again("Choose the document type and give your API key.")
+    if provider not in ("anthropic", "openrouter", "gemini"):
+        return again("Choose who your API key is for.")
     if not data.startswith(b"%PDF") or len(data) > settings.WEB_MAX_UPLOAD_MB * 2**20:
         return again(f"Upload one PDF of at most {settings.WEB_MAX_UPLOAD_MB} MB.")
     if over_cap("upload", settings.WEB_DAILY_UPLOADS):
@@ -262,11 +291,41 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
         if pages > settings.WEB_MAX_UPLOAD_PAGES:
             return again(f"Upload a PDF of at most {settings.WEB_MAX_UPLOAD_PAGES} pages.")
         try:
-            ex = extract_document(path, doc_type, ask=partial(ask_anthropic, api_key=api_key))
+            if provider == "openrouter":
+                url = settings.OPENROUTER_OPENAI_URL
+                model = model.strip() or settings.OPENROUTER_DEFAULT_MODEL
+                # OpenRouter tries the next model when one fails, and only sends to providers
+                # that support structured outputs.
+                fallbacks = [m for m in settings.OPENROUTER_FALLBACK_MODELS if m != model]
+                options = {"models": [model, *fallbacks], "provider": {"require_parameters": True}}
+                read = partial(ask_openai_compatible, api_key=api_key, base_url=url,
+                               extra_body=options)  # fmt: skip
+            elif provider == "gemini":
+                url = settings.GEMINI_OPENAI_URL
+                read = partial(ask_openai_compatible, api_key=api_key, base_url=url)
+                model = model.strip() or settings.GEMINI_DEFAULT_MODEL
+            else:
+                read, model = partial(ask_anthropic, api_key=api_key), settings.EXTRACT_MODEL
+            ex = extract_document(path, doc_type, ask=read, model=model)
         except Exception as e:  # the key never reaches the page or the log
-            return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+            return again(f"The model call failed: {failure(e, api_key)}")
         images = [viewer.page_image(path, n) for n in range(1, ex.page_count + 1)]
-    return templates.TemplateResponse(request, "document.html", read_upload(ex, doc_type, images))
+        result = read_upload(ex, doc_type, images)
+        result["downloads"] = {"csv": results_csv(result["fields"]),
+                               "pdf": boxed_pdf(path, result["fields"])}  # fmt: skip
+    return templates.TemplateResponse(request, "document.html", result)
+
+
+def failure(e: Exception, api_key: str) -> str:
+    """Why a model call failed, without the key. OpenRouter's own message is often just
+    "Provider returned error"; the provider's reason is in its metadata."""
+    body = getattr(e, "body", None)
+    if isinstance(body, dict) and body.get("metadata"):
+        meta = body["metadata"]
+        text = f"{body.get('message')} ({meta.get('provider_name', '?')}): {meta.get('raw', '')}"
+    else:
+        text = str(e)
+    return text.replace(api_key, "***")[:500]
 
 
 def read_upload(ex, doc_type: str, images: list[dict]) -> dict:
@@ -290,10 +349,43 @@ def read_upload(ex, doc_type: str, images: list[dict]) -> dict:
             "low": f["confidence"] < settings.REVIEW_CONFIDENCE,
             "label": (line.group(2) if line else key).replace("_", " "),
             "line": line and (values.get(f"lines[{line.group(1)}].description")
-                              or f"Line {int(line.group(1)) + 1}"),
+                              or f"Line {line.group(1)}"),
         })  # fmt: skip
     pages = [{"n": n, **img} for n, img in enumerate(images, start=1)]
     return {"doc": doc, "fields": fields, "pages": pages}
+
+
+def results_csv(fields: list[dict]) -> str:
+    """What was read, one row per value, as a data: link the visitor can download."""
+    out = io.StringIO()
+    rows = csv.writer(out)
+    rows.writerow(["field", "line", "value", "confidence", "needs_check",
+                   "page", "x0", "y0", "x1", "y1"])  # fmt: skip
+    for f in fields:
+        box = [f["x0"], f["y0"], f["x1"], f["y1"]]
+        rows.writerow([f["label"], f["line"] or "", f["extracted_value"], f["confidence"],
+                       "yes" if f["low"] else "", f["page"], *box])  # fmt: skip
+    return "data:text/csv;base64," + base64.b64encode(out.getvalue().encode("utf-8-sig")).decode()
+
+
+def boxed_pdf(path: Path, fields: list[dict]) -> str:
+    """The uploaded PDF with every value's box drawn on it, as a data: link to download.
+    Boxes are in PDF points from the top left; the pages are drawn as images."""
+    pdf = pdfium.PdfDocument(str(path))
+    pages = []
+    for n, page in enumerate(pdf, start=1):
+        image = page.render(scale=viewer.SCALE).to_pil().convert("RGB")
+        draw = ImageDraw.Draw(image)
+        for f in fields:
+            if f["page"] == n and f["x0"] is not None:
+                box = [float(v) * viewer.SCALE for v in (f["x0"], f["y0"], f["x1"], f["y1"])]
+                draw.rectangle(box, outline="#dc2626" if f["low"] else "#ea580c", width=3)
+        pages.append(image)
+    pdf.close()  # else the temporary folder cannot be deleted on Windows
+    buffer = io.BytesIO()
+    pages[0].save(buffer, "PDF", save_all=True, append_images=pages[1:],
+                  resolution=72 * viewer.SCALE)  # fmt: skip
+    return "data:application/pdf;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
 @app.get("/documents/{document_id}/pages/{n}.jpg")
@@ -322,6 +414,7 @@ def page_size(path: str, n: int) -> dict:
 def render(path: str, n: int) -> bytes:
     pdf = pdfium.PdfDocument(path)
     if not 1 <= n <= len(pdf):
+        pdf.close()
         raise HTTPException(404, "No such page")
     buffer = io.BytesIO()
     pdf[n - 1].render(scale=PAGE_SCALE).to_pil().convert("RGB").save(buffer, "JPEG", quality=75)
