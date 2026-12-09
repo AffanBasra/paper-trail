@@ -236,3 +236,15 @@ def test_an_upload_can_be_downloaded_as_values_and_a_boxed_pdf(client, generated
     values = base64.b64decode(links["text/csv"]).decode("utf-8-sig")
     assert values.startswith("field,line,value,confidence") and len(values.splitlines()) > 5
     assert base64.b64decode(links["application/pdf"]).startswith(b"%PDF")
+
+
+def test_a_key_is_never_sent_to_a_provider_it_was_not_given_for(client, generated, monkeypatch):
+    monkeypatch.setattr(web.agent, "ask", lambda *a, **k: pytest.fail("agent was called"))
+    monkeypatch.setattr(web, "extract_document", lambda *a, **k: pytest.fail("model was called"))
+    asked = client.post(
+        "/ask", data={"question": "Total?", "api_key": "AIza-k", "provider": "gemini"}
+    )
+    assert asked.status_code == 400 and "Anthropic or OpenRouter" in asked.text
+    form = {"doc_type": "invoice", "api_key": "k", "provider": "someone-else"}
+    read = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))}, data=form)
+    assert read.status_code == 400

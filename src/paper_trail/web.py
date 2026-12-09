@@ -4,7 +4,8 @@ Run with `uv run uvicorn paper_trail.web:app`. It reads the warehouse as the rea
 finance role (WAREHOUSE_FINANCE_URL) and never writes to it. The site is a public demo, so
 a visitor's approvals and fixes live in their own browser (a cookie) and nobody else sees
 them. Ask runs the analyst agent, and Upload reads a visitor's own PDF, on the visitor's own
-Anthropic API key, which is used for that one request and never stored or logged. An
+API key (Anthropic or OpenRouter; Google AI Studio for Upload only), which is used for that
+one request and never stored or logged. An
 uploaded PDF is read, checked and shown, then deleted: it never reaches the database.
 """
 
@@ -228,6 +229,8 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
     question, api_key = question.strip()[:500], api_key.strip()
     if not question or not api_key:
         return again("Type a question and your API key.")
+    if provider not in ("anthropic", "openrouter"):  # never send a key to the wrong company
+        return again("Ask works with an Anthropic or OpenRouter key.")
     if over_cap("ask", settings.WEB_DAILY_ASKS):
         return again("This demo has answered its questions for today. Try again tomorrow.")
     try:
@@ -265,6 +268,8 @@ def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
     data, api_key = file.file.read(settings.WEB_MAX_UPLOAD_MB * 2**20 + 1), api_key.strip()
     if doc_type not in HEADER or not api_key:
         return again("Choose the document type and give your API key.")
+    if provider not in ("anthropic", "openrouter", "gemini"):
+        return again("Choose who your API key is for.")
     if not data.startswith(b"%PDF") or len(data) > settings.WEB_MAX_UPLOAD_MB * 2**20:
         return again(f"Upload one PDF of at most {settings.WEB_MAX_UPLOAD_MB} MB.")
     if over_cap("upload", settings.WEB_DAILY_UPLOADS):
@@ -404,6 +409,7 @@ def page_size(path: str, n: int) -> dict:
 def render(path: str, n: int) -> bytes:
     pdf = pdfium.PdfDocument(path)
     if not 1 <= n <= len(pdf):
+        pdf.close()
         raise HTTPException(404, "No such page")
     buffer = io.BytesIO()
     pdf[n - 1].render(scale=PAGE_SCALE).to_pil().convert("RGB").save(buffer, "JPEG", quality=75)
