@@ -173,3 +173,9 @@ input[type="file"] { padding: 8px; }
 .downloads { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 0; }
 .tip { margin: 0 0 12px; padding: 10px 14px; background: var(--brand-soft); border-radius: var(--radius);
        color: var(--ink); font-size: 16px; }
+.brand-row { display: flex; align-items: center; gap: 12px; }
+.byline { color: var(--muted); font-size: 15px; }
+.byline a, .credit a { color: var(--brand); }
+.foot p { margin: 0 0 8px; max-width: 900px; }
+.foot .credit { margin-top: 14px; color: var(--ink); }
+@media (max-width: 860px) { .byline { display: none; } }
