@@ -57,12 +57,13 @@ WEB_MAX_UPLOAD_MB = 10
 WEB_MAX_UPLOAD_PAGES = 5
 
 # OpenRouter, for visitors who bring an OpenRouter key instead of an Anthropic one. Its
-# OpenAI-style API reads documents; its Anthropic-style API runs the agent. The default is a
-# free open-weight model that supports structured outputs and tools (OpenRouter models API,
-# checked 2026-12-09; free models come and go, so visitors can type another).
+# OpenAI-style API reads documents; its Anthropic-style API runs the agent. Free models come
+# and go, so visitors can type another. Tested on a free key on 2026-12-09, asking for a
+# json_schema answer: Nemotron answered; Particle answered when its shared pool was not busy;
+# Gemma 4 and Flint list structured outputs but no endpoint accepts them; Muse Ember is
+# blocked in Pakistan.
 OPENROUTER_OPENAI_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
-OPENROUTER_DEFAULT_MODEL = "google/gemma-4-31b-it:free"
-# Tried in order when the chosen model's provider fails (free tiers are often rate-limited).
-# Different providers from the default, all free with structured outputs (checked 2026-12-09).
-OPENROUTER_FALLBACK_MODELS = ["nvidia/nemotron-3.5-super-vl:free", "meta/muse-ember-1.1:free"]
+OPENROUTER_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# Tried next when the chosen model's provider fails (free pools are often busy).
+OPENROUTER_FALLBACK_MODELS = ["particle-ai/particle-1:free"]
