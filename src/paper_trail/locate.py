@@ -42,12 +42,8 @@ def span(words: list[Word], order: int) -> Hit:
     return Hit(words[0].page, tuple(round(v, 2) for v in box), order)
 
 
-def find(text: str, words: list[Word]) -> list[Hit]:
-    """Every place `text` is printed. Exact runs of words first, then inside a
-    longer word (OCR sometimes glues a label to its value), then near matches."""
-    target = norm(text)
-    if not target:
-        return []
+def runs(target: str, words: list[Word]) -> list[Hit]:
+    """Every run of words that reads exactly `target` (already normalised)."""
     hits = []
     for i in range(len(words)):
         joined = ""
@@ -60,6 +56,30 @@ def find(text: str, words: list[Word]) -> list[Hit]:
                 break
             if not target.startswith(joined):
                 break
+    return hits
+
+
+def part_of(text: str, words: list[Word]) -> list[Hit]:
+    """The longest leading or trailing part of `text` that is printed exactly, if it is at
+    least half of it. In reading order a value can be split by other text: a description
+    that wraps inside its table cell is followed by the row's other cells, and "PKR
+    236,000.00" can have "Tax" from the label beside it in between."""
+    parts, size = text.split(), len(norm(text))
+    for n in range(len(parts) - 1, 0, -1):
+        for piece in (" ".join(parts[:n]), " ".join(parts[-n:])):
+            if len(norm(piece)) * 2 >= size and (hits := runs(norm(piece), words)):
+                return hits
+    return []
+
+
+def find(text: str, words: list[Word]) -> list[Hit]:
+    """Every place `text` is printed. Exact runs of words first, then inside a
+    longer word (OCR sometimes glues a label to its value), then an exact part of it,
+    then near matches."""
+    target = norm(text)
+    if not target:
+        return []
+    hits = runs(target, words)
     if hits:
         return hits
 
@@ -71,6 +91,8 @@ def find(text: str, words: list[Word]) -> list[Hit]:
             x0, x1 = w.x0 + at * width, w.x0 + (at + len(target)) * width
             hits.append(span([Word(target, w.page, x0, w.top, x1, w.bottom, w.line)], i))
     if hits:
+        return hits
+    if hits := part_of(text, words):
         return hits
 
     best, best_hits = FUZZY_MIN, []

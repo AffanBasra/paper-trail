@@ -10,8 +10,14 @@ ground truth files, which is what the loader and the rule checks take.
 
 from datetime import date
 from decimal import Decimal
+from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, WithJsonSchema
+
+# Pydantic tells the model a Decimal may be a number or a string, and some models then write
+# "18%" or "1,250.00". Asking for a JSON number keeps them to plain numbers; Pydantic still
+# reads a JSON number into an exact Decimal.
+Number = Annotated[Decimal, WithJsonSchema({"type": "number"})]
 
 
 class Read(BaseModel):
@@ -29,15 +35,15 @@ class Text(Read):
 
 
 class Money(Read):
-    value: Decimal | None = Field(description="Plain number, no commas or currency: 12345.00")
+    value: Number | None = Field(description="Plain number, no commas or currency: 12345.00")
 
 
 class Quantity(Read):
-    value: Decimal | None
+    value: Number | None
 
 
 class Percent(Read):
-    value: Decimal | None = Field(description="Percent as a number: 18 for 18%")
+    value: Number | None = Field(description="Percent as a number: 18 for 18%")
 
 
 class Day(Read):

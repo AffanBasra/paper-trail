@@ -1,20 +1,57 @@
 {% extends "base.html" %}
-{% block title %}Overview{% endblock %}
+{% block title %}Home{% endblock %}
 {% block main %}
-<section class="hero">
-  <p class="eyebrow">Accounts payable, with receipts</p>
-  <h1>Every number links back to the box on the PDF it was read from.</h1>
-  <p class="lede">paper-trail reads supplier invoices, purchase orders and goods received notes,
-    checks them against Pakistani sales tax rules and each other, and sends anything unsure
-    to a person. Answers cite the exact page and box, and say when the data behind them is unsure.</p>
-  <a class="button" href="/review">Open the review queue</a>
-</section>
+<div class="intro">
+  <section class="hero">
+    <p class="eyebrow">Accounts payable, with receipts</p>
+    <h1>Every number links back to the box on the PDF it was read from.</h1>
+    <p class="lede">paper-trail reads Pakistani supplier invoices, purchase orders and goods
+      received notes, checks them against sales tax rules and each other, and sends anything
+      unsure to a person. Answers cite the exact page and box, and say when the data behind
+      them is unsure.</p>
+    <p><a href="/review">Or explore 200 sample documents →</a></p>
+    <figure class="demo">
+      <img src="/static/demo.webp?v={{ v }}" width="960" height="570"
+           alt="A 25-second tour: the review queue, a document with every value boxed on its page, approving it, and an answer whose numbers open the PDF box they came from.">
+      <figcaption>How it works, on the sample documents (25 seconds, loops)</figcaption>
+    </figure>
+  </section>
 
-<section class="stats" aria-label="Documents">
-  <div class="stat"><span class="stat-n">{{ total }}</span><span class="stat-l">documents read</span></div>
-  <div class="stat"><span class="stat-n">{{ auto_approved }}</span><span class="stat-l">passed every check</span></div>
-  <div class="stat warn"><span class="stat-n">{{ in_review }}</span><span class="stat-l">waiting for a person</span></div>
-</section>
+  <form method="post" action="/upload" enctype="multipart/form-data" class="card upload" id="upload">
+    <h2>Read your own document</h2>
+    {% if error %}<p class="callout bad" role="alert">{{ error }}</p>{% endif %}
+    <label for="file">PDF (up to 5 pages, scanned is fine)</label>
+    <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
+
+    <label for="doc_type">It is a</label>
+    <select id="doc_type" name="doc_type">
+      <option value="invoice">Sales tax invoice</option>
+      <option value="po">Purchase order</option>
+      <option value="grn">Goods received note</option>
+    </select>
+
+    {% set upload = true %}{% include "_key.html" %}
+    <p class="hint">Used for this one document and never stored. The PDF is read, checked and
+      shown to you, then deleted. About one cent a page on an Anthropic key, nothing on a
+      free OpenRouter or Gemini model.</p>
+
+    <button class="button" id="go">Read it</button>
+    <p class="wait" id="wait" role="status" hidden><svg class="flight" viewBox="0 0 80 44" aria-hidden="true">
+        <path class="trail" d="M2 40C20 40 40 30 70 6"/>
+        <g class="plane"><g transform="translate(-16 -14)">
+          <path d="M25.4 7.4 6.9 13.6l5.2 2.6Z"/><path d="M12.1 16.2l.9 5.2 3.3-2"/>
+          <path d="M25.4 7.4 20.4 21.4 14 17.4Z"/><path d="M14 17.4l-1 4"/></g></g>
+      </svg>
+      <span>Reading every value and finding its box. Usually under a minute. <b class="clock">0 s</b><br>You can keep reading this page; the
+      result opens here when it is ready.</span></p>
+  </form>
+</div>
+<dialog id="first-wait" class="first-wait" aria-labelledby="first-wait-title">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <h2 id="first-wait-title">Reading your PDF</h2>
+  <div class="slot"></div>
+  <p class="hint">Close this to keep using the page. The result opens when it is ready.</p>
+</dialog>
 
 <section class="steps">
   <div class="step"><span class="step-n">1</span><h2>Read</h2>
@@ -22,6 +59,7 @@
   <div class="step"><span class="step-n">2</span><h2>Check</h2>
     <p>Totals must add up, sales tax needs a registered STRN, and invoices must match their PO and goods receipt.</p></div>
   <div class="step"><span class="step-n">3</span><h2>Review</h2>
-    <p>Anything that fails a check, or was read with low confidence, waits here for a person.</p></div>
+    <p>Anything that fails a check, or was read with low confidence, goes to a person with the reason.</p></div>
 </section>
+<script src="/static/key.js?v={{ v }}"></script>
 {% endblock %}
