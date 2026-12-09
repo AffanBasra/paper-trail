@@ -137,3 +137,7 @@ select { width: 100%; font: inherit; color: var(--ink); background: var(--surfac
          border: 1px solid var(--line-strong); border-radius: 8px; padding: 9px 11px; }
 input[type="file"] { padding: 8px; }
 @media (max-width: 860px) { .intro { grid-template-columns: 1fr; } }
+.demo { margin: 28px 0 0; }
+.demo img { width: 100%; height: auto; display: block; border: 1px solid var(--line);
+            border-radius: var(--radius); box-shadow: 0 8px 28px rgba(28, 25, 23, .08); }
+.demo figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
