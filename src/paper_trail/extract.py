@@ -49,11 +49,15 @@ class Reply:
 
 
 def ask_anthropic(
-    model: str, page_text: str, schema: type[BaseModel], system: str = SYSTEM
+    model: str,
+    page_text: str,
+    schema: type[BaseModel],
+    system: str = SYSTEM,
+    api_key: str | None = None,  # None: ANTHROPIC_API_KEY from the environment
 ) -> Reply:
     import anthropic
 
-    response = anthropic.Anthropic().messages.parse(
+    response = anthropic.Anthropic(api_key=api_key).messages.parse(
         model=model,
         max_tokens=16000,
         system=system,

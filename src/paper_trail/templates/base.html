@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}paper-trail{% endblock %} · paper-trail</title>
 <link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-row">
-    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>paper-trail</a>
+    <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="32" height="32">paper-trail</a>
     <nav>
-      <a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Overview</a>
-      <a href="/review" {% if request.url.path.startswith("/review") or request.url.path.startswith("/documents") %}aria-current="page"{% endif %}>Review queue</a>
+      <a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Home</a>
+      <a href="/review" {% if request.url.path.startswith("/review") or request.url.path.startswith("/documents") %}aria-current="page"{% endif %}>Sample documents</a>
       <a href="/ask" {% if request.url.path == "/ask" %}aria-current="page"{% endif %}>Ask</a>
       <a href="https://github.com/AffanBasra/paper-trail">GitHub</a>
     </nav>
@@ -22,7 +23,7 @@
 {% block main %}{% endblock %}
 </main>
 <footer class="wrap foot">
-  Demo for Ravi Distribution (Pvt) Ltd, Lahore, a fictional company. Every document is synthetic.
+  Demo for Ravi Distribution (Pvt) Ltd, Lahore, a fictional company. The sample documents are synthetic; uploaded PDFs are never stored.
   Your approvals and fixes stay in your browser.
 </footer>
 </body>

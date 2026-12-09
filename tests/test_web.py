@@ -20,12 +20,9 @@ def in_review(conn):
     ).fetchone()
 
 
-def test_home_counts_documents(client, loaded):
-    waiting = loaded.execute(
-        "SELECT count(*) FROM core.invoices WHERE review_status = 'in_review'"
-    ).fetchone()[0]
+def test_home_is_the_intro_with_an_upload_form(client):
     page = client.get("/").text
-    assert "200</span>" in page and f">{waiting}</span>" in page
+    assert 'action="/upload"' in page and 'href="/review"' in page and "logo.svg" in page
 
 
 def test_queue_lists_documents_in_review_with_their_reasons(client, loaded):
@@ -117,3 +114,62 @@ def test_ask_stops_at_the_daily_cap(client, monkeypatch):
     monkeypatch.setattr(web.settings, "WEB_DAILY_ASKS", 0)
     reply = client.post("/ask", data={"question": "Total?", "api_key": "k"})
     assert reply.status_code == 400 and "for today" in reply.text
+
+
+def fake_extract(generated, seen, confidence=0.95):
+    """An extraction stand-in that 'reads' the ground truth of the first invoice."""
+    import json
+
+    from paper_trail.extract import Extraction
+
+    truth = json.loads((generated / "ground_truth" / "inv_001.json").read_text(encoding="utf-8"))
+    fields = {k: {**f, "confidence": confidence} for k, f in truth["fields"].items()}
+
+    def extract(path, doc_type, ask=None, model=None):
+        seen.update(doc_type=doc_type, api_key=ask.keywords["api_key"], exists=path.exists())
+        return Extraction(fields, [], 1, False, "m", 0, 0, 0.001, 900)
+
+    return truth, extract
+
+
+def pdf_of(generated):
+    return (generated / "docs" / "inv_001.pdf").read_bytes()
+
+
+def test_an_upload_is_read_on_the_visitors_key_and_never_stored(client, loaded, generated,
+                                                                  monkeypatch):  # fmt: skip
+    seen = {}
+    truth, extract = fake_extract(generated, seen)
+    monkeypatch.setattr(web, "extract_document", extract)
+    before = loaded.execute("SELECT count(*) FROM trail.documents").fetchone()[0]
+    page = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))},
+                       data={"doc_type": "invoice", "api_key": "sk-ant-u"}).text  # fmt: skip
+    assert seen == {"doc_type": "invoice", "api_key": "sk-ant-u", "exists": True}
+    assert truth["fields"]["invoice_number"]["value"] in page and "Nothing was stored" in page
+    assert page.count('class="box') == sum("box" in f for f in truth["fields"].values())
+    assert "data:image/jpeg;base64," in page and "sk-ant-u" not in page
+    assert loaded.execute("SELECT count(*) FROM trail.documents").fetchone()[0] == before
+
+
+def test_a_low_confidence_upload_says_what_to_check(client, generated, monkeypatch):
+    _, extract = fake_extract(generated, {}, confidence=0.5)
+    monkeypatch.setattr(web, "extract_document", extract)
+    page = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))},
+                       data={"doc_type": "invoice", "api_key": "k"}).text  # fmt: skip
+    assert "Needs a person" in page and "What a person should check" in page
+
+
+def test_upload_refuses_what_is_not_a_pdf(client):
+    reply = client.post("/upload", files={"file": ("a.pdf", b"hello")},
+                        data={"doc_type": "invoice", "api_key": "k"})  # fmt: skip
+    assert reply.status_code == 400 and "Upload one PDF" in reply.text
+
+
+def test_upload_failure_never_shows_the_key(client, generated, monkeypatch):
+    def broken(path, doc_type, ask=None, model=None):
+        raise RuntimeError(f"401 invalid key {ask.keywords['api_key']}")
+
+    monkeypatch.setattr(web, "extract_document", broken)
+    reply = client.post("/upload", files={"file": ("a.pdf", pdf_of(generated))},
+                        data={"doc_type": "invoice", "api_key": "sk-ant-secret"})  # fmt: skip
+    assert reply.status_code == 400 and "sk-ant-secret" not in reply.text

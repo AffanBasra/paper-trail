@@ -3,21 +3,24 @@
 Run with `uv run uvicorn paper_trail.web:app`. It reads the warehouse as the read-only
 finance role (WAREHOUSE_FINANCE_URL) and never writes to it. The site is a public demo, so
 a visitor's approvals and fixes live in their own browser (a cookie) and nobody else sees
-them. Ask runs the analyst agent on the visitor's own Anthropic API key, which is used for
-that one request and never stored or logged.
+them. Ask runs the analyst agent, and Upload reads a visitor's own PDF, on the visitor's own
+Anthropic API key, which is used for that one request and never stored or logged. An
+uploaded PDF is read, checked and shown, then deleted: it never reaches the database.
 """
 
 import io
 import json
 import os
+import re
+import tempfile
 import time
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 from typing import Annotated
 
 import psycopg
 import pypdfium2 as pdfium
-from fastapi import Depends, FastAPI, Form, HTTPException, Request
+from fastapi import Depends, FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -25,6 +28,8 @@ from fastapi.templating import Jinja2Templates
 from paper_trail import agent, settings, viewer
 from paper_trail.citations import check_answer, check_boxes
 from paper_trail.doubt import REASON_WORDS, doubts
+from paper_trail.extract import ask_anthropic, extract_document
+from paper_trail.pipeline import review_reasons
 
 HERE = Path(__file__).parent
 EDITS = "pt_edits"  # cookie: what this visitor changed: {"approved": [12], "fixed": {"7": "90"}}
@@ -116,10 +121,8 @@ def documents(conn: psycopg.Connection, approved: list[int], where: str = "", pa
 
 
 @app.get("/")
-def home(request: Request, conn: Conn):
-    docs = documents(conn, edits(request)["approved"])
-    count = {s: sum(d["status"] == s for d in docs) for s in ("auto_approved", "in_review")}
-    return templates.TemplateResponse(request, "home.html", {"total": len(docs), **count})
+def home(request: Request):
+    return templates.TemplateResponse(request, "home.html")
 
 
 @app.get("/review")
@@ -144,7 +147,8 @@ def document(document_id: int, request: Request, conn: Conn):
         f["label"] = f["target_column"].replace("_", " ")
         if f["field_id"] in mine["fixed"]:  # this visitor corrected it
             f["read"], f["extracted_value"] = f["extracted_value"], mine["fixed"][f["field_id"]]
-    pages = [{"n": n, **page_size(found[0]["file_path"], n)}
+    pages = [{"n": n, "src": f"/documents/{document_id}/pages/{n}.jpg",
+              **page_size(found[0]["file_path"], n)}
              for n in range(1, (found[0]["page_count"] or 1) + 1)]  # fmt: skip
     return templates.TemplateResponse(
         request, "document.html", {"doc": found[0], "fields": fields, "pages": pages}
@@ -177,7 +181,17 @@ def change(document_id: int, action: str, request: Request):
     return saved(to, {**mine, "approved": sorted(approved)})
 
 
-asked = {"day": "", "count": 0}  # questions asked today, on this server
+used = {"day": ""}  # asks and uploads today, on this server
+
+
+def over_cap(kind: str, limit: int) -> bool:
+    """Count one more of this kind today; True if that goes over the day's limit."""
+    today = time.strftime("%Y-%m-%d")
+    if used["day"] != today:
+        used.clear()
+        used["day"] = today
+    used[kind] = used.get(kind, 0) + 1
+    return used[kind] > limit
 
 
 @app.get("/ask")
@@ -201,12 +215,8 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
     question, api_key = question.strip()[:500], api_key.strip()
     if not question or not api_key:
         return again("Type a question and your Anthropic API key.")
-    today = time.strftime("%Y-%m-%d")
-    if asked["day"] != today:
-        asked.update(day=today, count=0)
-    if asked["count"] >= settings.WEB_DAILY_ASKS:
+    if over_cap("ask", settings.WEB_DAILY_ASKS):
         return again("This demo has answered its questions for today. Try again tomorrow.")
-    asked["count"] += 1
     try:
         run = agent.ask(question, ROLE, api_key=api_key)
     except Exception as e:  # the key never reaches the page or the log
@@ -216,6 +226,74 @@ def ask(request: Request, conn: Conn, question: Annotated[str, Form()],
     back = '<p><a href="/ask">&larr; Ask another question</a></p>'
     page = viewer.build(conn, question, answer, ROLE, problems, doubts(conn, answer, ROLE), back)
     return HTMLResponse(page)
+
+
+HEADER = {  # doc type -> its printed number and date fields
+    "invoice": ("invoice_number", "invoice_date"),
+    "po": ("po_number", "po_date"),
+    "grn": ("grn_number", "received_date"),
+}
+
+
+@app.post("/upload")
+def upload(request: Request, file: UploadFile, doc_type: Annotated[str, Form()],
+           api_key: Annotated[str, Form()]):  # fmt: skip
+    """Read one PDF on the visitor's key, run the checks, show its trail, keep nothing."""
+
+    def again(error: str):
+        return templates.TemplateResponse(request, "home.html", {"error": error}, status_code=400)
+
+    data, api_key = file.file.read(settings.WEB_MAX_UPLOAD_MB * 2**20 + 1), api_key.strip()
+    if doc_type not in HEADER or not api_key:
+        return again("Choose the document type and give your Anthropic API key.")
+    if not data.startswith(b"%PDF") or len(data) > settings.WEB_MAX_UPLOAD_MB * 2**20:
+        return again(f"Upload one PDF of at most {settings.WEB_MAX_UPLOAD_MB} MB.")
+    if over_cap("upload", settings.WEB_DAILY_UPLOADS):
+        return again("This demo has read its documents for today. Try again tomorrow.")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "upload.pdf"
+        path.write_bytes(data)
+        try:
+            pdf = pdfium.PdfDocument(path)
+        except pdfium.PdfiumError:
+            return again("That file could not be opened as a PDF.")
+        pages = len(pdf)
+        pdf.close()  # else the temporary folder cannot be deleted on Windows
+        if pages > settings.WEB_MAX_UPLOAD_PAGES:
+            return again(f"Upload a PDF of at most {settings.WEB_MAX_UPLOAD_PAGES} pages.")
+        try:
+            ex = extract_document(path, doc_type, ask=partial(ask_anthropic, api_key=api_key))
+        except Exception as e:  # the key never reaches the page or the log
+            return again(f"The model call failed: {str(e).replace(api_key, '***')[:300]}")
+        images = [viewer.page_image(path, n) for n in range(1, ex.page_count + 1)]
+    return templates.TemplateResponse(request, "document.html", read_upload(ex, doc_type, images))
+
+
+def read_upload(ex, doc_type: str, images: list[dict]) -> dict:
+    """An extraction in the shape document.html shows: the document, its fields, its pages."""
+    values = {k: f["value"] for k, f in ex.fields.items()}
+    number, date = HEADER[doc_type]
+    reasons = [{"words": REASON_WORDS.get(code, code.replace("_", " ")), "detail": detail}
+               for code, detail in review_reasons(doc_type, ex.fields)]  # fmt: skip
+    doc = {"doc_type": doc_type, "is_scanned": ex.scanned, "number": values.get(number),
+           "supplier": values.get("supplier_name"), "date": values.get(date),
+           "status": "in_review" if reasons else "auto_approved", "reasons": reasons,
+           "by_you": False, "uploaded": True, "model": ex.model, "cost": ex.cost_usd,
+           "seconds": ex.latency_ms / 1000}  # fmt: skip
+    fields = []
+    for i, (key, f) in enumerate(ex.fields.items()):
+        line = re.fullmatch(r"lines\[(\d+)\]\.(\w+)", key)
+        box = f.get("box") or [None] * 4
+        fields.append({
+            "field_id": i, "page": f.get("page"), "x0": box[0], "y0": box[1], "x1": box[2],
+            "y1": box[3], "extracted_value": f["value"], "confidence": f["confidence"],
+            "low": f["confidence"] < settings.REVIEW_CONFIDENCE,
+            "label": (line.group(2) if line else key).replace("_", " "),
+            "line": line and (values.get(f"lines[{line.group(1)}].description")
+                              or f"Line {int(line.group(1)) + 1}"),
+        })  # fmt: skip
+    pages = [{"n": n, **img} for n, img in enumerate(images, start=1)]
+    return {"doc": doc, "fields": fields, "pages": pages}
 
 
 @app.get("/documents/{document_id}/pages/{n}.jpg")

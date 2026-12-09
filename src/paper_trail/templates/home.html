@@ -1,20 +1,40 @@
 {% extends "base.html" %}
-{% block title %}Overview{% endblock %}
+{% block title %}Home{% endblock %}
 {% block main %}
-<section class="hero">
-  <p class="eyebrow">Accounts payable, with receipts</p>
-  <h1>Every number links back to the box on the PDF it was read from.</h1>
-  <p class="lede">paper-trail reads supplier invoices, purchase orders and goods received notes,
-    checks them against Pakistani sales tax rules and each other, and sends anything unsure
-    to a person. Answers cite the exact page and box, and say when the data behind them is unsure.</p>
-  <a class="button" href="/review">Open the review queue</a>
-</section>
+<div class="intro">
+  <section class="hero">
+    <p class="eyebrow">Accounts payable, with receipts</p>
+    <h1>Every number links back to the box on the PDF it was read from.</h1>
+    <p class="lede">paper-trail reads Pakistani supplier invoices, purchase orders and goods
+      received notes, checks them against sales tax rules and each other, and sends anything
+      unsure to a person. Answers cite the exact page and box, and say when the data behind
+      them is unsure.</p>
+    <p><a href="/review">Or explore 200 sample documents →</a></p>
+  </section>
 
-<section class="stats" aria-label="Documents">
-  <div class="stat"><span class="stat-n">{{ total }}</span><span class="stat-l">documents read</span></div>
-  <div class="stat"><span class="stat-n">{{ auto_approved }}</span><span class="stat-l">passed every check</span></div>
-  <div class="stat warn"><span class="stat-n">{{ in_review }}</span><span class="stat-l">waiting for a person</span></div>
-</section>
+  <form method="post" action="/upload" enctype="multipart/form-data" class="card upload" id="upload">
+    <h2>Read your own document</h2>
+    {% if error %}<p class="callout bad" role="alert">{{ error }}</p>{% endif %}
+    <label for="file">PDF (up to 5 pages, scanned is fine)</label>
+    <input id="file" name="file" type="file" accept="application/pdf,.pdf" required>
+
+    <label for="doc_type">It is a</label>
+    <select id="doc_type" name="doc_type">
+      <option value="invoice">Sales tax invoice</option>
+      <option value="po">Purchase order</option>
+      <option value="grn">Goods received note</option>
+    </select>
+
+    <label for="api_key">Your Anthropic API key</label>
+    <input id="api_key" name="api_key" type="password" autocomplete="off" spellcheck="false"
+           placeholder="sk-ant-..." required>
+    <p class="hint">Used for this one document and never stored. The PDF is read, checked and
+      shown to you, then deleted. About one cent a page on your key.</p>
+
+    <button class="button" id="go">Read it</button>
+    <span class="hint" id="wait" hidden>Reading every value and finding its box. Usually under a minute.</span>
+  </form>
+</div>
 
 <section class="steps">
   <div class="step"><span class="step-n">1</span><h2>Read</h2>
@@ -22,6 +42,15 @@
   <div class="step"><span class="step-n">2</span><h2>Check</h2>
     <p>Totals must add up, sales tax needs a registered STRN, and invoices must match their PO and goods receipt.</p></div>
   <div class="step"><span class="step-n">3</span><h2>Review</h2>
-    <p>Anything that fails a check, or was read with low confidence, waits here for a person.</p></div>
+    <p>Anything that fails a check, or was read with low confidence, goes to a person with the reason.</p></div>
 </section>
+<script>
+const key = document.getElementById("api_key");
+key.value = sessionStorage.getItem("pt_key") || "";
+document.getElementById("upload").addEventListener("submit", () => {
+  sessionStorage.setItem("pt_key", key.value);
+  document.getElementById("go").disabled = true;
+  document.getElementById("wait").hidden = false;
+});
+</script>
 {% endblock %}

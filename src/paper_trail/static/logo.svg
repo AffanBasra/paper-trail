@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="paper-trail">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#fff" stroke="#ea580c" stroke-width="2"/>
+  <!-- flight path: dotted, from low on the left up to the plane's tail -->
+  <path d="M4.3 27C7.2 26.6 9.4 24.6 11.9 21.6" fill="none" stroke="#ea580c" stroke-width="1.6"
+        stroke-linecap="round" stroke-dasharray="0.1 2.4"/>
+  <!-- paper airplane, nose to the right, tilted slightly up -->
+  <g transform="rotate(-24 17.5 15)" fill="#fff" stroke="#ea580c" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M26 16 9 10.5 14 16Z"/>
+    <path d="M26 16 14 16 12 21.5Z"/>
+  </g>
+</svg>
