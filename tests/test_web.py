@@ -254,3 +254,8 @@ def test_a_question_cannot_be_a_slash_command(client, monkeypatch):
     monkeypatch.setattr(web.agent, "ask", lambda *a, **k: pytest.fail("agent was called"))
     asked = client.post("/ask", data={"question": "/mcp", "api_key": "sk-ant-k"})
     assert asked.status_code == 400
+
+
+def test_api_docs_are_not_served(client):
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 404

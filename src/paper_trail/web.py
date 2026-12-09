@@ -46,7 +46,8 @@ EXAMPLES = [
     "Which invoices billed for more than we received?",
 ]
 
-app = FastAPI(title="paper-trail")
+# No /docs, /redoc or /openapi.json: the site is pages for people, not a public API.
+app = FastAPI(title="paper-trail", docs_url=None, redoc_url=None, openapi_url=None)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 templates.env.globals["openrouter_model"] = settings.OPENROUTER_DEFAULT_MODEL
