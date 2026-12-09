@@ -144,3 +144,20 @@ def test_a_made_up_number_is_not_excused_by_a_digit_inside_the_question(conn):
     made_up = say("3 tax lines.", number("3", 3, "count", []))
     problems = check_answer(conn, made_up, "finance", "How much tax was on invoice SI-8873?")
     assert problems == ["3: no field ids"]
+
+
+def test_a_visitor_key_goes_to_the_agent_and_nothing_else_does(monkeypatch):
+    from paper_trail.agent import agent_options
+
+    monkeypatch.setenv("WAREHOUSE_FINANCE_URL", "postgresql://pt_finance:x@localhost/db")
+    assert agent_options("finance", "m", ".", "sk-ant-k").env == {"ANTHROPIC_API_KEY": "sk-ant-k"}
+    assert agent_options("finance", "m", ".").env == {}
+
+
+def test_an_openrouter_key_sends_every_model_call_to_openrouter():
+    from paper_trail.agent import model_env
+
+    env = model_env("google/gemma:free", "sk-or-k", "https://openrouter.ai/api")
+    assert env["ANTHROPIC_BASE_URL"] == "https://openrouter.ai/api"
+    assert env["ANTHROPIC_AUTH_TOKEN"] == "sk-or-k" and env["ANTHROPIC_API_KEY"] == ""
+    assert env["ANTHROPIC_DEFAULT_HAIKU_MODEL"] == "google/gemma:free"

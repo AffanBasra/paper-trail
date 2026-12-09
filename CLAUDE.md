@@ -76,12 +76,12 @@ You must follow these on every task. Source: github.com/forrestchang/andrej-karp
   - Default models: a Haiku model for extraction, a Sonnet model for the agent. Check the current model IDs in Anthropic's docs before hardcoding them, and keep them in one settings file.
 - Pydantic for all extracted schemas.
 - The analyst agent talks to the warehouse ONLY through `safe-warehouse-mcp`. Never give the agent a write connection.
-- AWS for deployment (S3, Lambda, RDS or a small Postgres, plus one small container host). The owner is studying for AWS DEA-C01, so prefer services from that exam when it costs nothing extra.
+- Deployment: Google Cloud Run for the web app, Postgres on Neon's free plan, $0 a month (docs/adr/0001-hosting.md, docs/deploy.md). The owner is studying for AWS DEA-C01, so prefer AWS services from that exam when they cost nothing extra.
 
 ## Money and safety
 
-- Budget: about $20 to $50 a month for Claude API plus AWS. Assume this unless told otherwise.
-- Before any AWS work, confirm an AWS Budgets alert exists. Tear down anything that bills while idle.
+- Budget: about $20 to $50 a month for the Claude API; hosting must stay at $0. Assume this unless told otherwise.
+- Before any cloud work, confirm a budget alert exists (Google Cloud: $1). Tear down anything that bills while idle.
 - Never commit secrets. Use `.env` (gitignored) and `.env.example`.
 - All data is synthetic. Never add real personal or company data.
 - Eval runs cost money. Print an estimated cost before running a full eval and use a small `--sample` option by default.
@@ -103,6 +103,7 @@ uv run paper-trail make-cases                # writes evals/agent/cases.jsonl (5
 uv run paper-trail eval-agent --cases evals/agent/cases.jsonl --run my-run --sample 0 --repeat 3 --judge
 uv run paper-trail judge-check               # judge vs hand grades (EXTRACT_PROVIDER picks the model)
 uv run paper-trail eval-spread --run my-spread --sample 0   # errors at 0/1/5/10%, one DB copy each
+uv run uvicorn paper_trail.web:app --reload   # web app on :8000, reads WAREHOUSE_FINANCE_URL
 claude --plugin-dir .            # try the plugin in one Claude Code session
 claude plugin validate .         # check the plugin manifest
 uv run pytest

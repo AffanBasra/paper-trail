@@ -87,7 +87,27 @@ def system_prompt(role: str) -> str:
     return SYSTEM.format(role=role, schemas=", ".join(schemas))
 
 
-def agent_options(role: str, model: str, workdir: str):
+def model_env(model: str, api_key: str | None, base_url: str | None) -> dict:
+    """Where the agent's model calls go. No key: the local Claude login. A key alone: the
+    Anthropic API. A key and base_url: an Anthropic-compatible server such as OpenRouter."""
+    if not api_key:
+        return {}
+    if not base_url:
+        return {"ANTHROPIC_API_KEY": api_key}
+    return {
+        "ANTHROPIC_BASE_URL": base_url,
+        "ANTHROPIC_AUTH_TOKEN": api_key,
+        "ANTHROPIC_API_KEY": "",  # must be empty, or the key is sent to Anthropic instead
+        # Claude Code also calls smaller models for side tasks: use the same one for all.
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL": model,
+        "ANTHROPIC_DEFAULT_SONNET_MODEL": model,
+        "ANTHROPIC_DEFAULT_OPUS_MODEL": model,
+    }
+
+
+def agent_options(
+    role: str, model: str, workdir: str, api_key: str | None = None, base_url: str | None = None
+):
     from claude_agent_sdk import ClaudeAgentOptions
 
     return ClaudeAgentOptions(
@@ -101,6 +121,7 @@ def agent_options(role: str, model: str, workdir: str):
         cwd=workdir,
         max_turns=settings.AGENT_MAX_TURNS,
         output_format={"type": "json_schema", "schema": Answer.model_json_schema()},
+        env=model_env(model, api_key, base_url),
     )
 
 
@@ -115,14 +136,22 @@ class AgentRun:
     queries: list[str]  # the SQL the agent ran, in order
 
 
-async def ask_async(question: str, role: str, model: str | None = None) -> AgentRun:
+async def ask_async(
+    question: str,
+    role: str,
+    model: str | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+) -> AgentRun:
     from claude_agent_sdk import AssistantMessage, ResultMessage, ToolUseBlock, query
 
     model = model or settings.AGENT_MODEL
     queries, result = [], None
     start = time.monotonic()
     with tempfile.TemporaryDirectory() as empty:  # nothing local for it to read
-        async for message in query(prompt=question, options=agent_options(role, model, empty)):
+        async for message in query(
+            prompt=question, options=agent_options(role, model, empty, api_key, base_url)
+        ):
             if isinstance(message, AssistantMessage):
                 for block in message.content:
                     if isinstance(block, ToolUseBlock) and "query" in block.input:
@@ -148,5 +177,11 @@ async def ask_async(question: str, role: str, model: str | None = None) -> Agent
     )
 
 
-def ask(question: str, role: str, model: str | None = None) -> AgentRun:
-    return asyncio.run(ask_async(question, role, model))
+def ask(
+    question: str,
+    role: str,
+    model: str | None = None,
+    api_key: str | None = None,
+    base_url: str | None = None,
+) -> AgentRun:
+    return asyncio.run(ask_async(question, role, model, api_key, base_url))

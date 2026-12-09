@@ -1,0 +1,9 @@
+# Only what the Dockerfile copies: keep secrets, the venv and eval runs out of the image.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!config/
+!data/generated/seed_42/
+**/__pycache__

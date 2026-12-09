@@ -4,7 +4,7 @@ import asyncio
 
 import pytest
 from mcp.server.mcpserver.exceptions import ToolError
-from test_doubt import field_id, loaded, truth  # noqa: F401 (loaded is a fixture)
+from test_doubt import field_id, truth
 
 from paper_trail import mcp_server
 from paper_trail.agent import SYSTEM, Answer, Number
@@ -27,7 +27,7 @@ def test_only_the_finance_login_is_accepted(monkeypatch):
         mcp_server.connect()
 
 
-def test_check_reports_bad_citations_and_leads_with_doubt(loaded, generated):  # noqa: F811
+def test_check_reports_bad_citations_and_leads_with_doubt(loaded, generated):
     t = truth(generated, "wrong_total")
     number, total = t["fields"]["invoice_number"]["value"], t["fields"]["total"]["value"]
     good = Number(text=total, value=float(total), kind="value",

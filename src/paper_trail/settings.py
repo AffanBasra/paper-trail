@@ -48,3 +48,34 @@ AGENT_MAX_TURNS = 25  # tool calls + replies before it must give its answer
 
 # The eval judge (judge.py) grades only question-backs and refusals; cheap is enough.
 JUDGE_MODEL = "claude-haiku-5-5"
+
+# The web app's Ask and Upload run on the visitor's own key; these cap them per server per day
+# and keep one upload small enough to read in about a minute.
+WEB_DAILY_ASKS = 200
+WEB_DAILY_UPLOADS = 100
+WEB_MAX_UPLOAD_MB = 10
+WEB_MAX_UPLOAD_PAGES = 5
+
+# OpenRouter, for visitors who bring an OpenRouter key instead of an Anthropic one. Its
+# OpenAI-style API reads documents; its Anthropic-style API runs the agent. Free models come
+# and go, so visitors can type another. Tested on a free key on 2026-12-09, asking for a
+# json_schema answer: Nemotron answered; Particle answered when its shared pool was not busy;
+# Gemma 4 and Flint list structured outputs but no endpoint accepts them; Muse Ember is
+# blocked in Pakistan.
+OPENROUTER_OPENAI_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
+OPENROUTER_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# Offered in the model field's list, first one is the default. Visitors can still type any.
+OPENROUTER_MODELS = {
+    "nvidia/nemotron-3.5-super-vl:free": "free, tested",
+    "particle-ai/particle-1:free": "free, tested, often busy",
+}
+# Tried next when the chosen model's provider fails (free pools are often busy).
+OPENROUTER_FALLBACK_MODELS = ["particle-ai/particle-1:free"]
+
+# Google AI Studio (Gemini) keys, for reading documents only, through Gemini's OpenAI-style API.
+# The model is the visitor's to change; free-tier models and limits differ per project.
+# Flash Lite read a two-line test invoice fully and correctly on a free key (2026-12-09).
+GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODELS = {"gemini-3.5-flash-lite": "free tier, tested", "gemini-3.5-flash": "free tier"}

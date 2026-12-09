@@ -7,20 +7,6 @@ import pytest
 
 from paper_trail.agent import Answer, Number
 from paper_trail.doubt import doubts, headline
-from paper_trail.load import load_truth
-from paper_trail.match import three_way_match
-from paper_trail.pipeline import route_match
-from paper_trail.synth.generate import seed_master_data
-from paper_trail.synth.scenario import build_scenario
-
-
-@pytest.fixture
-def loaded(conn, generated):
-    """Master data, ground truth and the match's review routing, as `generate` + `load-truth`."""
-    seed_master_data(conn, build_scenario(42))
-    load_truth(conn, generated)
-    route_match(conn, three_way_match(conn))
-    return conn
 
 
 def truth(generated, problem):

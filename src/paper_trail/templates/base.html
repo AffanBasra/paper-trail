@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}paper-trail{% endblock %} · paper-trail</title>
+<link rel="stylesheet" href="/static/style.css?v={{ v }}">
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand-row">
+      <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="32" height="32">paper-trail</a>
+      <span class="byline">by <a href="https://github.com/AffanBasra">AffanBasra</a></span>
+    </div>
+    <nav>
+      <a href="/" {% if request.url.path == "/" %}aria-current="page"{% endif %}>Home</a>
+      <a href="/review" {% if request.url.path.startswith("/review") or request.url.path.startswith("/documents") %}aria-current="page"{% endif %}>Sample documents</a>
+      <a href="/ask" {% if request.url.path == "/ask" %}aria-current="page"{% endif %}>Ask</a>
+      <a href="https://github.com/AffanBasra/paper-trail">GitHub</a>
+      <a href="https://affanbasra.github.io/">Portfolio</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{% block main %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  <p><strong>paper-trail</strong> reads supplier invoices, purchase orders and goods received
+    notes, checks them against sales tax rules and each other, and answers questions where every
+    number links back to the box on the PDF it came from. Anything unsure goes to a person.</p>
+  <p>Sample documents are synthetic. Uploaded PDFs are never stored; your approvals and fixes
+    stay in your browser.</p>
+  <p class="credit">Built by AffanBasra ·
+    <a href="https://affanbasra.github.io/">affanbasra.github.io</a> ·
+    <a href="https://github.com/AffanBasra">github.com/AffanBasra</a> ·
+    <a href="https://github.com/AffanBasra/paper-trail">Source code</a></p>
+</footer>
+</body>
+</html>

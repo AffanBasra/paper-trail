@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Review queue{% endblock %}
+{% block main %}
+<h1>Review queue</h1>
+<p class="lede">{{ waiting|length }} document{{ "" if waiting|length == 1 else "s" }} failed a check
+  or were read with low confidence. Open one to see why, next to the PDF.</p>
+
+{% if waiting %}
+<table class="table">
+  <thead><tr><th>Document</th><th>Type</th><th>Supplier</th><th>Date</th><th>Why it is here</th></tr></thead>
+  <tbody>
+  {% for d in waiting %}
+    <tr>
+      <td><a href="/documents/{{ d.document_id }}">{{ d.number or "No number read" }}</a></td>
+      <td>{{ {"invoice": "Invoice", "po": "Purchase order", "grn": "Goods received"}[d.doc_type] }}</td>
+      <td>{{ d.supplier or "-" }}</td>
+      <td class="num">{{ d.date or "-" }}</td>
+      <td>{% for r in d.reasons %}<span class="chip warn">{{ r.words }}</span>{% else %}<span class="chip">needs a look</span>{% endfor %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Nothing waiting. Every document has been checked.</p>
+{% endif %}
+
+{% if mine %}
+<h2 class="section">Approved by you</h2>
+<ul class="plain">
+  {% for d in mine %}<li><a href="/documents/{{ d.document_id }}">{{ d.number }}</a> · {{ d.supplier }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+# gcloud uploads only what the Dockerfile copies (without this file it would use .gitignore,
+# which leaves out the synthetic PDFs the image needs).
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src/
+!config/
+!data/generated/seed_42/
+**/__pycache__

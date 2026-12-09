@@ -30,3 +30,18 @@ def generated(tmp_path_factory):
     out = tmp_path_factory.mktemp("gen")
     generate(out, seed=42)
     return out
+
+
+@pytest.fixture
+def loaded(conn, generated):
+    """Master data, ground truth and the match's review routing, as `generate` + `load-truth`."""
+    from paper_trail.load import load_truth
+    from paper_trail.match import three_way_match
+    from paper_trail.pipeline import route_match
+    from paper_trail.synth.generate import seed_master_data
+    from paper_trail.synth.scenario import build_scenario
+
+    seed_master_data(conn, build_scenario(42))
+    load_truth(conn, generated)
+    route_match(conn, three_way_match(conn))
+    return conn
