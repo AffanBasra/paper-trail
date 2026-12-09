@@ -5,12 +5,15 @@ const [provider, , model] = fields;
 fields.forEach(f => { f.value = sessionStorage.getItem("pt_" + f.id) || f.value; });
 if (!provider.value) provider.value = "anthropic";
 // The model field shows for providers with a default model, with that model as its hint.
+// Its list holds that provider's tested models.
 const showModel = () => {
   const fallback = provider.selectedOptions[0].dataset.model;
   document.getElementById("model-row").hidden = !fallback;
   model.placeholder = fallback || "";
+  model.setAttribute("list", "models-" + provider.value);
 };
-provider.addEventListener("change", showModel);
+// A model typed for one provider means nothing to another.
+provider.addEventListener("change", () => { model.value = ""; showModel(); });
 showModel();
 
 // The form is sent in the background, so the page stays usable while the model works;

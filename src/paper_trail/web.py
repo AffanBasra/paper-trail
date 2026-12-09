@@ -49,6 +49,10 @@ app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 templates = Jinja2Templates(directory=HERE / "templates")
 templates.env.globals["openrouter_model"] = settings.OPENROUTER_DEFAULT_MODEL
 templates.env.globals["gemini_model"] = settings.GEMINI_DEFAULT_MODEL
+templates.env.globals["model_lists"] = {
+    "openrouter": settings.OPENROUTER_MODELS,
+    "gemini": settings.GEMINI_MODELS,
+}
 # Static files are linked as /static/style.css?v=<last change>, so a browser never keeps an
 # old copy after a deploy.
 templates.env.globals["v"] = int(max(f.stat().st_mtime for f in (HERE / "static").iterdir()))

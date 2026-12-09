@@ -65,10 +65,17 @@ WEB_MAX_UPLOAD_PAGES = 5
 OPENROUTER_OPENAI_URL = "https://openrouter.ai/api/v1"
 OPENROUTER_ANTHROPIC_URL = "https://openrouter.ai/api"
 OPENROUTER_DEFAULT_MODEL = "nvidia/nemotron-3.5-super-vl:free"
+# Offered in the model field's list, first one is the default. Visitors can still type any.
+OPENROUTER_MODELS = {
+    "nvidia/nemotron-3.5-super-vl:free": "free, tested",
+    "particle-ai/particle-1:free": "free, tested, often busy",
+}
 # Tried next when the chosen model's provider fails (free pools are often busy).
 OPENROUTER_FALLBACK_MODELS = ["particle-ai/particle-1:free"]
 
 # Google AI Studio (Gemini) keys, for reading documents only, through Gemini's OpenAI-style API.
 # The model is the visitor's to change; free-tier models and limits differ per project.
+# Flash Lite read a two-line test invoice fully and correctly on a free key (2026-12-09).
 GEMINI_OPENAI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
-GEMINI_DEFAULT_MODEL = "gemini-3.5-flash"
+GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODELS = {"gemini-3.5-flash-lite": "free tier, tested", "gemini-3.5-flash": "free tier"}
